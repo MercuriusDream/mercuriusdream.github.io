@@ -23,26 +23,18 @@ const SOCIALS = [
   { name: 'Email', href: 'mailto:mercuriusdream@mercuriusdream.com' },
 ];
 
-// External destinations point up and right; pages opened in this tab point right.
+// Essays open in this tab, so their arrow points right.
 // On an essay page, the right arrow turns 180° round into the way back.
-function Arrow({ internal = false, morph = false }) {
-  if (internal) {
-    return (
-      <svg
-        className="link-arrow link-arrow-internal"
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        data-morph-part={morph ? 'arrow' : undefined}
-        data-morph-turn={morph ? '0' : undefined}
-      >
-        <path d="M3 8h10M9 4l4 4-4 4" />
-      </svg>
-    );
-  }
-
+function Arrow() {
   return (
-    <svg className="link-arrow link-arrow-external" viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+    <svg
+      className="link-arrow"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      data-morph-part="arrow"
+      data-morph-turn="0"
+    >
+      <path d="M3 8h10M9 4l4 4-4 4" />
     </svg>
   );
 }
@@ -101,7 +93,6 @@ export default function App() {
                       <span className="work-name" data-morph-part={item.across ? 'title' : undefined}>
                         {item.name}
                       </span>
-                      <Arrow internal={Boolean(item.sibling)} />
                     </SiteLink>
                   </li>
                 ))}
@@ -114,7 +105,7 @@ export default function App() {
                   <li key={essay.href} className="essay-item">
                     <SiteLink href={essay.href} className="essay-link">
                       <span className="essay-title" data-morph-part="title">{essay.name}</span>
-                      <Arrow internal morph />
+                      <Arrow />
                     </SiteLink>
                   </li>
                 ))}

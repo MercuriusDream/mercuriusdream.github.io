@@ -261,7 +261,6 @@ h1 rt {
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: var(--work-height);
   padding: var(--space-2) var(--inset-control-compact);
   border-radius: var(--radius-floor);
@@ -363,27 +362,9 @@ h1 rt {
     color var(--dur-feedback) linear;
 }
 
-.work-link .link-arrow {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.work-link:hover .link-arrow,
-.work-link:focus-visible .link-arrow,
 .essay-link:hover .link-arrow,
 .essay-link:focus-visible .link-arrow {
   color: var(--ink-1);
-}
-
-.work-link:hover .link-arrow-external,
-.work-link:focus-visible .link-arrow-external {
-  transform: translate(1.5px, -1.5px);
-}
-
-.work-link:hover .link-arrow-internal,
-.work-link:focus-visible .link-arrow-internal,
-.essay-link:hover .link-arrow-internal,
-.essay-link:focus-visible .link-arrow-internal {
   transform: translateX(2px);
 }
 
@@ -589,12 +570,8 @@ h1 rt {
     transition: none;
   }
 
-  .work-link:hover .link-arrow-external,
-  .work-link:focus-visible .link-arrow-external,
-  .work-link:hover .link-arrow-internal,
-  .work-link:focus-visible .link-arrow-internal,
-  .essay-link:hover .link-arrow-internal,
-  .essay-link:focus-visible .link-arrow-internal {
+  .essay-link:hover .link-arrow,
+  .essay-link:focus-visible .link-arrow {
     transform: none;
   }
 }
