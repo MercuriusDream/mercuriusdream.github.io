@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+
 // Work: projects, benchmarks, and advisories, in the order they are shown.
 // A sibling is another site of mine. It opens in this tab, and its button's plane carries the page
 // there and back. A sibling whose page is headed with the button's title takes the title across too.
@@ -9,8 +11,8 @@ const WORK = [
   { name: 'CSAT-benchmark-smol', href: 'https://csat.mercuriusdream.com/', sibling: true, across: 'title' },
 ];
 
-// Essays on this origin, newest first. Opening one morphs its row into the page and turns its
-// arrow round into the way back.
+// Essays on this origin, newest first. They follow the work as buttons of the same kind. Opening one
+// grows its page out of the button, and the title travels into the page's heading.
 const ESSAYS = [
   { name: 'You are not ensuring', href: '/you-are-not/' },
   { name: 'Machines of Loving Export Controls', href: '/loving-controls/' },
@@ -22,22 +24,6 @@ const SOCIALS = [
   { name: 'X', href: 'https://x.com/mercuriusdream' },
   { name: 'Email', href: 'mailto:mercuriusdream@mercuriusdream.com' },
 ];
-
-// Essays open in this tab, so their arrow points right.
-// On an essay page, the right arrow turns 180° round into the way back.
-function Arrow() {
-  return (
-    <svg
-      className="link-arrow"
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      data-morph-part="arrow"
-      data-morph-turn="0"
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  );
-}
 
 function SiteLink({ href, children, className = '', label, sibling = false, across }) {
   const newTab = /^https?:/.test(href) && !sibling;
@@ -56,15 +42,116 @@ function SiteLink({ href, children, className = '', label, sibling = false, acro
   );
 }
 
+// A link to another site asks first. Its dialog grows out of the plane that was pressed, the way a
+// page here grows out of its button, and folds back into it when dismissed. The dialog's own link
+// opens the site, so the browser sees the press it is. Siblings, pages here and mail open as they
+// always did, and so does a press with a modifier key: that already asks for a new tab.
+const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+
+// The dialog's plane, between where it rests and the link's plane: one movement on the compositor,
+// timed as morph.js times a plane by how far its edges travel. The plane moves rather than clips, so
+// its contents wait until it is nearly round them, and leave first. Under reduced motion the dialog
+// fades where it is.
+function fold(dialog, link, opening) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    dialog.style.setProperty('--leave-dur', '160ms');
+    return [dialog.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 160, fill: 'both' })];
+  }
+  const to = dialog.getBoundingClientRect();
+  const from = link.getBoundingClientRect();
+  const travel = Math.max(...['left', 'top', 'right', 'bottom'].map(side => Math.abs(from[side] - to[side])));
+  const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
+  const atLink = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${(from.right - from.left) / to.width}, ${(from.bottom - from.top) / to.height})`;
+  const plane = { pseudoElement: '::before', fill: 'both' };
+  dialog.style.setProperty('--leave-dur', `${duration}ms`);
+  return [
+    dialog.animate({ transform: opening ? [atLink, 'none'] : ['none', atLink] }, { ...plane, duration, easing: EASE }),
+    opening
+      ? dialog.animate({ opacity: [0, 1] }, { ...plane, duration: duration * 0.15 })
+      : dialog.animate({ opacity: [1, 0] }, { ...plane, duration: duration * 0.3, delay: duration * 0.7 }),
+    opening
+      ? dialog.firstElementChild.animate({ opacity: [0, 0, 1], offset: [0, 0.4, 1] }, { duration, fill: 'both' })
+      : dialog.firstElementChild.animate({ opacity: [1, 0] }, { duration: duration * 0.35, fill: 'both' }),
+  ];
+}
+
+function LeaveDialog() {
+  const dialog = useRef(null);
+  const go = useRef(null);
+  const moving = useRef([]);
+  const [leave, setLeave] = useState(null);
+
+  useEffect(() => {
+    const ask = event => {
+      const link = event.target.closest?.('a[target="_blank"]');
+      if (!link || dialog.current.contains(link) || event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setLeave({ url: new URL(link.href), link });
+    };
+    document.addEventListener('click', ask);
+    return () => document.removeEventListener('click', ask);
+  }, []);
+
+  useEffect(() => {
+    if (!leave) return;
+    dialog.current.showModal();
+    go.current.focus();
+    moving.current = fold(dialog.current, leave.link, true);
+  }, [leave]);
+
+  const shut = () => {
+    const el = dialog.current;
+    if (!el.open || 'shut' in el.dataset) return;
+    el.dataset.shut = '';
+    for (const animation of moving.current) animation.cancel();
+    moving.current = fold(el, leave.link, false);
+    Promise.all(moving.current.map(animation => animation.finished)).then(() => el.close(), () => {});
+  };
+
+  // However it closed, it opens next time from nothing.
+  const closed = () => {
+    const el = dialog.current;
+    for (const animation of moving.current) animation.cancel();
+    moving.current = [];
+    delete el.dataset.shut;
+    el.removeAttribute('style');
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      className="leave"
+      aria-labelledby="leave-title"
+      onCancel={event => {
+        event.preventDefault();
+        shut();
+      }}
+      onClose={closed}
+      onClick={event => event.target === event.currentTarget && shut()}
+    >
+      <div className="leave-body">
+        <p id="leave-title">Open {leave?.url.host}?</p>
+        <p className="leave-url">{leave?.url.href}</p>
+        <div className="leave-actions">
+          <a ref={go} className="work-link" href={leave?.url.href} target="_blank" rel="noopener noreferrer" onClick={shut}>
+            Open
+          </a>
+          <button type="button" className="work-link" onClick={shut}>
+            Cancel
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 export default function App() {
   return (
     <div className="app">
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <div
-        className="stage"
-        style={{ '--work-rows': Math.ceil(WORK.length / 2), '--essay-rows': ESSAYS.length }}
-      >
+      <div className="stage" style={{ '--work-rows': Math.ceil((WORK.length + ESSAYS.length) / 2) }}>
         <div className="portrait" aria-hidden="true">
           <img src="/portrait.svg" alt="" />
         </div>
@@ -80,9 +167,9 @@ export default function App() {
           </section>
 
           <nav className="link-groups" aria-label="Personal links">
-            <section className="link-group" aria-label="Work">
+            <section className="link-group" aria-label="Work and essays">
               <ul className="work-list">
-                {WORK.map(item => (
+                {[...WORK, ...ESSAYS].map(item => (
                   <li key={item.href} className="work-item">
                     <SiteLink
                       href={item.href}
@@ -90,22 +177,12 @@ export default function App() {
                       sibling={item.sibling}
                       across={item.across}
                     >
-                      <span className="work-name" data-morph-part={item.across ? 'title' : undefined}>
+                      <span
+                        className="work-name"
+                        data-morph-part={item.across || item.href.startsWith('/') ? 'title' : undefined}
+                      >
                         {item.name}
                       </span>
-                    </SiteLink>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="link-group" aria-label="Essays">
-              <ul className="essay-list">
-                {ESSAYS.map(essay => (
-                  <li key={essay.href} className="essay-item">
-                    <SiteLink href={essay.href} className="essay-link">
-                      <span className="essay-title" data-morph-part="title">{essay.name}</span>
-                      <Arrow />
                     </SiteLink>
                   </li>
                 ))}
@@ -136,6 +213,8 @@ export default function App() {
           </SiteLink>
         </footer>
       </div>
+
+      <LeaveDialog />
     </div>
   );
 }
