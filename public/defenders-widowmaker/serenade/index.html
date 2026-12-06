@@ -122,10 +122,6 @@ main { padding-inline: var(--gutter); }
   background: #0d0e11;
 }
 
-.frame:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
-.frame:fullscreen .stage { left: calc((100vw - min(100vw, 100vh * 16 / 9)) / 2); top: calc((100vh - min(100vh, 100vw * 9 / 16)) / 2);
-  scale: tan(atan2(min(100vw, 100vh * 16 / 9), 1920px)); }
-
 /* The press that starts and stops it lies over the whole frame. Before the first press it carries
    the poster; while the film is stopped part way, a mark that it is stopped. */
 .press {
@@ -1052,7 +1048,6 @@ The Persona Team, on behalf of OpenAI</div>
 <button class="chip icon toggle" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
 <input type="range" min="0" max="77" step="0.01" value="0" aria-label="Position in the film">
 <output>0:00 / 1:17</output>
-<button class="chip icon full" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 16 16" aria-hidden="true" style="fill:none;stroke:currentColor"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
 </div>
 <audio preload="metadata" src="serenade.m4a"></audio>
 </div>
@@ -1095,10 +1090,13 @@ The Persona Team, on behalf of OpenAI</div>
 </footer>
 </div>
 <script>
-// One clock. Every animation on the stage is held, and its time is set from the music: while the
-// music plays, a frame at a time; when the reader drags the position; and, for the render, by the
-// script that photographs each frame. Only the stage's: the page may itself be arriving in a morph
-// (morph.js), and that movement runs on its own time.
+// One clock. Every animation on the stage keeps the music's time. While the music plays they run by
+// themselves from where the music is, so the browser moves what it can of the film off the page's
+// thread; each frame the position follows them, and they are set back on the music whenever the two
+// are more than a frame or so apart. Stopped, they are held, and their time is set from the music:
+// when the reader drags the position, and, for the render, by the script that photographs each
+// frame. Only the stage's: the page may itself be arriving in a morph (morph.js), and that movement
+// runs on its own time.
 const frame = document.querySelector('.frame');
 const audio = document.querySelector('audio');
 const range = document.querySelector('.controls input');
@@ -1108,14 +1106,30 @@ const press = document.querySelector('.press');
 const LENGTH = 77;
 const stage = document.querySelector('.stage');
 const held = document.getAnimations().filter(animation => stage.contains(animation.effect?.target));
+// The film's own time: an animation that moves nothing, on the same clock as the stage's.
+const time = new Animation(new KeyframeEffect(null, null, LENGTH * 1000));
+held.push(time);
 for (const animation of held) animation.pause();
 
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// The position, and the readout. Each change to them has the page drawn again, so while the film
+// plays the thumb moves only when it would move by a pixel of the screen, and the readout's words
+// are set only when they change, once a second.
+let at = -1;
+let said = '';
+let pixels = 0;
+new ResizeObserver(([{ contentRect, devicePixelContentBoxSize }]) => {
+  pixels = devicePixelContentBoxSize?.[0].inlineSize ?? contentRect.width * devicePixelRatio;
+}).observe(range);
+function follow(s, exactly) {
+  if (exactly || Math.abs(s - at) * pixels >= LENGTH) range.value = at = s;
+  const words = `${clock(s)} / ${clock(LENGTH)}`;
+  if (words !== said) readout.textContent = said = words;
+}
 function show(seconds) {
   const s = Math.min(LENGTH, Math.max(0, seconds));
   for (const animation of held) animation.currentTime = s * 1000;
-  range.value = s;
-  readout.textContent = `${clock(s)} / ${clock(LENGTH)}`;
+  follow(s, true);
 }
 show(0);
 
@@ -1129,15 +1143,25 @@ if (new URLSearchParams(location.search).has('render')) {
     toggle.ariaLabel = label;
     press.ariaLabel = name === 'new' || name === 'ended' ? 'Play, with sound' : label;
   };
-  // The music's own clock moves in steps; between them the film runs on the frame clock, and is
-  // set back on the music whenever the two are more than a frame or so apart.
-  let from = 0, since = 0;
-  const tick = now => {
-    if (audio.paused) return;
-    let s = from + (now - since) / 1000;
-    if (Math.abs(s - audio.currentTime) > 0.05) { from = s = audio.currentTime; since = now; }
-    show(s);
+  // An animation played after its end starts over, so each is put back where the music is once all
+  // of them play. The music's own clock moves in steps, so the film is only set back on it past that.
+  let ticking = false;
+  const tick = () => {
+    if (audio.paused || time.playState !== 'running') return (ticking = false);
+    const s = time.currentTime / 1000;
+    if (Math.abs(s - audio.currentTime) > 0.05) show(audio.currentTime);
+    else follow(s);
     requestAnimationFrame(tick);
+  };
+  const run = () => {
+    for (const animation of held) animation.play();
+    show(audio.currentTime);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(tick);
+  };
+  const hold = () => {
+    for (const animation of held) animation.pause();
   };
   const turn = () => {
     if (!audio.paused) return audio.pause();
@@ -1145,15 +1169,14 @@ if (new URLSearchParams(location.search).has('render')) {
     if (audio.readyState < 3) state('loading');
     audio.play().catch(() => state(audio.currentTime ? 'paused' : 'new'));
   };
-  audio.addEventListener('playing', () => { from = audio.currentTime; since = performance.now(); state('playing'); requestAnimationFrame(tick); });
-  audio.addEventListener('pause', () => { if (!audio.ended) { show(audio.currentTime); state('paused'); } });
-  audio.addEventListener('ended', () => { show(LENGTH); state('ended'); });
-  audio.addEventListener('waiting', () => { if (!audio.paused) state('loading'); });
+  audio.addEventListener('playing', () => { state('playing'); run(); });
+  audio.addEventListener('pause', () => { if (!audio.ended) { hold(); show(audio.currentTime); state('paused'); } });
+  audio.addEventListener('ended', () => { hold(); show(LENGTH); state('ended'); });
+  audio.addEventListener('waiting', () => { if (!audio.paused) { hold(); state('loading'); } });
   press.addEventListener('click', turn);
   toggle.addEventListener('click', turn);
   range.addEventListener('input', () => {
     audio.currentTime = range.valueAsNumber;
-    from = range.valueAsNumber; since = performance.now();
     show(range.valueAsNumber);
     if (audio.paused && frame.dataset.state !== 'paused') state('paused');
   });
@@ -1161,11 +1184,6 @@ if (new URLSearchParams(location.search).has('render')) {
     if (event.target.closest('button, input, a') || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key === ' ' || event.key === 'k') { event.preventDefault(); turn(); }
   });
-  const full = document.querySelector('.full');
-  if (frame.requestFullscreen) {
-    full.hidden = false;
-    full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen()));
-  }
 }
 </script>
 </body>

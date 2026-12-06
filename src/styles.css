@@ -54,6 +54,9 @@
   --control-edge-width: 0px;
   --dur-feedback: 50ms;
   --dur-fade: 90ms;
+  /* One plane sliding out of another: the shortest time public/morph.js gives a plane, on its curve. */
+  --dur-slide: 180ms;
+  --ease-slide: cubic-bezier(0.2, 0, 0, 1);
 
   --font: 'Zalando Sans', 'Gothic A1', system-ui, -apple-system, sans-serif;
   --font-ja: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
@@ -300,131 +303,78 @@ h1 rt {
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-/* A work in two forms: an essay, and a film cut from it. Without a pointer to hover with, they are
-   two buttons side by side: the title, and the second form's name. */
+/* A work in two forms: an essay, and a film cut from it. The film's button stands against the
+   essay's, parted from it by a seam. */
 .work-pair {
+  --part: 2px;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--part);
 }
 
-.pair-size,
-.pair-title + .pair-form {
-  display: none;
-}
+/* Under a pointer, where there is room beside it, the film's button waits beneath the essay's, and
+   slides out of its far edge when the pointer or the keyboard's focus reaches either of them; it
+   slides back in when they leave. It lies over whatever is there, so nothing else moves, and it
+   comes and goes as the leave dialog's plane does (App.jsx): on transform and opacity alone, taking
+   the essay's place at the start and giving it back at the end.
 
-/* Under a pointer it is one button, and it parts in two when the pointer or the keyboard's focus
-   reaches it: the plane divides down the middle, and the title gives way to the names of the forms.
-
-   Everything drawn is placed against the item and only fades. The two halves lie under the whole
-   plane, which fades off them. The links are what take the press: each the whole item at rest, half
-   of it once parted. So a page opens out of the half that was pressed and closes into the whole
-   button (public/morph.js measures the link). An unseen copy of the title keeps the item's size. */
-@media (hover: hover) and (pointer: fine) {
+   Its page opens out of it, and closes back into the essay's button, where it then waits
+   (public/morph.js measures the link). A seam's width of the item reaches across to it, so a pointer
+   crossing the seam keeps it out. */
+@media (hover: hover) and (pointer: fine) and (min-width: 36em) {
   .work-pair {
-    --part: 2px;
     position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 var(--part);
-    border-radius: var(--radius-floor);
+    z-index: 1;
   }
 
-  .work-pair::before {
+  .work-pair::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--plane-raised);
-    box-shadow: inset 0 0 0 var(--control-edge-width) var(--ink-boundary);
-    pointer-events: none;
-    transition: opacity var(--dur-fade) linear;
-  }
-
-  .pair-size {
-    display: block;
-    grid-area: 1 / 1 / 2 / 3;
-    min-height: var(--work-height);
-    padding: var(--space-2) var(--inset-control-compact);
-    font: var(--text-work);
-    visibility: hidden;
-  }
-
-  .work-pair .work-link {
-    position: static;
-    isolation: auto;
-    grid-area: 1 / 1 / 2 / 3;
-    min-height: 0;
-    padding: 0;
-  }
-
-  .work-pair .work-link:last-of-type {
-    pointer-events: none;
-  }
-
-  /* The halves wait under the whole plane, and are drawn only while it is off them. */
-  .work-pair .work-link::before {
-    inset: 0 calc(50% + var(--part) / 2) 0 0;
-    visibility: hidden;
-    transition:
-      background-color var(--dur-feedback) linear,
-      visibility 0s linear var(--dur-fade);
-  }
-
-  .work-pair .work-link:last-of-type::before {
-    inset: 0 0 0 calc(50% + var(--part) / 2);
-  }
-
-  /* The title where every button's label is; each form's name at the same inset in its half. */
-  .pair-title,
-  .work-pair .pair-form {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--inset-control-compact);
-    display: flex;
-    align-items: center;
-    transition: opacity var(--dur-fade) linear;
+    left: 100%;
+    width: var(--part);
+    pointer-events: none;
   }
 
-  .work-pair .pair-form {
+  .work-also {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + var(--part));
+    z-index: -1;
     opacity: 0;
+    pointer-events: none;
+    translate: calc(-100% - var(--part)) 0;
+    transition:
+      translate var(--dur-slide) var(--ease-slide),
+      opacity calc(var(--dur-slide) * 0.3) linear calc(var(--dur-slide) * 0.7);
   }
 
-  .work-pair .work-link:last-of-type > .pair-form {
-    left: calc(50% + var(--part) / 2 + var(--inset-control-compact));
+  /* Focused, it still slides out from beneath, not over the essay's title. */
+  .work-also:focus-visible {
+    z-index: -1;
   }
 
-  .work-pair:is(:hover, :has(:focus-visible))::before {
-    opacity: 0;
-  }
-
-  .work-pair:is(:hover, :has(:focus-visible)) .work-link {
-    grid-column: 1;
-  }
-
-  .work-pair:is(:hover, :has(:focus-visible)) .work-link:last-of-type {
-    grid-column: 2;
+  .work-pair:is(:hover, :has(:focus-visible))::after,
+  .work-pair:is(:hover, :has(:focus-visible)) .work-also {
     pointer-events: auto;
   }
 
-  .work-pair:is(:hover, :has(:focus-visible)) .work-link::before {
-    visibility: visible;
-    transition-delay: 0s;
-  }
-
-  /* The title is gone, not only faded, once it is out: a page opening from here then brings its
-     heading up from where the title was, with nothing left behind in the button. */
-  .work-pair:is(:hover, :has(:focus-visible)) .pair-title {
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--dur-fade) linear,
-      visibility 0s linear var(--dur-fade);
-  }
-
-  .work-pair:is(:hover, :has(:focus-visible)) .pair-form {
+  .work-pair:is(:hover, :has(:focus-visible)) .work-also {
     opacity: 1;
+    translate: none;
+    transition:
+      translate var(--dur-slide) var(--ease-slide),
+      opacity calc(var(--dur-slide) * 0.15) linear;
+  }
+
+  /* Under reduced motion it fades in its place. */
+  @media (prefers-reduced-motion: reduce) {
+    .work-also,
+    .work-pair:is(:hover, :has(:focus-visible)) .work-also {
+      translate: none;
+      transition: opacity 160ms linear;
+    }
   }
 }
 
