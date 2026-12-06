@@ -13,8 +13,15 @@ const WORK = [
 
 // Essays on this origin, in the order they are shown. They follow the work as buttons of the same
 // kind. Opening one grows its page out of the button, and the title travels into the page's heading.
+// An essay may have a second form on a page of its own (`also`). Its button then parts in two under
+// the pointer or the focus, one for each form: see WorkPair.
 const ESSAYS = [
-  { name: "The Defender's Widowmaker", href: '/defenders-widowmaker/' },
+  {
+    name: "The Defender's Widowmaker",
+    href: '/defenders-widowmaker/',
+    form: 'Essay',
+    also: { form: 'Serenade', href: '/defenders-widowmaker/serenade/' },
+  },
   { name: 'Machines of Loving Export Controls', href: '/loving-controls/' },
   { name: 'You are not ensuring', href: '/you-are-not/' },
 ];
@@ -40,6 +47,29 @@ function SiteLink({ href, children, className = '', label, sibling = false, acro
     >
       {children}
     </a>
+  );
+}
+
+// A work in two forms. Without a pointer to hover with, it is two buttons: the title, and the second
+// form's name. Under a pointer it is one button that parts in two (styles.css). Each link is named
+// in full, since what it shows is only half of that. The first copy of the title is never seen: it
+// keeps the item as wide as its title while the links' own contents are placed over it.
+function WorkPair({ item }) {
+  return (
+    <li className="work-item work-pair">
+      <span className="work-name pair-size" aria-hidden="true">
+        {item.name}
+      </span>
+      <SiteLink href={item.href} className="work-link" label={`${item.name}, ${item.form}`}>
+        <span className="work-name pair-title" data-morph-part="title">
+          {item.name}
+        </span>
+        <span className="work-name pair-form">{item.form}</span>
+      </SiteLink>
+      <SiteLink href={item.also.href} className="work-link" label={`${item.name}, ${item.also.form}`}>
+        <span className="work-name pair-form">{item.also.form}</span>
+      </SiteLink>
+    </li>
   );
 }
 
@@ -170,7 +200,7 @@ export default function App() {
           <nav className="link-groups" aria-label="Personal links">
             <section className="link-group" aria-label="Work and essays">
               <ul className="work-list">
-                {[...WORK, ...ESSAYS].map(item => (
+                {[...WORK, ...ESSAYS].map(item => item.also ? <WorkPair key={item.href} item={item} /> : (
                   <li key={item.href} className="work-item">
                     <SiteLink
                       href={item.href}

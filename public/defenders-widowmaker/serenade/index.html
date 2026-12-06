@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine kleine Defendermusik</title>
+<meta name="description" content="The Defender&#x27;s Widowmaker, in 77 seconds, to the end of Mozart&#x27;s Serenade No. 13.">
+<link rel="canonical" href="https://mercuriusdream.com/defenders-widowmaker/serenade/">
+<meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="霧雲">
+<meta property="og:title" content="Eine kleine Defendermusik">
+<meta property="og:description" content="The Defender&#x27;s Widowmaker, in 77 seconds, to the end of Mozart&#x27;s Serenade No. 13.">
+<meta property="og:url" content="https://mercuriusdream.com/defenders-widowmaker/serenade/">
+<meta name="twitter:creator" content="@mercuriusdream">
+<link rel="icon" type="image/png" href="/avatar.png">
+<link rel="apple-touch-icon" href="/avatar.png">
+<link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/morph.css">
+<script src="/morph.js"></script>
+<style>
+/* The same faces and planes as the essay this film is cut from. */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
+  unicode-range: U+304D-3050, U+3082, U+308A, U+3099, U+96F2, U+9727;
+}
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
+  --plane-raised: light-dark(oklch(0.995 0.002 250), oklch(0.245 0.005 250));
+  --plane-control: light-dark(oklch(0.9 0.005 250), oklch(0.3 0.006 250));
+  --plane-control-hover: light-dark(oklch(0.865 0.006 250), oklch(0.355 0.006 250));
+  --ink-1: light-dark(oklch(0.24 0.01 250), oklch(0.95 0.004 250));
+  --ink-2: light-dark(oklch(0.42 0.01 250), oklch(0.78 0.006 250));
+  --ink-rule: light-dark(oklch(0.62 0.01 250), oklch(0.5 0.01 250));
+  --link: light-dark(oklch(0.5 0.17 255), oklch(0.79 0.11 255));
+  --focus: light-dark(oklch(0.55 0.18 255), oklch(0.74 0.13 255));
+  --font: 'Zalando Sans', system-ui, -apple-system, sans-serif;
+  --serif: 'Iowan Old Style', Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --edge: clamp(2rem, 11vw, 12rem);
+  --gutter: 2rem;
+  --control: 2.75rem;
+  --inset: 1rem;
+  --radius: 0.1875rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--plane); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--ink-1);
+  background: var(--plane);
+  font: 400 1.0625rem/1.6 var(--font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 100rem; margin: 0 auto; }
+
+::selection { background: color-mix(in oklch, var(--link) 24%, transparent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 var(--inset);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: none;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 50ms linear;
+}
+.chip:hover { background: var(--plane-control); }
+.chip:active { background: var(--plane-control-hover); }
+.chip svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.2; }
+.icon { justify-content: center; width: var(--control); padding: 0; }
+.chip.icon svg { width: 1.25rem; height: 1.25rem; }
+
+.top { display: flex; justify-content: space-between; padding: 1.5rem calc(var(--edge) - var(--inset)) 0; }
+.top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+/* The film's other form, the essay: a raised plane, as the home page's buttons are, at the far end
+   from the way back. Its page opens out of this plane. */
+.form { background: var(--plane-raised); }
+
+main { padding-inline: var(--gutter); }
+
+/* The film: a 1920 by 1080 stage, authored in its own pixels and scaled to the frame, as the essay's
+   captures are. It is as wide as the page lets it be while its whole height stays on the screen. */
+.film { margin-top: 1.25rem; }
+
+.frame {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc((100svh - 8.5rem) * 16 / 9));
+  min-width: min(100%, 20rem);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0d0e11;
+}
+
+.frame:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+.frame:fullscreen .stage { left: calc((100vw - min(100vw, 100vh * 16 / 9)) / 2); top: calc((100vh - min(100vh, 100vw * 9 / 16)) / 2);
+  scale: tan(atan2(min(100vw, 100vh * 16 / 9), 1920px)); }
+
+/* The press that starts and stops it lies over the whole frame. Before the first press it carries
+   the poster; while the film is stopped part way, a mark that it is stopped. */
+.press {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #f2f3f5;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.press:focus-visible { outline-offset: -4px; }
+
+.poster { display: grid; justify-items: center; gap: 0.9em; padding: 1em; font-size: clamp(0.8rem, 2.4cqw, 2.1rem); line-height: 1.15; }
+.poster b { font-weight: 400; font-size: 2.4em; letter-spacing: -0.02em; text-wrap: balance; }
+.poster span { color: #a4a8b0; }
+.mark { display: grid; place-items: center; width: 3.2em; height: 3.2em; border-radius: 50%; background: #f2f3f5; }
+.mark svg { width: 1.3em; height: 1.3em; fill: #0d0e11; translate: 0.08em 0; }
+
+/* Stopped part way, the frame dims under the mark. At the end the last card stands as it is. */
+.frame[data-state='paused'] .press { background: rgb(13 14 17 / 0.5); }
+.frame:not([data-state='new']) .poster b,
+.frame:not([data-state='new']) .poster > span:last-child,
+.frame:is([data-state='playing'], [data-state='loading'], [data-state='ended']) .poster { display: none; }
+
+.controls { display: flex; align-items: center; gap: 0.5rem; width: min(100%, calc((100svh - 8.5rem) * 16 / 9)); margin: 0.5rem auto 0; }
+.controls input { flex: 1; min-width: 0; height: var(--control); margin: 0; accent-color: var(--ink-1); }
+.controls output { min-width: 6.2em; color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; text-align: end; }
+.controls .i-pause, .frame[data-state='playing'] ~ .controls .i-play { display: none; }
+.frame[data-state='playing'] ~ .controls .i-pause { display: block; }
+.controls svg { fill: currentColor; stroke: none; }
+
+article { max-width: 46.75rem; margin: 0 auto; }
+
+h1 {
+  margin: clamp(2rem, 7vh, 4rem) 0 0;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 { margin: 2.75rem 0 0.9rem; font-size: 1.5rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; }
+
+.byline { display: flex; align-items: center; gap: 0.75rem; margin: 0.9rem 0 1.7rem; }
+.byline a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-1);
+  font: 400 0.875rem/1 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif; text-decoration: none; }
+.byline img { width: 1.5rem; height: 1.5rem; }
+
+.text { font-size: 1rem; line-height: 1.65; }
+p { margin: 0 0 1.15em; text-wrap: pretty; }
+.text a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent); }
+.text a:hover { text-decoration-color: currentColor; }
+
+/* The film, in words: every line as it appears, when, and where it was said. */
+.lines { margin: 0; padding: 0; list-style: none; }
+.lines li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0 0.75rem; padding: 0.7rem 0; border-top: 1px solid color-mix(in oklch, var(--ink-rule) 35%, transparent); }
+.lines time { color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; line-height: 1.89; }
+.lines q { quotes: none; }
+.lines small { display: block; color: var(--ink-2); font-size: 0.875rem; }
+
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; margin-top: clamp(5rem, 12vw, 9rem); padding: 0 calc(var(--edge) - var(--inset)) 1.5rem; }
+.handle { color: var(--ink-2); cursor: default; }
+.handle:hover { background: none; }
+
+/* Stage. Everything on it is placed in time by one clock, in seconds from the first note: a scene is
+   on between --in and --out, a line arrives at --t, and a capture plays its story (the one it plays
+   to the scroll in the essay) from --at for --len. Nothing here runs by itself: the script at the end
+   of the page holds every animation and sets its time from the music. */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  scale: tan(atan2(100cqw, 1920px));
+  color: #f2f3f5;
+  background: #0d0e11;
+  font: 400 40px/1.3 var(--font);
+  text-align: left;
+  color-scheme: dark;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  background: var(--bg, #0d0e11);
+  animation: on linear calc((var(--out) - var(--in)) * 1s) calc(var(--in) * 1s);
+}
+@keyframes on { from, to { visibility: visible; } }
+
+.card { display: flex; flex-direction: column; justify-content: center; padding: 0 180px 0 160px; }
+.stage p { margin: 0; text-wrap: balance; }
+.q { max-width: 1580px; font-size: 104px; font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
+.q.m { font-size: 84px; line-height: 1.1; }
+.q.s { font-size: 68px; line-height: 1.14; letter-spacing: -0.015em; }
+.q.loud { font-weight: 600; }
+.nb { white-space: nowrap; }
+.src { margin-top: 44px !important; color: #a4a8b0; font-size: 32px; }
+
+.in { animation: in 0.6s cubic-bezier(0.2, 0, 0, 1) calc(var(--t) * 1s) both; }
+@keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* A capture, held by a camera: the camera's view is a rectangle of the capture, and its keyframes
+   (written by the build from the cut list) put that rectangle on the stage. */
+.cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cap { position: absolute; left: 0; top: 0; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); overflow: hidden; }
+.cap-body { position: relative; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); overflow: hidden; }
+
+.pill {
+  position: absolute;
+  max-width: 480px;
+  padding: 18px 26px 20px;
+  border-radius: 6px;
+  color: #f2f3f5;
+  background: #24262b;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  visibility: hidden;
+  animation: on linear calc((var(--out) - var(--in)) * 1s) calc(var(--in) * 1s);
+}
+.pill.br { right: 56px; bottom: 56px; }
+.pill.tl { left: 56px; top: 56px; }
+.pill.tr { right: 56px; top: 70px; }
+.pill.narrow { max-width: 330px; right: 40px; }
+
+/* The benchmark, as three bars. */
+.bars { display: grid; gap: 26px; margin-top: 64px; }
+.bar { display: grid; grid-template-columns: 560px 1fr 130px; align-items: center; gap: 28px; font-size: 36px; }
+.bar i { display: block; width: calc(var(--v) * 100%); height: 44px; border-radius: 4px; background: #5d626c; transform-origin: 0 50%;
+  animation: grow 0.7s cubic-bezier(0.2, 0, 0, 1) calc(var(--t) * 1s) both; }
+.bar.first i { background: #f2f3f5; }
+.bar b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.bar span, .bar b { animation: in 0.4s cubic-bezier(0.2, 0, 0, 1) calc(var(--t) * 1s) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+
+/* The posts, set as their own headlines. */
+.head { align-items: center; padding: 0 120px; text-align: center; }
+.kicker { margin-bottom: 36px !important; color: #a4a8b0; font-size: 34px; }
+.hl { font-size: 124px; font-weight: 600; line-height: 1.04; letter-spacing: -0.025em; }
+.hl.long { font-size: 92px; }
+.punch { transform-origin: 50% 80.9%; animation: punch step-end 3.76s 64.24s both; }
+@keyframes punch {
+  from { transform: none; }
+  13.3% { transform: translateY(-52px) scale(1.6); }
+  30.9%, to { transform: translateY(-104px) scale(2.4); }
+}
+
+.quiet { align-items: center; text-align: center; }
+.quiet .q { font-size: 52px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.quiet .src { margin-top: 30px !important; font-size: 28px; }
+
+.end { align-items: center; gap: 0; text-align: center; }
+.end .t { font-size: 96px; letter-spacing: -0.02em; line-height: 1.06; }
+.end .u { margin-top: 26px; color: #a4a8b0; font-size: 40px; }
+.end .n { margin-top: 84px; color: #a4a8b0; font-size: 28px; line-height: 1.5; }
+
+/* The labs' own posts, redrawn at their own sizes. A view is a 16 by 9 window on one of them, authored
+   in the page's pixels and scaled to the stage; its lines break where the page breaks them. */
+.view { position: absolute; left: 0; top: 0; width: calc(var(--w) * 1px); height: calc(var(--w) * 0.5625px); overflow: hidden;
+  transform-origin: 0 0; transform: scale(calc(1920 / var(--w))); }
+.view .t { position: absolute; margin: 0; white-space: nowrap; }
+.view u { text-decoration-thickness: 1px; text-underline-offset: 3.5px; }
+.view .mid { left: 0; width: 100%; text-align: center; }
+
+/* The marker. Its yellow is the film's one colour, and it only ever lies on a lab's published words. */
+mark { margin: 0 -2px; padding: 0 2px; color: inherit; background: linear-gradient(#ffe45c, #ffe45c) no-repeat 0 0 / 0% 100%;
+  animation: mark 0.2s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--t) * 1s) both; }
+@keyframes mark { to { background-size: 100% 100%; } }
+/* On a black page the words under the marker turn black exactly where it has passed: they are
+   filled by a second layer, half white and half black, that slides with the marker's edge. */
+.oai mark { color: transparent; background: linear-gradient(90deg, #000 50%, #fff 50%) no-repeat 100% 0 / 200% 100%, linear-gradient(#ffe45c, #ffe45c) no-repeat 0 0 / 0% 100%;
+  -webkit-background-clip: text, border-box; background-clip: text, border-box; animation-name: mark-on-black; }
+.oai mark u { text-decoration-color: #000; }
+@keyframes mark-on-black { to { background-position: 0 0, 0 0; background-size: 200% 100%, 100% 100%; } }
+
+.pin { position: absolute; max-width: 600px; visibility: hidden; animation: on linear calc((var(--out) - var(--in)) * 1s) calc(var(--in) * 1s); }
+.pin q { quotes: none; padding: 4px 14px 7px; color: #111; background: #ffe45c; font-size: 32px; font-weight: 600; line-height: 1.56;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pin small { display: block; width: fit-content; margin-top: 14px; padding: 5px 12px 7px; border-radius: 4px; color: #c9ccd2; background: rgb(13 14 17 / 0.88); font-size: 24px; line-height: 1.2; }
+.pin.big q { font-size: 40px; }
+.pin.slim { max-width: 356px; }
+.pin.slim q { font-size: 28px; }
+
+/* OpenAI's pages: white on black, in the site's own sans, tracked to the width theirs sets at. */
+.oai { color: #fff; background: #000; font: 400 17px/28px var(--font); letter-spacing: -0.37px; }
+.oai h2 { font-size: 28px; font-weight: 500; line-height: 34px; letter-spacing: -0.7px; }
+.oai h3 { font-size: 22px; font-weight: 500; line-height: 27.72px; letter-spacing: -0.5px; }
+.oai b { font-weight: 600; }
+.oai ul { padding: 0 0 0 28px; }
+.oai li { margin-bottom: 8px; }
+.oai .tabs { position: absolute; display: flex; align-items: center; gap: 24px; height: 50px; padding: 0 20px 0 4px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 25px; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; }
+.oai .tabs b { display: grid; place-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #1f1f1f; font-weight: 500; }
+.oai .box { position: absolute; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 18px; }
+
+.oai-nav { position: absolute; inset: 0 0 auto; height: 64px; font-size: 13px; font-weight: 500; line-height: 19.68px; letter-spacing: -0.1px; }
+.oai-nav > * { position: absolute; top: 22.2px; }
+.oai-nav strong { left: 272px; top: 17px; font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -0.7px; }
+.oai-nav svg { left: 920px; top: 25px; width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.4; opacity: 0.7; }
+.oai-nav i { top: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border-radius: 40px; font-size: 14px; font-style: normal; }
+.oai-nav i svg { position: static; width: 10px; height: 10px; opacity: 1; stroke: currentColor; }
+.oai-nav .login { left: 1406.5px; width: 95.9px; background: rgb(255 255 255 / 0.12); }
+.oai-nav .try { left: 1510.3px; width: 137.7px; color: #000; background: #fff; }
+
+/* GPT-6 Cyber: the sun coming up over a planet's edge, through a field of code. */
+.ocy-sky { position: absolute; inset: 0 0 auto; height: 720px; background:
+  radial-gradient(ellipse 300px 150px at 960px 510px, rgb(255 228 212), rgb(250 184 150 / 0.82) 40%, rgb(216 108 62 / 0.34) 72%, transparent),
+  radial-gradient(ellipse 700px 330px at 960px 540px, rgb(164 78 42 / 0.56), rgb(98 42 22 / 0.3) 55%, transparent),
+  radial-gradient(ellipse 1500px 560px at 960px 640px, rgb(88 36 18 / 0.5), rgb(40 16 8 / 0.25) 60%, transparent); }
+.ocy-glyphs { position: absolute; inset: 0; color: rgb(238 216 204); font: 400 13px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
+.ocy-glyphs i { position: absolute; font-style: normal; }
+.ocy-planet { position: absolute; left: -2275px; top: 518px; width: 6470px; height: 6470px; border-radius: 50%; background: #000;
+  box-shadow: 0 -1px 3px rgb(255 206 176 / 0.95), 0 -3px 12px rgb(240 130 78 / 0.85), 0 -8px 36px rgb(214 92 44 / 0.5); }
+.ocy-shade { position: absolute; left: 380px; top: 518px; width: 1160px; height: 200px; background: radial-gradient(ellipse 50% 100% at 50% 0, rgb(96 84 80 / 0.92), rgb(52 46 44 / 0.5) 45%, transparent 72%); }
+.ocy-edges { position: absolute; inset: 0 0 auto; height: 720px; background: linear-gradient(90deg, rgb(0 0 0 / 0.78), transparent 34%, transparent 66%, rgb(0 0 0 / 0.78)), linear-gradient(#000 4%, transparent 26%); }
+.oai-meta { top: 696px; display: flex; justify-content: center; gap: 16px; font-size: 14px; font-weight: 500; line-height: 19.6px; letter-spacing: -0.15px; }
+.oai-meta i { font-style: normal; opacity: 0.6; }
+.oai-h1 { top: 747.6px; font-size: 64px; font-weight: 450; line-height: 64px; letter-spacing: -3px; }
+.oai-sub { top: 963.6px; }
+.oai-cta { top: 1051.6px; display: flex; justify-content: center; gap: 20px; font-size: 14px; font-weight: 500; letter-spacing: -0.15px; line-height: 40px; }
+.oai-cta > * { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 20px; border-radius: 40px; background: rgb(255 255 255 / 0.12); }
+.oai-cta b { color: #000; background: #fff; font-weight: 500; }
+.oai-cta svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* GPT-6.2: two arms of stars, a sun at the end of one and a flare at the end of the other. */
+.o62 { background: linear-gradient(#000 20%, #02050b 70%, #040c16); }
+.o62-stars { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; box-shadow: 442px 153px 1.4px 0.4px rgb(255 238 208 / 0.59), 582px 144px 3.9px 2.6px rgb(255 246 228 / 0.93), 1120px 307px 1.3px 0.3px rgb(255 238 208 / 0.81), 1077px 278px 1.5px 0.5px rgb(252 252 248 / 0.66), 758px 191px 0.7px 0.0px rgb(255 246 228 / 0.73), 406px 226px 1.7px 0.6px rgb(255 224 176 / 0.88), 664px 175px 3.2px 2.0px rgb(255 224 176 / 0.91), 1175px 358px 2.0px 0.9px rgb(252 252 248 / 0.69), 906px 223px 5.1px 3.7px rgb(255 224 176 / 0.86), 397px 191px 3.7px 2.4px rgb(255 246 228 / 0.85), 487px 174px 4.5px 3.2px rgb(255 238 208 / 0.91), 302px 235px 5.7px 4.3px rgb(255 224 176 / 1.00), 83px 601px 1.5px 0.5px rgb(255 246 228 / 0.99), 139px 328px 1.1px 0.1px rgb(255 246 228 / 0.54), 131px 265px 1.5px 0.5px rgb(255 238 208 / 0.98), 511px 151px 3.4px 2.2px rgb(255 238 208 / 0.97), 226px 295px 0.9px 0.0px rgb(252 252 248 / 0.94), 761px 185px 6.0px 4.6px rgb(255 238 208 / 0.96), 337px 210px 1.4px 0.4px rgb(255 246 228 / 0.56), 538px 146px 3.6px 2.3px rgb(255 238 208 / 0.96), -45px 410px 3.8px 2.5px rgb(255 238 208 / 0.86), 2px 336px 1.4px 0.4px rgb(255 238 208 / 0.79), 1146px 335px 0.7px 0.0px rgb(255 246 228 / 0.74), 928px 263px 4.7px 3.3px rgb(255 246 228 / 0.99), 956px 209px 1.2px 0.2px rgb(252 252 248 / 0.95), 1096px 306px 1.5px 0.4px rgb(252 252 248 / 0.69), 12px 469px 3.7px 2.5px rgb(252 252 248 / 0.96), 406px 150px 1.9px 0.8px rgb(255 246 228 / 0.76), 620px 178px 6.0px 4.6px rgb(255 246 228 / 0.92), 806px 179px 3.9px 2.6px rgb(255 238 208 / 0.93), 966px 255px 1.0px 0.0px rgb(252 252 248 / 0.83), 28px 305px 1.9px 0.8px rgb(252 252 248 / 0.61), 1152px 335px 1.9px 0.9px rgb(255 246 228 / 0.86), 1170px 355px 1.1px 0.1px rgb(255 238 208 / 0.92), 339px 181px 1.9px 0.8px rgb(252 252 248 / 0.66), 1069px 285px 1.1px 0.1px rgb(255 224 176 / 0.65), 1039px 255px 0.7px 0.0px rgb(255 224 176 / 0.62), 147px 339px 1.6px 0.5px rgb(255 224 176 / 0.98), 901px 220px 2.9px 1.7px rgb(252 252 248 / 0.93), 6px 511px 2.0px 0.9px rgb(255 238 208 / 0.70), 1037px 253px 1.7px 0.6px rgb(255 238 208 / 0.73), 128px 276px 1.6px 0.5px rgb(255 224 176 / 0.73), 855px 216px 1.6px 0.5px rgb(255 246 228 / 0.61), 1159px 317px 1.8px 0.7px rgb(255 224 176 / 0.63), 962px 221px 4.0px 2.7px rgb(252 252 248 / 0.97), 641px 177px 5.5px 4.1px rgb(255 238 208 / 0.93), 917px 199px 1.9px 0.9px rgb(252 252 248 / 0.97), 602px 167px 1.4px 0.4px rgb(255 224 176 / 0.92), 722px 193px 1.0px 0.0px rgb(252 252 248 / 0.98), 1104px 297px 4.7px 3.3px rgb(255 224 176 / 0.94), 60px 266px 0.7px 0.0px rgb(255 246 228 / 0.76), 449px 150px 1.6px 0.6px rgb(255 246 228 / 0.97), 589px 152px 1.0px 0.0px rgb(252 252 248 / 0.56), 521px 128px 1.1px 0.1px rgb(255 238 208 / 0.71), -24px 512px 0.7px 0.0px rgb(255 238 208 / 0.61), 889px 217px 0.8px 0.0px rgb(255 246 228 / 0.93), 795px 163px 0.7px 0.0px rgb(252 252 248 / 0.91), 742px 177px 1.0px 0.0px rgb(255 238 208 / 0.93), 796px 175px 1.8px 0.8px rgb(255 238 208 / 0.66), 322px 200px 1.9px 0.9px rgb(255 238 208 / 0.94), 107px 351px 2.0px 0.9px rgb(255 238 208 / 0.60), 813px 181px 1.2px 0.2px rgb(255 224 176 / 0.56), 613px 146px 0.9px 0.0px rgb(255 246 228 / 0.74), -9px 376px 1.3px 0.3px rgb(255 238 208 / 0.59), 228px 180px 0.8px 0.0px rgb(255 246 228 / 0.57), 897px 207px 1.3px 0.3px rgb(255 224 176 / 0.72), 808px 183px 0.9px 0.0px rgb(252 252 248 / 0.68), 434px 172px 5.5px 4.1px rgb(255 224 176 / 0.98), 1035px 244px 1.2px 0.2px rgb(255 238 208 / 0.75), 1190px 373px 1.7px 0.7px rgb(255 238 208 / 0.91), 507px 149px 1.8px 0.7px rgb(255 238 208 / 0.70), 961px 226px 0.7px 0.0px rgb(255 224 176 / 1.00), 1144px 322px 1.1px 0.1px rgb(255 238 208 / 0.83), 690px 172px 1.6px 0.5px rgb(255 246 228 / 0.88), 1194px 374px 1.0px 0.0px rgb(252 252 248 / 0.75), 994px 238px 1.1px 0.1px rgb(255 224 176 / 0.78), 656px 165px 1.6px 0.5px rgb(255 246 228 / 0.77), 891px 196px 1.2px 0.2px rgb(255 238 208 / 0.93), 645px 161px 1.1px 0.1px rgb(252 252 248 / 0.80), 359px 230px 1.1px 0.1px rgb(255 224 176 / 0.51), 991px 238px 1.6px 0.6px rgb(255 246 228 / 0.95), 1027px 242px 0.8px 0.0px rgb(255 238 208 / 0.71), 589px 168px 2.0px 0.9px rgb(252 252 248 / 0.57), 1176px 365px 4.2px 3.0px rgb(255 246 228 / 0.88), -46px 406px 1.6px 0.6px rgb(252 252 248 / 0.80), 818px 178px 1.8px 0.8px rgb(255 238 208 / 0.98), 962px 232px 1.8px 0.7px rgb(255 224 176 / 0.64), 775px 159px 3.8px 2.5px rgb(255 238 208 / 0.88), 312px 234px 0.7px 0.0px rgb(255 246 228 / 0.50), 222px 239px 1.1px 0.1px rgb(255 246 228 / 0.96), 98px 416px 1.2px 0.2px rgb(255 224 176 / 0.67), 979px 228px 5.5px 4.1px rgb(255 238 208 / 0.92), 971px 236px 5.6px 4.2px rgb(255 224 176 / 0.89), 998px 232px 1.5px 0.5px rgb(252 252 248 / 0.94), 88px 410px 1.6px 0.6px rgb(255 224 176 / 0.91), -86px 567px 1.7px 0.6px rgb(252 252 248 / 0.86), 905px 216px 1.7px 0.6px rgb(255 224 176 / 0.95), 244px 221px 1.6px 0.6px rgb(255 224 176 / 0.72), 1040px 268px 2.0px 0.9px rgb(255 238 208 / 0.54), 1089px 277px 1.8px 0.7px rgb(255 224 176 / 0.90), 689px 151px 5.4px 4.0px rgb(255 224 176 / 0.97), 186px 269px 0.7px 0.0px rgb(252 252 248 / 0.53), 683px 165px 5.3px 3.9px rgb(255 224 176 / 0.86), 844px 209px 1.0px 0.0px rgb(255 238 208 / 0.74), 1137px 329px 1.8px 0.7px rgb(255 224 176 / 0.84), 538px 162px 2.0px 0.9px rgb(252 252 248 / 0.88), 1189px 377px 0.8px 0.0px rgb(252 252 248 / 0.98), 792px 188px 1.3px 0.2px rgb(252 252 248 / 0.96), 229px 287px 1.1px 0.1px rgb(252 252 248 / 0.71), 273px 218px 0.8px 0.0px rgb(255 238 208 / 0.89), 164px 307px 2.0px 0.9px rgb(255 246 228 / 0.66), 74px 316px 1.3px 0.3px rgb(255 238 208 / 0.72), 1115px 322px 1.6px 0.5px rgb(252 252 248 / 0.93), 505px 201px 1.8px 0.7px rgb(255 246 228 / 0.74), 286px 288px 1.2px 0.2px rgb(255 224 176 / 0.89), 135px 359px 2.0px 0.9px rgb(252 252 248 / 0.90), 925px 213px 3.9px 2.7px rgb(255 224 176 / 0.99), 1066px 274px 1.4px 0.4px rgb(255 246 228 / 0.58), 1035px 244px 1.8px 0.8px rgb(255 246 228 / 0.68), 737px 179px 0.8px 0.0px rgb(255 224 176 / 0.51), 144px 338px 1.3px 0.3px rgb(255 246 228 / 0.77), 677px 202px 1.1px 0.1px rgb(255 246 228 / 0.78), 1194px 384px 3.3px 2.1px rgb(252 252 248 / 0.95), 979px 227px 1.9px 0.8px rgb(252 252 248 / 0.62), 704px 175px 1.8px 0.7px rgb(255 238 208 / 0.95), -33px 246px 2.0px 0.9px rgb(252 252 248 / 0.78), 39px 413px 3.9px 2.6px rgb(255 224 176 / 0.93), 931px 240px 3.3px 2.1px rgb(255 246 228 / 0.87), 820px 197px 4.4px 3.1px rgb(255 246 228 / 0.87), 67px 429px 1.1px 0.1px rgb(252 252 248 / 0.96), 68px 346px 1.4px 0.3px rgb(252 252 248 / 0.81), 940px 217px 1.0px 0.0px rgb(255 246 228 / 0.63), 90px 322px 1.0px 0.0px rgb(255 224 176 / 0.89), 1062px 270px 2.0px 0.9px rgb(255 238 208 / 0.68), 635px 195px 1.4px 0.4px rgb(255 238 208 / 0.78), -90px 370px 4.4px 3.1px rgb(252 252 248 / 0.95), 355px 192px 0.8px 0.0px rgb(255 238 208 / 0.62), 707px 174px 0.9px 0.0px rgb(255 224 176 / 0.80), 67px 308px 1.0px 0.0px rgb(255 224 176 / 0.92), 86px 282px 3.5px 2.2px rgb(255 238 208 / 0.90), 873px 188px 1.8px 0.7px rgb(255 246 228 / 0.58), 500px 185px 4.2px 2.9px rgb(255 224 176 / 0.93), 170px 223px 0.7px 0.0px rgb(255 238 208 / 0.70), 622px 182px 2.0px 0.9px rgb(252 252 248 / 0.88), 643px 169px 1.2px 0.2px rgb(252 252 248 / 0.56), 91px 332px 1.3px 0.2px rgb(255 246 228 / 0.66), -31px 309px 1.5px 0.5px rgb(255 224 176 / 0.94), 1118px 316px 1.9px 0.8px rgb(255 246 228 / 0.74), 100px 326px 2.0px 0.9px rgb(255 246 228 / 1.00), 969px 217px 1.5px 0.4px rgb(255 238 208 / 0.61), 944px 223px 5.5px 4.1px rgb(255 246 228 / 0.98), 705px 181px 0.7px 0.0px rgb(255 238 208 / 0.53), 1135px 311px 1.5px 0.5px rgb(255 246 228 / 0.65), 512px 191px 5.4px 4.0px rgb(252 252 248 / 0.98), 187px 231px 3.9px 2.6px rgb(255 224 176 / 0.98), -101px 397px 1.4px 0.4px rgb(255 238 208 / 0.60), 1124px 307px 1.1px 0.1px rgb(255 224 176 / 0.93), 953px 231px 1.3px 0.3px rgb(255 246 228 / 0.58), 1115px 302px 1.7px 0.6px rgb(255 224 176 / 0.90), 338px 141px 1.0px 0.0px rgb(255 224 176 / 0.95), 108px 310px 1.3px 0.3px rgb(255 246 228 / 0.72), 639px 170px 1.1px 0.1px rgb(255 224 176 / 0.71), 759px 220px 3.5px 2.2px rgb(255 246 228 / 0.88), 1136px 317px 1.7px 0.7px rgb(252 252 248 / 0.50), 1132px 314px 2.0px 0.9px rgb(255 224 176 / 0.83), 1004px 249px 1.6px 0.6px rgb(255 238 208 / 0.80), 1020px 251px 1.4px 0.4px rgb(255 224 176 / 0.89), 1032px 264px 1.5px 0.5px rgb(252 252 248 / 0.63), 149px 272px 1.9px 0.8px rgb(255 224 176 / 0.58), -104px 453px 1.0px 0.0px rgb(255 246 228 / 0.54), 1132px 321px 1.0px 0.0px rgb(255 238 208 / 0.53), 450px 134px 1.8px 0.7px rgb(252 252 248 / 0.54), 1068px 276px 5.1px 3.8px rgb(252 252 248 / 0.86), 430px 192px 0.7px 0.0px rgb(252 252 248 / 0.88), 796px 201px 2.1px 1.0px rgb(255 246 228 / 0.62), 1134px 317px 1.3px 0.3px rgb(255 246 228 / 0.99), 875px 170px 1.1px 0.1px rgb(255 246 228 / 0.78), 58px 267px 1.1px 0.1px rgb(255 238 208 / 0.52), 428px 174px 1.7px 0.6px rgb(255 238 208 / 0.73), 442px 162px 1.0px 0.0px rgb(255 224 176 / 0.62), 1039px 246px 1.5px 0.5px rgb(255 224 176 / 0.74), 569px 161px 1.4px 0.4px rgb(252 252 248 / 0.54), 893px 216px 3.5px 2.2px rgb(255 224 176 / 0.93), 702px 165px 3.0px 1.9px rgb(255 224 176 / 0.87), 196px 234px 1.9px 0.8px rgb(252 252 248 / 0.54), 1114px 317px 0.7px 0.0px rgb(252 252 248 / 0.80), 597px 194px 3.5px 2.3px rgb(252 252 248 / 0.91), 706px 194px 1.7px 0.6px rgb(252 252 248 / 0.57), 115px 329px 1.2px 0.2px rgb(255 224 176 / 0.61), 236px 238px 2.9px 1.8px rgb(252 252 248 / 0.93), 1061px 263px 2.0px 0.9px rgb(255 238 208 / 0.78), 409px 228px 1.8px 0.7px rgb(255 224 176 / 0.54), 467px 181px 1.1px 0.1px rgb(252 252 248 / 0.85), 189px 250px 1.2px 0.2px rgb(255 238 208 / 0.76), 998px 220px 1.0px 0.0px rgb(255 224 176 / 0.85), -76px 475px 4.2px 2.9px rgb(255 246 228 / 0.91), 1084px 296px 0.8px 0.0px rgb(255 246 228 / 0.67), 1123px 312px 0.9px 0.0px rgb(252 252 248 / 0.69), 343px 195px 1.0px 0.0px rgb(255 246 228 / 0.81), 777px 194px 1.8px 0.8px rgb(252 252 248 / 0.69), 1147px 326px 1.1px 0.1px rgb(255 224 176 / 0.74), -68px 424px 1.0px 0.0px rgb(255 246 228 / 0.96), 1194px 373px 1.8px 0.7px rgb(255 246 228 / 0.81), 740px 133px 1.2px 0.2px rgb(255 246 228 / 0.66), 928px 202px 1.8px 0.8px rgb(255 238 208 / 0.67), 906px 198px 1.2px 0.2px rgb(252 252 248 / 0.62), 178px 262px 0.8px 0.0px rgb(255 246 228 / 0.99), 1068px 264px 1.4px 0.4px rgb(252 252 248 / 0.52), 776px 195px 1.2px 0.2px rgb(252 252 248 / 0.63), 796px 206px 5.7px 4.3px rgb(255 238 208 / 0.98), 1060px 272px 1.6px 0.5px rgb(255 224 176 / 0.90), -26px 380px 0.9px 0.0px rgb(255 246 228 / 0.74), 918px 182px 1.0px 0.1px rgb(255 224 176 / 0.82), 539px 151px 5.2px 3.8px rgb(255 246 228 / 0.98), 73px 317px 1.2px 0.2px rgb(255 246 228 / 0.92), 1100px 293px 1.9px 0.8px rgb(255 224 176 / 0.61), 937px 224px 1.6px 0.6px rgb(255 238 208 / 0.77), 1046px 263px 5.9px 4.5px rgb(255 224 176 / 0.98), 533px 216px 1.5px 0.4px rgb(255 224 176 / 0.81), 237px 266px 1.0px 0.0px rgb(255 246 228 / 0.58), -12px 392px 4.0px 2.7px rgb(255 238 208 / 1.00), 175px 243px 1.8px 0.7px rgb(252 252 248 / 0.78), 66px 221px 0.9px 0.0px rgb(255 224 176 / 0.93), 1184px 385px 0.9px 0.0px rgb(255 246 228 / 0.97), 656px 158px 4.7px 3.4px rgb(255 246 228 / 0.93), 31px 586px 4.6px 3.3px rgb(255 238 208 / 0.97), 938px 238px 1.8px 0.7px rgb(255 246 228 / 0.97), 590px 152px 1.6px 0.5px rgb(255 246 228 / 0.79), 121px 279px 1.8px 0.8px rgb(255 224 176 / 0.81), 510px 181px 1.5px 0.5px rgb(255 224 176 / 0.67), 978px 247px 1.6px 0.6px rgb(255 238 208 / 0.67), 47px 328px 4.2px 2.9px rgb(255 246 228 / 0.91), 187px 190px 1.9px 0.8px rgb(255 224 176 / 0.53), 728px 172px 2.0px 0.9px rgb(252 252 248 / 0.70), 931px 223px 2.0px 0.9px rgb(255 224 176 / 0.94), 1013px 247px 1.6px 0.6px rgb(255 246 228 / 0.61), 829px 165px 1.4px 0.4px rgb(255 246 228 / 0.56), 967px 217px 1.9px 0.8px rgb(255 238 208 / 0.69), 736px 183px 1.3px 0.3px rgb(255 224 176 / 0.80), 771px 176px 2.1px 1.0px rgb(255 224 176 / 0.59), 537px 169px 1.7px 0.7px rgb(252 252 248 / 0.56), 205px 255px 3.2px 2.0px rgb(255 246 228 / 0.93), 1203px 385px 1.0px 0.0px rgb(255 224 176 / 0.73), 676px 162px 1.6px 0.5px rgb(255 246 228 / 0.55), 503px 126px 4.5px 3.2px rgb(255 246 228 / 0.97), 728px 154px 4.1px 2.8px rgb(255 246 228 / 0.90), 1162px 337px 1.3px 0.2px rgb(252 252 248 / 0.52), 866px 208px 5.0px 3.6px rgb(255 224 176 / 0.98), 962px 239px 0.7px 0.0px rgb(255 224 176 / 0.85), 1103px 281px 1.0px 0.0px rgb(255 238 208 / 0.59), 756px 181px 1.2px 0.1px rgb(255 224 176 / 0.65), 30px 480px 1.9px 0.8px rgb(252 252 248 / 0.60), -4px 433px 1.1px 0.1px rgb(255 238 208 / 0.75), 1159px 352px 1.5px 0.5px rgb(255 224 176 / 0.56), 1120px 303px 1.0px 0.0px rgb(252 252 248 / 0.69), 958px 224px 4.2px 3.0px rgb(255 224 176 / 0.94), 852px 217px 4.9px 3.5px rgb(255 246 228 / 0.91), 91px 311px 1.1px 0.1px rgb(255 246 228 / 0.77), 46px 350px 1.2px 0.2px rgb(255 224 176 / 0.99), 1071px 259px 3.1px 1.9px rgb(255 238 208 / 0.92), 262px 173px 2.1px 1.0px rgb(252 252 248 / 0.72), 140px 251px 6.2px 4.7px rgb(252 252 248 / 0.97), 1149px 340px 1.8px 0.8px rgb(252 252 248 / 0.55), 1070px 257px 1.8px 0.7px rgb(255 224 176 / 0.83), 1170px 367px 0.9px 0.0px rgb(255 224 176 / 0.93), 1168px 348px 1.4px 0.4px rgb(255 246 228 / 0.89), 109px 366px 3.6px 2.4px rgb(255 246 228 / 0.93), 259px 231px 1.3px 0.3px rgb(255 238 208 / 0.79), 118px 311px 1.8px 0.8px rgb(255 238 208 / 0.57), 727px 196px 1.7px 0.6px rgb(255 246 228 / 0.71), 65px 538px 1.7px 0.6px rgb(255 238 208 / 0.65), 771px 195px 1.4px 0.4px rgb(255 246 228 / 0.69), 281px 254px 1.3px 0.2px rgb(252 252 248 / 0.60), 1190px 382px 2.0px 0.9px rgb(255 246 228 / 0.70), 265px 193px 1.3px 0.3px rgb(252 252 248 / 0.69), 836px 200px 1.4px 0.4px rgb(255 238 208 / 0.76), 664px 180px 4.1px 2.8px rgb(255 224 176 / 0.90), 1163px 352px 1.2px 0.2px rgb(255 246 228 / 0.50), 780px 176px 1.2px 0.2px rgb(255 224 176 / 0.60), 1007px 242px 5.4px 4.0px rgb(255 224 176 / 0.86), 17px 402px 1.3px 0.3px rgb(255 224 176 / 0.70), 237px 211px 1.8px 0.8px rgb(255 224 176 / 0.52), 98px 343px 2.1px 1.0px rgb(252 252 248 / 0.52), 752px 176px 0.7px 0.0px rgb(255 238 208 / 0.79), -27px 417px 2.1px 1.0px rgb(255 246 228 / 0.59), -5px 354px 1.6px 0.6px rgb(255 246 228 / 0.72), 1131px 307px 1.2px 0.2px rgb(255 246 228 / 0.85), 404px 147px 5.7px 4.3px rgb(255 246 228 / 0.91), 671px 163px 1.3px 0.3px rgb(255 246 228 / 0.95), 1161px 346px 1.3px 0.3px rgb(252 252 248 / 0.76), 505px 157px 1.1px 0.1px rgb(255 246 228 / 0.67), 35px 346px 1.2px 0.2px rgb(252 252 248 / 0.68), 664px 184px 1.7px 0.6px rgb(255 238 208 / 0.82), 338px 200px 1.8px 0.7px rgb(255 224 176 / 0.69), 915px 225px 2.1px 1.0px rgb(252 252 248 / 0.69), 74px 397px 1.4px 0.4px rgb(255 238 208 / 0.52), 891px 205px 0.9px 0.0px rgb(255 224 176 / 0.90), 32px 333px 4.6px 3.3px rgb(255 224 176 / 0.87), 971px 230px 1.6px 0.6px rgb(255 224 176 / 0.55), 1034px 241px 2.1px 1.0px rgb(255 246 228 / 0.62), -78px 440px 1.0px 0.0px rgb(255 238 208 / 0.63), 132px 399px 0.9px 0.0px rgb(252 252 248 / 0.58), 1110px 286px 1.7px 0.7px rgb(255 224 176 / 0.65), 488px 141px 1.3px 0.3px rgb(255 224 176 / 0.67), 119px 243px 1.9px 0.9px rgb(255 246 228 / 0.97), 124px 328px 5.8px 4.4px rgb(255 246 228 / 0.99), 1179px 363px 0.9px 0.0px rgb(255 246 228 / 0.57), 507px 220px 2.1px 1.0px rgb(255 246 228 / 0.72), 914px 214px 2.0px 0.9px rgb(255 246 228 / 0.71), 612px 182px 2.1px 1.0px rgb(255 246 228 / 0.57), 229px 258px 2.1px 1.0px rgb(255 238 208 / 0.93), 1169px 343px 1.6px 0.6px rgb(255 224 176 / 0.97), -166px 360px 3.2px 2.0px rgb(255 224 176 / 0.99), 128px 462px 1.4px 0.4px rgb(255 246 228 / 0.50), 55px 274px 1.2px 0.2px rgb(255 224 176 / 0.61), 443px 172px 4.1px 2.8px rgb(255 224 176 / 0.93), 290px 142px 0.9px 0.0px rgb(255 238 208 / 0.63), 572px 151px 1.6px 0.6px rgb(255 224 176 / 0.80), 719px 174px 0.8px 0.0px rgb(255 224 176 / 0.87), 176px 279px 5.1px 3.8px rgb(255 238 208 / 0.92), -50px 410px 0.8px 0.0px rgb(255 246 228 / 1.00), 459px 219px 1.1px 0.1px rgb(255 238 208 / 0.69), 179px 194px 1.8px 0.8px rgb(255 246 228 / 0.53), 63px 418px 3.1px 1.9px rgb(255 238 208 / 0.98), 1182px 358px 0.9px 0.0px rgb(255 224 176 / 0.97), 177px 323px 1.7px 0.6px rgb(252 252 248 / 0.68), 961px 220px 2.1px 1.0px rgb(255 224 176 / 0.84), 4px 388px 1.4px 0.4px rgb(252 252 248 / 0.88), 658px 168px 0.8px 0.0px rgb(255 224 176 / 0.99), 1158px 339px 1.6px 0.5px rgb(255 246 228 / 0.65), 1048px 254px 1.9px 0.8px rgb(252 252 248 / 0.52), -29px 329px 1.5px 0.5px rgb(255 246 228 / 0.64), -126px 469px 0.7px 0.0px rgb(252 252 248 / 0.90), 578px 151px 2.9px 1.7px rgb(255 224 176 / 1.00), 361px 171px 1.0px 0.0px rgb(255 224 176 / 0.58), -16px 294px 1.5px 0.5px rgb(255 224 176 / 0.67), 1148px 340px 1.9px 0.8px rgb(255 238 208 / 0.73), 747px 159px 1.1px 0.1px rgb(252 252 248 / 0.58), 1168px 352px 1.2px 0.2px rgb(255 246 228 / 0.75), 1145px 333px 4.5px 3.2px rgb(255 224 176 / 0.92), 1086px 285px 1.6px 0.5px rgb(255 246 228 / 0.82), 1181px 370px 5.5px 4.1px rgb(255 238 208 / 0.94), 455px 186px 0.8px 0.0px rgb(255 224 176 / 0.78), 1160px 350px 1.9px 0.8px rgb(255 224 176 / 0.96), 829px 179px 1.6px 0.6px rgb(255 238 208 / 0.84), 1032px 242px 0.9px 0.0px rgb(252 252 248 / 0.65), 196px 243px 1.2px 0.1px rgb(252 252 248 / 0.97), 866px 201px 6.1px 4.6px rgb(252 252 248 / 0.90), 75px 227px 1.6px 0.5px rgb(255 238 208 / 0.87), 851px 206px 1.7px 0.7px rgb(255 246 228 / 0.78), 1161px 344px 1.2px 0.2px rgb(255 246 228 / 0.94), 625px 168px 0.8px 0.0px rgb(255 238 208 / 0.76), 289px 228px 1.6px 0.6px rgb(255 246 228 / 0.67), 1161px 335px 1.5px 0.5px rgb(252 252 248 / 0.89), 310px 237px 0.7px 0.0px rgb(255 246 228 / 0.74), 975px 238px 1.0px 0.0px rgb(255 224 176 / 0.70), 369px 193px 1.9px 0.8px rgb(252 252 248 / 0.61), 1155px 322px 4.3px 3.0px rgb(252 252 248 / 0.95), 976px 235px 2.0px 0.9px rgb(255 224 176 / 0.79), 481px 178px 6.1px 4.7px rgb(255 238 208 / 0.88), 1183px 361px 1.0px 0.0px rgb(255 246 228 / 0.85), 511px 177px 2.0px 0.9px rgb(255 246 228 / 0.78), -131px 491px 2.1px 1.0px rgb(252 252 248 / 0.79), 954px 240px 1.5px 0.5px rgb(255 246 228 / 0.54), 709px 198px 1.2px 0.2px rgb(252 252 248 / 0.87), 801px 197px 2.1px 1.0px rgb(255 224 176 / 0.96), 823px 193px 1.7px 0.6px rgb(252 252 248 / 0.87), 1111px 301px 3.7px 2.5px rgb(255 238 208 / 0.90), 462px 180px 1.2px 0.2px rgb(255 224 176 / 0.81), 5px 310px 1.6px 0.6px rgb(252 252 248 / 0.94), 13px 418px 1.5px 0.5px rgb(252 252 248 / 0.72), 854px 219px 2.1px 1.0px rgb(255 224 176 / 0.78), 437px 163px 0.8px 0.0px rgb(252 252 248 / 0.61), 456px 181px 0.7px 0.0px rgb(255 246 228 / 0.91), 1068px 286px 1.7px 0.7px rgb(255 224 176 / 0.79), 177px 201px 2.1px 1.0px rgb(255 238 208 / 0.88), 753px 159px 5.4px 4.0px rgb(255 224 176 / 0.93), 616px 195px 1.6px 0.6px rgb(255 224 176 / 0.95), 1179px 363px 4.4px 3.1px rgb(252 252 248 / 0.94), 1166px 360px 3.9px 2.6px rgb(255 238 208 / 0.95), 1064px 279px 1.4px 0.4px rgb(255 246 228 / 0.77), 367px 207px 1.9px 0.8px rgb(255 238 208 / 0.60), 78px 405px 3.5px 2.3px rgb(255 246 228 / 0.92), 945px 214px 1.0px 0.0px rgb(255 224 176 / 0.85), 350px 187px 1.1px 0.1px rgb(252 252 248 / 0.96), 1024px 263px 1.4px 0.4px rgb(255 224 176 / 0.58), 1175px 366px 1.8px 0.8px rgb(255 238 208 / 0.74), 748px 204px 1.9px 0.8px rgb(252 252 248 / 0.68), 161px 246px 0.7px 0.0px rgb(255 246 228 / 0.55), -144px 528px 1.9px 0.8px rgb(255 246 228 / 0.90), 507px 159px 0.7px 0.0px rgb(255 238 208 / 0.85), 265px 212px 1.2px 0.2px rgb(255 224 176 / 0.50), 1153px 335px 1.3px 0.2px rgb(255 238 208 / 0.63), 77px 309px 1.1px 0.1px rgb(252 252 248 / 0.85), 573px 181px 1.3px 0.3px rgb(255 238 208 / 0.64), 206px 247px 4.4px 3.1px rgb(255 238 208 / 0.91), 1145px 332px 2.0px 0.9px rgb(255 246 228 / 0.70), 756px 135px 1.9px 0.8px rgb(255 246 228 / 0.55), 642px 189px 0.7px 0.0px rgb(255 224 176 / 0.76), 1206px 385px 3.3px 2.1px rgb(252 252 248 / 0.96), 935px 244px 1.5px 0.5px rgb(255 246 228 / 0.79), -34px 315px 1.0px 0.0px rgb(252 252 248 / 0.83), 1084px 265px 0.7px 0.0px rgb(255 238 208 / 0.80), 171px 267px 1.4px 0.4px rgb(255 238 208 / 0.63), 1053px 254px 3.0px 1.8px rgb(255 238 208 / 0.97), 817px 159px 2.1px 1.0px rgb(255 224 176 / 0.95), 968px 235px 5.1px 3.8px rgb(255 224 176 / 0.91), 1066px 284px 4.5px 3.2px rgb(255 246 228 / 0.89), 303px 203px 3.5px 2.3px rgb(255 238 208 / 0.91), 1160px 341px 1.6px 0.5px rgb(252 252 248 / 0.97), 349px 209px 0.8px 0.0px rgb(255 224 176 / 0.52), 58px 434px 0.9px 0.0px rgb(255 238 208 / 0.60), -83px 401px 1.3px 0.3px rgb(252 252 248 / 0.86), 20px 373px 4.4px 3.1px rgb(252 252 248 / 0.94), 978px 215px 5.6px 4.2px rgb(255 238 208 / 0.89), 805px 177px 0.9px 0.0px rgb(255 246 228 / 0.57), 418px 195px 1.0px 0.0px rgb(255 238 208 / 0.60), 63px 406px 3.4px 2.2px rgb(252 252 248 / 0.91), 394px 175px 3.9px 2.6px rgb(255 246 228 / 0.88), 422px 205px 1.2px 0.2px rgb(255 224 176 / 0.97), -26px 373px 1.7px 0.6px rgb(255 246 228 / 0.63), 270px 323px 5.3px 3.9px rgb(255 238 208 / 0.94), 1102px 301px 0.8px 0.0px rgb(252 252 248 / 0.93), 280px 149px 1.5px 0.5px rgb(255 224 176 / 1.00), 1066px 266px 4.2px 2.9px rgb(255 246 228 / 0.87), 1038px 254px 1.1px 0.1px rgb(252 252 248 / 0.60), 580px 120px 1.2px 0.2px rgb(255 238 208 / 0.77), 159px 267px 0.8px 0.0px rgb(255 246 228 / 0.81), 803px 195px 4.3px 3.0px rgb(255 238 208 / 0.97), 33px 302px 1.0px 0.0px rgb(252 252 248 / 0.62), 952px 208px 2.0px 0.9px rgb(255 238 208 / 0.56), 754px 165px 1.4px 0.4px rgb(255 238 208 / 0.79), 887px 201px 3.0px 1.8px rgb(252 252 248 / 0.95), 201px 276px 2.0px 0.9px rgb(255 246 228 / 0.82), -15px 454px 3.1px 1.9px rgb(255 224 176 / 0.87), 782px 169px 5.1px 3.7px rgb(255 224 176 / 0.98), 641px 155px 2.1px 1.0px rgb(255 224 176 / 0.72), 216px 233px 1.9px 0.8px rgb(252 252 248 / 0.80), 606px 170px 4.9px 3.5px rgb(255 246 228 / 1.00), 1029px 264px 1.8px 0.7px rgb(252 252 248 / 0.98), 923px 198px 0.8px 0.0px rgb(255 246 228 / 0.52), 485px 200px 3.4px 2.1px rgb(252 252 248 / 0.86), 215px 296px 1.2px 0.2px rgb(255 238 208 / 0.86), 2px 498px 3.2px 2.0px rgb(255 246 228 / 0.93), 54px 333px 1.1px 0.1px rgb(255 246 228 / 0.67), 69px 301px 5.0px 3.7px rgb(252 252 248 / 0.91), 1152px 323px 0.9px 0.0px rgb(252 252 248 / 0.65), 1151px 337px 5.9px 4.5px rgb(252 252 248 / 0.94), 283px 144px 0.7px 0.0px rgb(255 238 208 / 0.57), 736px 161px 1.4px 0.4px rgb(255 224 176 / 0.94), 756px 192px 1.9px 0.8px rgb(255 238 208 / 0.73), 72px 357px 1.4px 0.3px rgb(252 252 248 / 0.68), 432px 255px 0.8px 0.0px rgb(252 252 248 / 0.70), 824px 204px 1.6px 0.5px rgb(255 224 176 / 0.73), 698px 201px 3.8px 2.6px rgb(255 246 228 / 0.89), 362px 241px 1.1px 0.1px rgb(252 252 248 / 0.82), 939px 210px 1.4px 0.4px rgb(252 252 248 / 0.61), 1111px 310px 1.1px 0.1px rgb(252 252 248 / 0.90), 243px 217px 1.8px 0.7px rgb(252 252 248 / 0.60), 145px 376px 0.7px 0.0px rgb(252 252 248 / 0.73), 563px 193px 1.0px 0.0px rgb(255 238 208 / 0.68), 1159px 329px 5.5px 4.1px rgb(255 246 228 / 0.88), 838px 196px 1.1px 0.1px rgb(255 224 176 / 0.79), 1148px 315px 1.3px 0.3px rgb(255 224 176 / 0.83), 13px 301px 1.7px 0.6px rgb(252 252 248 / 0.55), 101px 326px 1.1px 0.1px rgb(252 252 248 / 0.57), 12px 275px 0.8px 0.0px rgb(255 224 176 / 0.90), -55px 471px 0.8px 0.0px rgb(255 224 176 / 0.82), 870px 191px 1.6px 0.6px rgb(252 252 248 / 0.73), 193px 225px 3.5px 2.3px rgb(252 252 248 / 0.85), 1193px 375px 5.6px 4.2px rgb(252 252 248 / 0.88), 1005px 215px 0.8px 0.0px rgb(255 238 208 / 0.71), 1145px 327px 2.0px 0.9px rgb(255 246 228 / 0.62), 833px 169px 1.3px 0.3px rgb(252 252 248 / 0.89), 999px 255px 2.0px 1.0px rgb(255 238 208 / 0.58), 578px 154px 1.9px 0.9px rgb(255 238 208 / 0.92), -47px 479px 0.9px 0.0px rgb(252 252 248 / 0.67), 72px 322px 0.9px 0.0px rgb(255 246 228 / 0.60), 376px 189px 0.7px 0.0px rgb(252 252 248 / 0.68), 560px 154px 2.0px 0.9px rgb(255 224 176 / 0.98), 1173px 356px 1.8px 0.7px rgb(255 246 228 / 0.73), 1149px 325px 0.8px 0.0px rgb(252 252 248 / 0.93), 643px 175px 1.3px 0.2px rgb(255 246 228 / 0.80), 1071px 272px 1.1px 0.1px rgb(255 238 208 / 0.75), 1008px 253px 2.0px 0.9px rgb(255 224 176 / 0.68), 573px 181px 0.8px 0.0px rgb(255 246 228 / 0.50), 999px 244px 1.5px 0.5px rgb(255 246 228 / 0.68), 497px 173px 5.5px 4.1px rgb(252 252 248 / 0.86), 403px 211px 1.7px 0.6px rgb(255 238 208 / 0.84), 489px 165px 1.8px 0.8px rgb(255 246 228 / 0.92), 1054px 272px 1.5px 0.5px rgb(255 238 208 / 0.69), 1174px 356px 5.3px 4.0px rgb(252 252 248 / 0.87), 830px 175px 1.9px 0.9px rgb(252 252 248 / 0.94), 1014px 251px 1.7px 0.7px rgb(255 246 228 / 0.79), 935px 218px 0.9px 0.0px rgb(252 252 248 / 0.97), -7px 349px 0.8px 0.0px rgb(255 224 176 / 0.69), 609px 169px 0.7px 0.0px rgb(255 238 208 / 0.85), 183px 256px 1.6px 0.6px rgb(255 224 176 / 0.66), 27px 468px 1.9px 0.8px rgb(255 246 228 / 0.83), 44px 373px 1.4px 0.4px rgb(252 252 248 / 0.98), 1181px 363px 1.8px 0.7px rgb(255 224 176 / 0.98), 757px 156px 3.7px 2.5px rgb(255 238 208 / 0.88), 978px 233px 1.2px 0.2px rgb(255 224 176 / 0.78), -11px 301px 0.7px 0.0px rgb(255 246 228 / 0.76), 1004px 238px 1.9px 0.8px rgb(255 238 208 / 0.83), 887px 222px 5.8px 4.4px rgb(252 252 248 / 0.92), 49px 289px 0.8px 0.0px rgb(255 246 228 / 0.99), 1152px 329px 1.8px 0.8px rgb(255 238 208 / 0.84), 55px 398px 1.5px 0.5px rgb(255 224 176 / 0.54), 786px 226px 1.4px 0.4px rgb(255 246 228 / 0.83), 799px 145px 2.1px 1.0px rgb(252 252 248 / 0.89), 755px 175px 1.2px 0.2px rgb(255 246 228 / 0.50), 1049px 261px 1.9px 0.8px rgb(255 238 208 / 0.73), 1132px 318px 1.2px 0.2px rgb(252 252 248 / 0.66), 67px 354px 1.7px 0.7px rgb(255 246 228 / 0.80), 481px 156px 0.9px 0.0px rgb(255 224 176 / 0.61), -74px 557px 1.4px 0.3px rgb(255 224 176 / 0.85), 281px 225px 1.8px 0.7px rgb(255 238 208 / 0.93), 979px 231px 1.9px 0.8px rgb(255 238 208 / 0.91), -41px 370px 1.1px 0.1px rgb(255 224 176 / 0.53), 526px 139px 3.2px 2.0px rgb(255 238 208 / 0.90), 761px 204px 2.1px 1.0px rgb(255 224 176 / 0.95), 295px 164px 1.4px 0.4px rgb(255 238 208 / 0.61), 916px 210px 5.6px 4.2px rgb(252 252 248 / 0.98), 568px 175px 0.7px 0.0px rgb(252 252 248 / 0.84), 18px 280px 1.8px 0.7px rgb(255 238 208 / 0.71), 640px 187px 1.2px 0.2px rgb(252 252 248 / 0.68), 269px 284px 2.1px 1.0px rgb(252 252 248 / 0.53), 166px 320px 2.0px 0.9px rgb(255 224 176 / 0.64), 149px 385px 4.8px 3.4px rgb(252 252 248 / 0.91), 1166px 360px 0.8px 0.0px rgb(255 246 228 / 0.68), 778px 184px 3.9px 2.7px rgb(255 238 208 / 0.89), 214px 292px 1.4px 0.4px rgb(255 246 228 / 0.91), 1094px 292px 0.7px 0.0px rgb(255 224 176 / 0.93), 1132px 302px 1.9px 0.8px rgb(255 238 208 / 0.55), 690px 178px 1.0px 0.0px rgb(255 246 228 / 0.62), 421px 181px 1.4px 0.4px rgb(252 252 248 / 0.97), 910px 218px 1.1px 0.1px rgb(255 246 228 / 0.75), 374px 171px 4.9px 3.6px rgb(252 252 248 / 0.98), 439px 182px 2.0px 0.9px rgb(255 238 208 / 1.00), 133px 254px 1.8px 0.8px rgb(252 252 248 / 0.56), 840px 198px 1.6px 0.5px rgb(255 238 208 / 0.79), 482px 189px 0.9px 0.0px rgb(252 252 248 / 0.94), 14px 288px 1.1px 0.1px rgb(255 238 208 / 0.53), 954px 245px 1.3px 0.3px rgb(255 224 176 / 0.88), 1128px 306px 0.8px 0.0px rgb(255 238 208 / 0.78), 596px 216px 1.3px 0.3px rgb(255 238 208 / 0.87), 1084px 292px 5.5px 4.1px rgb(252 252 248 / 0.97), 885px 197px 1.6px 0.6px rgb(255 246 228 / 0.57), 1051px 265px 0.9px 0.0px rgb(255 224 176 / 0.96), 820px 177px 0.7px 0.0px rgb(255 224 176 / 0.72), 1101px 281px 0.7px 0.0px rgb(255 224 176 / 0.70), 1159px 342px 3.0px 1.8px rgb(252 252 248 / 0.87), -73px 438px 2.0px 0.9px rgb(255 224 176 / 0.86), 703px 186px 1.8px 0.8px rgb(255 238 208 / 0.95), 399px 187px 1.6px 0.5px rgb(255 224 176 / 0.87), 998px 240px 3.5px 2.3px rgb(255 238 208 / 0.98), 574px 214px 4.9px 3.6px rgb(255 238 208 / 0.94), 1154px 338px 1.2px 0.2px rgb(255 224 176 / 0.62), 856px 174px 0.7px 0.0px rgb(255 224 176 / 0.56), 73px 295px 1.8px 0.8px rgb(255 246 228 / 0.84), 677px 169px 4.3px 3.0px rgb(255 246 228 / 0.99), 204px 203px 0.9px 0.0px rgb(255 246 228 / 0.85), 892px 204px 0.9px 0.0px rgb(255 238 208 / 0.79), 904px 184px 0.9px 0.0px rgb(252 252 248 / 0.76), 643px 180px 1.1px 0.1px rgb(255 224 176 / 0.77), 1000px 251px 1.7px 0.7px rgb(255 238 208 / 0.68), -13px 317px 0.9px 0.0px rgb(252 252 248 / 0.54), -126px 410px 1.8px 0.7px rgb(252 252 248 / 1.00), 605px 143px 1.9px 0.8px rgb(255 224 176 / 0.55), 874px 189px 1.3px 0.3px rgb(255 238 208 / 0.70), 796px 189px 5.5px 4.1px rgb(255 238 208 / 0.88), 644px 170px 0.7px 0.0px rgb(255 238 208 / 0.95), 486px 153px 4.0px 2.8px rgb(252 252 248 / 0.89), 993px 234px 0.7px 0.0px rgb(252 252 248 / 0.66), 1169px 354px 1.9px 0.8px rgb(255 246 228 / 0.96), 141px 284px 1.0px 0.0px rgb(255 238 208 / 0.71), 764px 204px 1.8px 0.7px rgb(255 238 208 / 0.62), 1180px 370px 1.7px 0.6px rgb(252 252 248 / 0.75), 1187px 380px 2.1px 1.0px rgb(252 252 248 / 0.70), 695px 174px 2.0px 0.9px rgb(255 238 208 / 0.55), 1192px 379px 1.1px 0.1px rgb(255 246 228 / 0.89), 1162px 340px 1.1px 0.1px rgb(255 246 228 / 0.70), 578px 143px 1.0px 0.0px rgb(255 246 228 / 0.96), 879px 214px 0.8px 0.0px rgb(252 252 248 / 0.74), 21px 279px 1.5px 0.5px rgb(255 246 228 / 0.81), -43px 448px 2.9px 1.7px rgb(255 224 176 / 0.96), 1186px 393px 1.4px 0.4px rgb(255 238 208 / 0.63), 1006px 229px 3.0px 1.8px rgb(255 246 228 / 0.88), 219px 200px 5.1px 3.7px rgb(255 238 208 / 0.92), 648px 137px 1.0px 0.0px rgb(255 246 228 / 0.93), 27px 439px 0.7px 0.0px rgb(255 224 176 / 0.72), 1071px 265px 1.4px 0.3px rgb(252 252 248 / 0.63), 445px 158px 0.8px 0.0px rgb(255 224 176 / 0.92), 90px 313px 1.8px 0.8px rgb(252 252 248 / 0.87), 166px 256px 1.3px 0.3px rgb(252 252 248 / 0.76), 367px 159px 1.7px 0.7px rgb(252 252 248 / 0.97), 566px 158px 0.8px 0.0px rgb(255 238 208 / 0.92), 995px 243px 1.7px 0.6px rgb(252 252 248 / 0.83), -8px 400px 1.8px 0.7px rgb(255 238 208 / 0.73), -65px 439px 1.0px 0.0px rgb(255 238 208 / 0.64), 1013px 253px 1.5px 0.5px rgb(252 252 248 / 0.71), 1062px 280px 1.8px 0.8px rgb(255 238 208 / 0.79), -23px 454px 4.3px 3.0px rgb(255 224 176 / 0.91), 151px 300px 1.1px 0.1px rgb(255 224 176 / 0.75), -140px 350px 4.7px 3.4px rgb(252 252 248 / 0.92), 491px 157px 1.3px 0.2px rgb(252 252 248 / 0.68), -36px 519px 0.9px 0.0px rgb(255 246 228 / 0.90), 343px 235px 3.8px 2.6px rgb(255 238 208 / 0.99), 1139px 318px 1.7px 0.7px rgb(255 238 208 / 0.73), 1024px 241px 1.5px 0.5px rgb(252 252 248 / 0.97), 912px 212px 3.8px 2.6px rgb(255 246 228 / 0.94), 1173px 355px 1.3px 0.3px rgb(255 238 208 / 0.93), 660px 191px 1.5px 0.5px rgb(255 238 208 / 0.73), 329px 187px 0.8px 0.0px rgb(255 246 228 / 0.82), 504px 132px 4.1px 2.8px rgb(255 224 176 / 0.89), 1125px 327px 2.0px 0.9px rgb(252 252 248 / 0.59), 968px 234px 1.1px 0.1px rgb(255 224 176 / 0.62), 49px 281px 1.0px 0.0px rgb(255 238 208 / 0.71), 1191px 366px 2.0px 0.9px rgb(252 252 248 / 0.71), 778px 186px 1.5px 0.5px rgb(255 246 228 / 0.98), 583px 167px 0.7px 0.0px rgb(255 246 228 / 0.57), 870px 218px 2.0px 0.9px rgb(252 252 248 / 0.62), 665px 157px 0.7px 0.0px rgb(255 246 228 / 0.91), 826px 162px 1.9px 0.8px rgb(255 246 228 / 0.81), 397px 215px 1.2px 0.2px rgb(255 238 208 / 0.84), 1143px 334px 0.9px 0.0px rgb(252 252 248 / 0.89), 580px 167px 5.6px 4.2px rgb(252 252 248 / 0.88), 1173px 357px 1.7px 0.6px rgb(252 252 248 / 0.97), 1172px 345px 1.5px 0.5px rgb(252 252 248 / 0.55), 1139px 349px 0.7px 0.0px rgb(255 246 228 / 0.90), 401px 201px 1.7px 0.7px rgb(255 224 176 / 0.70), 1px 481px 1.9px 0.8px rgb(255 246 228 / 0.77), 907px 213px 1.2px 0.2px rgb(255 224 176 / 0.72), 892px 189px 1.9px 0.8px rgb(255 238 208 / 0.87), 867px 180px 1.1px 0.1px rgb(252 252 248 / 0.69), 964px 241px 5.8px 4.4px rgb(255 238 208 / 0.98), 608px 162px 2.0px 0.9px rgb(252 252 248 / 0.64), 43px 389px 1.4px 0.3px rgb(255 246 228 / 0.92), 895px 234px 0.8px 0.0px rgb(255 238 208 / 0.73), 1803px 888px 3.0px 1.8px rgb(236 244 255 / 0.95), 1742px 899px 2.0px 0.9px rgb(196 220 252 / 0.98), 981px 890px 0.8px 0.0px rgb(236 244 255 / 0.56), 919px 918px 1.6px 0.5px rgb(236 244 255 / 0.99), 901px 901px 0.8px 0.0px rgb(214 232 255 / 0.63), 885px 884px 1.2px 0.2px rgb(196 220 252 / 0.50), 1733px 954px 3.4px 2.2px rgb(214 232 255 / 0.96), 1754px 946px 2.0px 0.9px rgb(236 244 255 / 0.79), 869px 891px 1.3px 0.3px rgb(236 244 255 / 0.73), 1322px 928px 2.0px 0.9px rgb(250 252 255 / 0.72), 1321px 934px 1.3px 0.3px rgb(214 232 255 / 0.58), 995px 933px 1.2px 0.2px rgb(250 252 255 / 0.78), 1657px 954px 1.9px 0.8px rgb(236 244 255 / 0.82), 719px 794px 1.6px 0.5px rgb(250 252 255 / 0.73), 2024px 786px 1.4px 0.4px rgb(236 244 255 / 0.74), 1395px 965px 1.5px 0.4px rgb(250 252 255 / 0.68), 1122px 938px 1.0px 0.0px rgb(214 232 255 / 0.97), 1230px 979px 1.8px 0.7px rgb(250 252 255 / 0.90), 1508px 985px 3.4px 2.2px rgb(236 244 255 / 0.95), 716px 791px 1.4px 0.3px rgb(250 252 255 / 0.66), 2038px 837px 0.7px 0.0px rgb(250 252 255 / 0.69), 831px 895px 4.4px 3.1px rgb(250 252 255 / 0.85), 730px 822px 3.1px 1.9px rgb(236 244 255 / 0.92), 1730px 818px 1.1px 0.1px rgb(236 244 255 / 0.75), 847px 876px 3.3px 2.1px rgb(236 244 255 / 0.91), 1435px 919px 0.8px 0.0px rgb(236 244 255 / 0.55), 735px 819px 1.2px 0.2px rgb(250 252 255 / 0.89), 1180px 953px 1.7px 0.7px rgb(236 244 255 / 0.71), 1582px 929px 4.4px 3.1px rgb(236 244 255 / 0.96), 1500px 971px 1.5px 0.5px rgb(196 220 252 / 0.79), 1588px 924px 1.3px 0.3px rgb(214 232 255 / 0.70), 719px 792px 1.7px 0.6px rgb(236 244 255 / 0.82), 1734px 845px 1.0px 0.0px rgb(214 232 255 / 0.79), 1988px 786px 0.8px 0.0px rgb(250 252 255 / 0.90), 788px 855px 1.5px 0.5px rgb(250 252 255 / 0.78), 1716px 916px 4.8px 3.4px rgb(236 244 255 / 0.95), 1818px 894px 1.5px 0.5px rgb(196 220 252 / 0.69), 1505px 956px 0.7px 0.0px rgb(196 220 252 / 0.80), 1575px 902px 6.1px 4.7px rgb(196 220 252 / 0.90), 897px 888px 1.2px 0.2px rgb(214 232 255 / 0.91), 1395px 963px 1.8px 0.7px rgb(236 244 255 / 0.80), 741px 813px 1.6px 0.6px rgb(196 220 252 / 0.77), 720px 805px 1.1px 0.1px rgb(250 252 255 / 0.82), 1977px 791px 1.6px 0.6px rgb(196 220 252 / 0.67), 722px 810px 1.3px 0.3px rgb(214 232 255 / 0.75), 1328px 956px 1.8px 0.8px rgb(196 220 252 / 0.90), 696px 769px 1.8px 0.8px rgb(214 232 255 / 0.80), 754px 829px 1.6px 0.6px rgb(236 244 255 / 0.53), 1930px 789px 1.4px 0.4px rgb(250 252 255 / 0.95), 856px 880px 1.7px 0.7px rgb(250 252 255 / 0.65), 712px 801px 1.2px 0.2px rgb(236 244 255 / 0.54), 986px 917px 2.1px 1.0px rgb(250 252 255 / 0.54), 1049px 943px 1.5px 0.5px rgb(250 252 255 / 0.57), 732px 819px 2.0px 0.9px rgb(214 232 255 / 0.77), 698px 771px 1.4px 0.4px rgb(214 232 255 / 0.54), 1541px 880px 3.5px 2.2px rgb(250 252 255 / 0.94), 1142px 950px 1.5px 0.5px rgb(214 232 255 / 0.76), 976px 937px 1.9px 0.8px rgb(214 232 255 / 0.98), 1816px 851px 1.0px 0.0px rgb(250 252 255 / 0.82), 1394px 951px 1.3px 0.3px rgb(236 244 255 / 0.89), 960px 923px 4.6px 3.3px rgb(236 244 255 / 0.86), 740px 824px 1.2px 0.2px rgb(250 252 255 / 0.75), 1709px 895px 4.0px 2.7px rgb(196 220 252 / 0.98), 1396px 934px 1.0px 0.0px rgb(196 220 252 / 0.72), 1680px 887px 3.0px 1.8px rgb(236 244 255 / 0.88), 1166px 955px 0.9px 0.0px rgb(214 232 255 / 0.84), 763px 835px 1.4px 0.4px rgb(214 232 255 / 0.92), 784px 847px 1.3px 0.3px rgb(236 244 255 / 0.66), 1123px 946px 0.7px 0.0px rgb(250 252 255 / 0.56), 1382px 976px 1.7px 0.6px rgb(250 252 255 / 0.53), 700px 787px 1.2px 0.2px rgb(236 244 255 / 0.74), 798px 845px 2.1px 1.0px rgb(236 244 255 / 0.52), 1852px 872px 1.6px 0.6px rgb(236 244 255 / 1.00), 974px 944px 0.8px 0.0px rgb(236 244 255 / 0.70), 793px 856px 0.7px 0.0px rgb(196 220 252 / 0.82), 901px 918px 6.1px 4.6px rgb(250 252 255 / 0.98), 1488px 947px 1.8px 0.8px rgb(250 252 255 / 0.87), 1463px 954px 0.8px 0.0px rgb(250 252 255 / 0.77), 1849px 795px 5.8px 4.3px rgb(250 252 255 / 0.92), 1411px 947px 1.2px 0.2px rgb(250 252 255 / 0.89), 727px 802px 1.0px 0.0px rgb(236 244 255 / 0.54), 1608px 982px 2.0px 0.9px rgb(236 244 255 / 0.56), 1335px 986px 0.8px 0.0px rgb(196 220 252 / 0.60), 1418px 984px 2.1px 1.0px rgb(214 232 255 / 0.93), 702px 776px 4.2px 2.9px rgb(196 220 252 / 0.96), 741px 819px 0.7px 0.0px rgb(214 232 255 / 0.67), 712px 795px 3.0px 1.8px rgb(250 252 255 / 0.94), 1247px 959px 0.7px 0.0px rgb(214 232 255 / 0.73), 849px 876px 1.4px 0.4px rgb(236 244 255 / 0.64), 2017px 740px 1.7px 0.6px rgb(236 244 255 / 0.62), 1732px 907px 1.2px 0.2px rgb(250 252 255 / 0.91), 1269px 950px 5.9px 4.4px rgb(196 220 252 / 0.97), 1162px 926px 1.2px 0.2px rgb(196 220 252 / 0.97), 1032px 927px 3.9px 2.7px rgb(214 232 255 / 0.94), 719px 805px 0.8px 0.0px rgb(236 244 255 / 0.58), 1833px 803px 2.0px 0.9px rgb(214 232 255 / 0.90), 1614px 885px 0.7px 0.0px rgb(250 252 255 / 0.52), 1275px 950px 1.8px 0.8px rgb(236 244 255 / 0.74), 1058px 949px 1.0px 0.0px rgb(250 252 255 / 0.54), 1660px 824px 1.6px 0.6px rgb(196 220 252 / 0.60), 1295px 962px 3.2px 2.0px rgb(236 244 255 / 0.86), 939px 913px 2.9px 1.7px rgb(214 232 255 / 1.00), 743px 820px 0.7px 0.0px rgb(214 232 255 / 0.73), 1464px 923px 0.8px 0.0px rgb(250 252 255 / 0.95), 706px 778px 1.3px 0.2px rgb(196 220 252 / 0.79), 1787px 782px 1.3px 0.3px rgb(196 220 252 / 0.88), 1694px 829px 6.0px 4.5px rgb(196 220 252 / 0.86), 1956px 858px 1.6px 0.5px rgb(214 232 255 / 0.90), 1043px 931px 1.2px 0.2px rgb(196 220 252 / 1.00), 755px 838px 1.4px 0.4px rgb(236 244 255 / 0.93), 810px 863px 1.8px 0.8px rgb(214 232 255 / 0.59), 809px 878px 1.2px 0.2px rgb(214 232 255 / 0.74), 697px 785px 4.3px 3.0px rgb(196 220 252 / 0.99), 1346px 968px 1.1px 0.1px rgb(236 244 255 / 0.91), 1889px 849px 4.2px 2.9px rgb(196 220 252 / 0.98), 1125px 959px 1.3px 0.3px rgb(236 244 255 / 0.61), 826px 869px 1.2px 0.2px rgb(236 244 255 / 0.93), 1703px 872px 1.6px 0.6px rgb(236 244 255 / 0.55), 1062px 931px 1.1px 0.1px rgb(196 220 252 / 0.91), 993px 931px 2.0px 0.9px rgb(196 220 252 / 0.80), 1239px 973px 4.1px 2.9px rgb(214 232 255 / 0.98), 1678px 876px 1.8px 0.7px rgb(236 244 255 / 0.63), 703px 790px 1.8px 0.7px rgb(214 232 255 / 0.75), 1834px 850px 1.3px 0.3px rgb(196 220 252 / 0.70), 1587px 955px 1.6px 0.5px rgb(196 220 252 / 0.92), 725px 810px 3.5px 2.3px rgb(250 252 255 / 0.98), 1847px 786px 1.6px 0.6px rgb(250 252 255 / 0.75), 1863px 799px 1.5px 0.5px rgb(250 252 255 / 0.50), 1178px 956px 1.4px 0.3px rgb(214 232 255 / 0.82), 1150px 942px 1.7px 0.7px rgb(250 252 255 / 0.83), 694px 778px 0.7px 0.0px rgb(196 220 252 / 0.81), 1249px 971px 1.9px 0.8px rgb(214 232 255 / 0.99), 823px 874px 2.0px 0.9px rgb(214 232 255 / 0.89), 766px 845px 1.3px 0.2px rgb(196 220 252 / 0.96), 748px 831px 1.6px 0.6px rgb(236 244 255 / 0.77), 921px 911px 1.8px 0.7px rgb(214 232 255 / 0.64), 1191px 934px 1.7px 0.7px rgb(196 220 252 / 0.70), 860px 885px 0.7px 0.0px rgb(236 244 255 / 0.82), 1219px 930px 1.1px 0.1px rgb(236 244 255 / 0.80), 1176px 952px 1.8px 0.7px rgb(196 220 252 / 0.85), 795px 865px 3.1px 1.9px rgb(196 220 252 / 0.86), 1935px 746px 2.1px 1.0px rgb(214 232 255 / 0.58), 1654px 886px 0.8px 0.0px rgb(196 220 252 / 0.63), 1890px 737px 1.5px 0.4px rgb(236 244 255 / 0.77), 1619px 928px 0.7px 0.0px rgb(214 232 255 / 0.74), 1471px 976px 5.3px 3.9px rgb(196 220 252 / 0.88), 1962px 725px 0.8px 0.0px rgb(214 232 255 / 0.87), 1373px 1013px 3.9px 2.6px rgb(196 220 252 / 0.99), 1754px 825px 0.7px 0.0px rgb(214 232 255 / 0.53), 1830px 878px 2.0px 0.9px rgb(236 244 255 / 0.97), 1924px 818px 1.1px 0.1px rgb(196 220 252 / 0.53), 1437px 905px 1.9px 0.8px rgb(214 232 255 / 0.71), 942px 915px 1.9px 0.8px rgb(214 232 255 / 0.62), 1193px 1000px 2.0px 0.9px rgb(196 220 252 / 0.77), 1389px 923px 0.9px 0.0px rgb(214 232 255 / 0.86), 745px 825px 1.7px 0.7px rgb(250 252 255 / 0.65), 1287px 960px 4.8px 3.5px rgb(214 232 255 / 0.91), 695px 773px 3.7px 2.4px rgb(236 244 255 / 0.90), 766px 838px 1.4px 0.4px rgb(250 252 255 / 0.78), 986px 933px 1.3px 0.3px rgb(250 252 255 / 0.97), 1910px 776px 1.8px 0.7px rgb(214 232 255 / 0.57), 961px 914px 4.8px 3.5px rgb(214 232 255 / 0.93), 1227px 974px 1.5px 0.5px rgb(196 220 252 / 0.92), 1590px 919px 5.4px 4.0px rgb(236 244 255 / 0.87), 716px 790px 4.0px 2.7px rgb(214 232 255 / 0.89), 748px 830px 2.0px 0.9px rgb(250 252 255 / 0.74), 2063px 668px 1.0px 0.0px rgb(236 244 255 / 0.90), 1441px 939px 1.6px 0.5px rgb(250 252 255 / 0.64), 1839px 765px 1.8px 0.8px rgb(214 232 255 / 0.84), 1638px 891px 1.1px 0.1px rgb(250 252 255 / 0.82), 794px 863px 1.9px 0.8px rgb(196 220 252 / 0.80), 726px 809px 1.4px 0.4px rgb(196 220 252 / 0.76), 1020px 945px 5.2px 3.9px rgb(236 244 255 / 0.96), 1852px 816px 2.0px 0.9px rgb(214 232 255 / 0.86), 866px 908px 1.8px 0.7px rgb(250 252 255 / 0.77), 1934px 741px 1.9px 0.9px rgb(236 244 255 / 0.50), 722px 810px 1.5px 0.4px rgb(236 244 255 / 0.86), 1001px 903px 1.1px 0.1px rgb(214 232 255 / 0.79), 1055px 941px 2.1px 1.0px rgb(196 220 252 / 0.59), 1180px 959px 1.1px 0.1px rgb(236 244 255 / 0.63), 1875px 773px 0.9px 0.0px rgb(196 220 252 / 0.73), 1842px 941px 1.5px 0.5px rgb(196 220 252 / 0.78), 893px 884px 1.8px 0.8px rgb(196 220 252 / 0.69), 1946px 810px 4.3px 3.0px rgb(196 220 252 / 0.86), 1055px 922px 0.7px 0.0px rgb(250 252 255 / 0.62), 1090px 947px 5.1px 3.7px rgb(236 244 255 / 0.89), 865px 900px 1.2px 0.2px rgb(250 252 255 / 0.60), 1663px 889px 1.4px 0.4px rgb(196 220 252 / 0.86), 971px 967px 5.7px 4.2px rgb(250 252 255 / 0.92), 923px 904px 1.2px 0.2px rgb(214 232 255 / 0.75), 866px 891px 1.7px 0.7px rgb(214 232 255 / 0.95), 1875px 781px 1.9px 0.8px rgb(250 252 255 / 0.85), 756px 814px 5.9px 4.5px rgb(236 244 255 / 0.95), 741px 820px 0.7px 0.0px rgb(196 220 252 / 0.96), 1079px 936px 5.0px 3.6px rgb(196 220 252 / 0.89), 1721px 922px 1.2px 0.2px rgb(236 244 255 / 0.59), 728px 800px 1.2px 0.2px rgb(214 232 255 / 0.56), 726px 807px 0.7px 0.0px rgb(250 252 255 / 0.56), 1585px 914px 5.8px 4.4px rgb(250 252 255 / 0.85), 828px 874px 2.1px 1.0px rgb(250 252 255 / 0.87), 757px 835px 1.9px 0.8px rgb(250 252 255 / 0.89), 1845px 808px 1.9px 0.8px rgb(250 252 255 / 0.59), 1058px 915px 1.7px 0.6px rgb(250 252 255 / 0.76), 1015px 906px 0.8px 0.0px rgb(196 220 252 / 0.72), 712px 801px 1.4px 0.4px rgb(214 232 255 / 0.88), 1654px 860px 1.8px 0.7px rgb(236 244 255 / 0.54), 1568px 947px 1.2px 0.2px rgb(196 220 252 / 0.67), 1921px 868px 1.3px 0.3px rgb(250 252 255 / 0.67), 1939px 745px 1.4px 0.4px rgb(214 232 255 / 0.77), 1225px 941px 4.4px 3.1px rgb(236 244 255 / 0.95), 1941px 752px 0.9px 0.0px rgb(250 252 255 / 0.57), 690px 769px 1.0px 0.0px rgb(236 244 255 / 0.53), 1880px 869px 0.9px 0.0px rgb(196 220 252 / 0.68), 1313px 947px 0.7px 0.0px rgb(196 220 252 / 0.94), 779px 856px 1.7px 0.7px rgb(214 232 255 / 0.86), 779px 828px 1.6px 0.6px rgb(214 232 255 / 0.60), 1801px 850px 5.3px 3.9px rgb(214 232 255 / 0.88), 1054px 935px 1.5px 0.4px rgb(250 252 255 / 0.69), 1151px 928px 1.6px 0.6px rgb(214 232 255 / 0.57), 936px 922px 1.2px 0.2px rgb(214 232 255 / 0.96), 1727px 848px 1.5px 0.5px rgb(196 220 252 / 0.55), 1087px 950px 5.3px 3.9px rgb(250 252 255 / 0.94), 745px 834px 1.9px 0.9px rgb(196 220 252 / 0.64), 1015px 935px 5.7px 4.3px rgb(214 232 255 / 0.85), 1498px 931px 0.7px 0.0px rgb(236 244 255 / 0.59), 695px 775px 0.7px 0.0px rgb(196 220 252 / 0.82), 2076px 784px 1.0px 0.1px rgb(214 232 255 / 0.55), 769px 834px 1.0px 0.0px rgb(196 220 252 / 0.60), 1469px 961px 1.7px 0.7px rgb(236 244 255 / 0.78), 1282px 933px 0.9px 0.0px rgb(196 220 252 / 0.57), 1041px 916px 1.8px 0.8px rgb(250 252 255 / 0.73), 1291px 959px 1.4px 0.3px rgb(196 220 252 / 0.83), 1900px 775px 1.9px 0.8px rgb(236 244 255 / 0.82), 785px 853px 0.9px 0.0px rgb(250 252 255 / 0.84), 1413px 977px 3.6px 2.3px rgb(214 232 255 / 0.86), 1282px 961px 1.9px 0.8px rgb(250 252 255 / 0.93), 801px 853px 5.2px 3.8px rgb(236 244 255 / 1.00), 1178px 942px 1.7px 0.6px rgb(214 232 255 / 0.56), 1407px 961px 0.8px 0.0px rgb(214 232 255 / 0.55), 700px 797px 2.0px 0.9px rgb(236 244 255 / 0.71), 1716px 885px 1.0px 0.0px rgb(214 232 255 / 0.65), 1774px 916px 1.0px 0.0px rgb(236 244 255 / 0.62), 1193px 955px 5.3px 3.9px rgb(214 232 255 / 0.86), 804px 858px 1.9px 0.8px rgb(196 220 252 / 0.98), 1647px 870px 1.0px 0.1px rgb(196 220 252 / 0.85), 1996px 748px 2.0px 0.9px rgb(236 244 255 / 0.91), 1014px 957px 1.5px 0.5px rgb(236 244 255 / 0.99), 928px 952px 0.8px 0.0px rgb(236 244 255 / 0.91), 939px 914px 0.8px 0.0px rgb(236 244 255 / 0.93), 1568px 960px 2.1px 1.0px rgb(236 244 255 / 0.68), 1520px 1001px 2.1px 1.0px rgb(214 232 255 / 0.87), 1845px 856px 3.0px 1.8px rgb(250 252 255 / 0.88), 840px 864px 3.3px 2.1px rgb(214 232 255 / 0.90), 1791px 887px 1.3px 0.3px rgb(250 252 255 / 0.67), 1697px 888px 1.7px 0.7px rgb(214 232 255 / 0.60), 868px 886px 0.8px 0.0px rgb(196 220 252 / 0.94), 1713px 845px 1.4px 0.3px rgb(250 252 255 / 0.62), 1116px 948px 1.7px 0.7px rgb(214 232 255 / 0.59), 1043px 931px 1.6px 0.6px rgb(196 220 252 / 0.77), 1056px 940px 1.0px 0.0px rgb(236 244 255 / 0.88), 1894px 807px 0.8px 0.0px rgb(214 232 255 / 0.94), 1507px 955px 2.0px 0.9px rgb(196 220 252 / 0.74), 719px 796px 0.8px 0.0px rgb(196 220 252 / 0.95), 905px 903px 5.3px 3.9px rgb(250 252 255 / 0.93), 1812px 844px 3.2px 2.0px rgb(196 220 252 / 1.00), 1949px 721px 1.4px 0.3px rgb(196 220 252 / 0.56), 1187px 993px 0.9px 0.0px rgb(196 220 252 / 0.60), 734px 828px 1.6px 0.5px rgb(196 220 252 / 0.98), 1131px 970px 1.1px 0.1px rgb(196 220 252 / 0.63), 1637px 938px 1.3px 0.3px rgb(236 244 255 / 0.74), 1628px 947px 1.4px 0.4px rgb(236 244 255 / 0.88), 1963px 819px 4.9px 3.5px rgb(196 220 252 / 0.90), 820px 870px 5.5px 4.1px rgb(236 244 255 / 0.99), 1830px 826px 1.3px 0.3px rgb(196 220 252 / 0.56), 872px 889px 0.9px 0.0px rgb(196 220 252 / 0.54), 1322px 971px 1.6px 0.5px rgb(196 220 252 / 0.84), 1822px 738px 1.8px 0.8px rgb(214 232 255 / 0.75), 758px 834px 1.0px 0.0px rgb(250 252 255 / 0.61), 1239px 946px 1.8px 0.8px rgb(236 244 255 / 0.69), 1592px 878px 1.3px 0.2px rgb(236 244 255 / 0.94), 766px 834px 4.5px 3.2px rgb(236 244 255 / 1.00), 970px 928px 1.9px 0.8px rgb(214 232 255 / 0.77), 1760px 915px 1.3px 0.3px rgb(196 220 252 / 0.64), 1715px 817px 1.1px 0.1px rgb(196 220 252 / 0.92), 748px 824px 4.6px 3.3px rgb(214 232 255 / 0.92), 1140px 929px 2.0px 1.0px rgb(236 244 255 / 0.58), 740px 814px 1.1px 0.1px rgb(236 244 255 / 0.62), 831px 862px 1.7px 0.7px rgb(236 244 255 / 0.92), 1539px 962px 1.1px 0.1px rgb(196 220 252 / 0.65), 1357px 954px 5.8px 4.4px rgb(214 232 255 / 0.99), 1455px 948px 1.6px 0.5px rgb(250 252 255 / 0.57), 1455px 958px 2.0px 0.9px rgb(214 232 255 / 0.69), 1866px 771px 1.3px 0.3px rgb(236 244 255 / 0.54), 1343px 952px 6.0px 4.5px rgb(196 220 252 / 0.97), 1405px 941px 0.9px 0.0px rgb(236 244 255 / 0.64), 1730px 852px 1.9px 0.8px rgb(196 220 252 / 0.77), 892px 901px 4.4px 3.1px rgb(250 252 255 / 0.86), 1180px 950px 1.7px 0.6px rgb(196 220 252 / 0.82), 1085px 950px 1.1px 0.1px rgb(196 220 252 / 0.77), 1324px 955px 1.8px 0.8px rgb(214 232 255 / 0.85), 1953px 749px 2.0px 0.9px rgb(196 220 252 / 0.88), 1400px 943px 1.0px 0.0px rgb(214 232 255 / 0.76), 967px 911px 0.8px 0.0px rgb(250 252 255 / 0.61), 1775px 896px 2.1px 1.0px rgb(250 252 255 / 0.62), 700px 778px 1.6px 0.5px rgb(214 232 255 / 0.53), 1434px 906px 1.2px 0.2px rgb(250 252 255 / 0.74), 1822px 771px 0.7px 0.0px rgb(214 232 255 / 0.85), 2006px 740px 1.8px 0.7px rgb(214 232 255 / 0.67), 1773px 764px 1.0px 0.0px rgb(196 220 252 / 0.76), 1353px 1026px 3.5px 2.3px rgb(236 244 255 / 0.86), 1019px 914px 1.4px 0.4px rgb(250 252 255 / 0.54), 1691px 954px 1.5px 0.4px rgb(236 244 255 / 0.63), 1353px 975px 0.8px 0.0px rgb(250 252 255 / 0.53), 1261px 961px 4.5px 3.2px rgb(236 244 255 / 0.99), 1794px 783px 1.5px 0.4px rgb(250 252 255 / 0.86), 717px 805px 0.8px 0.0px rgb(236 244 255 / 0.53), 1844px 763px 1.5px 0.5px rgb(196 220 252 / 0.99), 1985px 754px 0.7px 0.0px rgb(236 244 255 / 0.61), 1636px 1014px 3.6px 2.4px rgb(214 232 255 / 0.89), 1008px 940px 1.4px 0.4px rgb(236 244 255 / 0.65), 1111px 971px 1.5px 0.4px rgb(250 252 255 / 0.91), 810px 868px 0.9px 0.0px rgb(214 232 255 / 0.91), 740px 815px 5.5px 4.1px rgb(214 232 255 / 0.96), 1407px 988px 1.8px 0.7px rgb(236 244 255 / 0.67), 1734px 948px 1.0px 0.0px rgb(250 252 255 / 0.71), 1828px 721px 2.1px 1.0px rgb(214 232 255 / 0.64), 1051px 929px 0.8px 0.0px rgb(236 244 255 / 0.75), 1175px 934px 1.0px 0.0px rgb(214 232 255 / 0.99), 1147px 941px 1.1px 0.1px rgb(196 220 252 / 0.94), 955px 914px 1.4px 0.4px rgb(236 244 255 / 0.85), 768px 861px 3.6px 2.4px rgb(196 220 252 / 1.00), 846px 871px 1.4px 0.4px rgb(196 220 252 / 0.96), 824px 852px 3.0px 1.8px rgb(214 232 255 / 0.99), 852px 883px 1.8px 0.7px rgb(214 232 255 / 0.60), 2096px 633px 1.5px 0.5px rgb(196 220 252 / 0.59), 889px 916px 1.6px 0.5px rgb(196 220 252 / 0.78), 1386px 958px 1.7px 0.7px rgb(236 244 255 / 0.69), 820px 876px 1.9px 0.8px rgb(214 232 255 / 0.77), 1469px 970px 1.6px 0.5px rgb(196 220 252 / 0.78), 794px 863px 1.5px 0.5px rgb(196 220 252 / 0.66), 745px 819px 1.6px 0.5px rgb(196 220 252 / 0.95), 836px 890px 4.4px 3.1px rgb(250 252 255 / 0.93), 1840px 742px 2.1px 1.0px rgb(250 252 255 / 0.87), 1892px 738px 1.7px 0.6px rgb(214 232 255 / 0.62), 1443px 935px 1.0px 0.0px rgb(196 220 252 / 0.63), 815px 870px 1.2px 0.2px rgb(214 232 255 / 0.56), 818px 859px 5.4px 4.0px rgb(196 220 252 / 0.86), 747px 820px 0.9px 0.0px rgb(196 220 252 / 0.91), 813px 858px 1.3px 0.3px rgb(214 232 255 / 0.56), 837px 885px 1.0px 0.0px rgb(214 232 255 / 0.61), 1531px 924px 6.1px 4.6px rgb(250 252 255 / 0.95), 825px 883px 1.4px 0.4px rgb(250 252 255 / 0.64), 850px 894px 4.2px 2.9px rgb(214 232 255 / 0.85), 1694px 863px 1.6px 0.6px rgb(214 232 255 / 0.81), 2013px 735px 1.7px 0.7px rgb(214 232 255 / 0.88), 1103px 946px 1.6px 0.5px rgb(250 252 255 / 0.84), 1642px 949px 2.0px 0.9px rgb(250 252 255 / 0.91), 1771px 864px 1.6px 0.6px rgb(250 252 255 / 0.66), 1145px 956px 5.7px 4.3px rgb(214 232 255 / 0.85), 1218px 953px 4.8px 3.4px rgb(196 220 252 / 0.86), 1005px 925px 1.9px 0.8px rgb(214 232 255 / 0.80), 749px 819px 0.7px 0.0px rgb(196 220 252 / 0.72), 1923px 767px 2.9px 1.7px rgb(250 252 255 / 0.96), 690px 769px 0.7px 0.0px rgb(214 232 255 / 0.71), 951px 900px 1.0px 0.0px rgb(214 232 255 / 0.57), 1921px 765px 1.2px 0.2px rgb(250 252 255 / 0.87), 1552px 951px 1.5px 0.5px rgb(196 220 252 / 0.54), 811px 868px 4.0px 2.8px rgb(250 252 255 / 0.90), 1558px 918px 2.0px 1.0px rgb(250 252 255 / 0.52), 868px 870px 0.8px 0.0px rgb(250 252 255 / 0.79), 1300px 946px 1.6px 0.5px rgb(236 244 255 / 0.94), 1614px 934px 0.8px 0.0px rgb(250 252 255 / 0.58), 1683px 904px 1.6px 0.6px rgb(236 244 255 / 0.99), 1776px 665px 1.2px 0.2px rgb(214 232 255 / 0.90), 847px 877px 2.1px 1.0px rgb(214 232 255 / 0.77), 1313px 1012px 1.4px 0.3px rgb(236 244 255 / 0.51), 1185px 954px 1.8px 0.7px rgb(214 232 255 / 0.77), 1198px 986px 1.2px 0.2px rgb(196 220 252 / 0.81), 1489px 899px 1.1px 0.1px rgb(196 220 252 / 0.75), 1370px 953px 5.7px 4.3px rgb(250 252 255 / 0.99), 1003px 935px 4.8px 3.5px rgb(214 232 255 / 0.99), 1778px 893px 1.5px 0.4px rgb(250 252 255 / 0.58), 1665px 904px 1.2px 0.2px rgb(214 232 255 / 0.63), 1274px 954px 1.9px 0.9px rgb(196 220 252 / 0.67), 896px 907px 5.5px 4.1px rgb(236 244 255 / 0.97), 1719px 832px 1.1px 0.1px rgb(236 244 255 / 0.67), 1017px 906px 0.8px 0.0px rgb(250 252 255 / 0.56), 744px 831px 1.4px 0.4px rgb(214 232 255 / 0.52), 1205px 961px 0.8px 0.0px rgb(250 252 255 / 0.95), 1860px 887px 1.7px 0.7px rgb(196 220 252 / 0.62), 922px 912px 1.5px 0.4px rgb(196 220 252 / 0.80), 1716px 946px 4.0px 2.8px rgb(236 244 255 / 0.88), 1722px 849px 1.1px 0.1px rgb(196 220 252 / 0.68), 1831px 872px 1.6px 0.5px rgb(250 252 255 / 0.80), 992px 936px 1.2px 0.2px rgb(250 252 255 / 0.53), 1810px 768px 1.1px 0.1px rgb(250 252 255 / 0.87), 1217px 970px 6.1px 4.7px rgb(196 220 252 / 0.89), 1158px 952px 1.8px 0.8px rgb(236 244 255 / 0.78), 1601px 954px 0.9px 0.0px rgb(214 232 255 / 0.58), 1958px 710px 1.4px 0.4px rgb(196 220 252 / 0.98), 727px 804px 5.5px 4.1px rgb(214 232 255 / 0.90), 2026px 797px 0.8px 0.0px rgb(236 244 255 / 0.98), 819px 877px 1.9px 0.8px rgb(214 232 255 / 0.77), 1856px 867px 0.7px 0.0px rgb(250 252 255 / 0.74), 1317px 943px 2.0px 0.9px rgb(250 252 255 / 0.81), 1169px 939px 1.7px 0.7px rgb(196 220 252 / 0.55), 1437px 939px 1.2px 0.2px rgb(214 232 255 / 0.66), 956px 897px 1.1px 0.1px rgb(214 232 255 / 0.72), 1265px 945px 3.6px 2.3px rgb(214 232 255 / 0.88), 1596px 990px 0.9px 0.0px rgb(250 252 255 / 0.79), 943px 911px 1.8px 0.7px rgb(250 252 255 / 0.65), 1268px 975px 4.5px 3.2px rgb(214 232 255 / 0.91), 695px 775px 1.1px 0.1px rgb(236 244 255 / 0.93), 1464px 928px 1.5px 0.5px rgb(250 252 255 / 0.68), 940px 903px 5.4px 4.0px rgb(250 252 255 / 1.00), 822px 868px 0.9px 0.0px rgb(196 220 252 / 0.96), 747px 830px 1.2px 0.1px rgb(196 220 252 / 1.00), 1899px 861px 2.1px 1.0px rgb(196 220 252 / 0.77), 867px 890px 0.8px 0.0px rgb(214 232 255 / 0.88), 846px 904px 4.6px 3.3px rgb(214 232 255 / 0.93), 757px 843px 1.7px 0.6px rgb(250 252 255 / 0.86), 892px 909px 1.7px 0.7px rgb(214 232 255 / 0.75), 1916px 837px 1.5px 0.4px rgb(250 252 255 / 0.78), 1130px 948px 4.5px 3.2px rgb(196 220 252 / 0.93), 1956px 872px 1.8px 0.8px rgb(214 232 255 / 0.87), 763px 826px 0.7px 0.0px rgb(196 220 252 / 0.85), 1767px 905px 0.9px 0.0px rgb(196 220 252 / 0.93), 1095px 953px 1.7px 0.7px rgb(214 232 255 / 0.67), 1868px 883px 3.8px 2.6px rgb(236 244 255 / 0.91), 885px 898px 1.3px 0.3px rgb(196 220 252 / 0.54), 1832px 947px 5.4px 4.0px rgb(214 232 255 / 0.91), 1379px 985px 1.7px 0.6px rgb(196 220 252 / 0.97), 1014px 918px 1.4px 0.4px rgb(196 220 252 / 0.52), 1391px 969px 5.1px 3.7px rgb(214 232 255 / 0.95), 1000px 918px 2.0px 0.9px rgb(196 220 252 / 0.80), 1158px 963px 0.9px 0.0px rgb(214 232 255 / 0.90), 708px 778px 1.5px 0.4px rgb(214 232 255 / 0.98), 1190px 973px 0.8px 0.0px rgb(214 232 255 / 0.54), 997px 932px 1.0px 0.0px rgb(214 232 255 / 0.64), 707px 805px 1.5px 0.4px rgb(236 244 255 / 0.72), 832px 854px 5.5px 4.1px rgb(250 252 255 / 0.96), 1034px 963px 1.0px 0.0px rgb(214 232 255 / 0.54), 1084px 945px 1.8px 0.7px rgb(214 232 255 / 0.95), 1922px 775px 1.8px 0.7px rgb(214 232 255 / 0.57), 1479px 956px 1.1px 0.1px rgb(250 252 255 / 0.53), 1783px 857px 1.1px 0.1px rgb(236 244 255 / 0.72), 1489px 914px 1.4px 0.4px rgb(250 252 255 / 0.64), 1406px 991px 1.3px 0.3px rgb(250 252 255 / 0.57), 979px 936px 0.7px 0.0px rgb(214 232 255 / 0.91), 722px 796px 1.5px 0.4px rgb(250 252 255 / 0.60), 1551px 954px 0.9px 0.0px rgb(236 244 255 / 0.84), 1511px 935px 0.9px 0.0px rgb(236 244 255 / 0.88), 1182px 948px 0.9px 0.0px rgb(196 220 252 / 0.97), 766px 837px 5.7px 4.3px rgb(250 252 255 / 0.87), 1404px 938px 6.1px 4.6px rgb(196 220 252 / 0.91), 950px 897px 0.7px 0.0px rgb(214 232 255 / 0.94), 1474px 953px 1.5px 0.5px rgb(196 220 252 / 0.51), 1279px 929px 3.1px 1.9px rgb(250 252 255 / 0.94), 1472px 977px 1.6px 0.6px rgb(196 220 252 / 0.98), 1485px 986px 1.7px 0.6px rgb(236 244 255 / 0.91), 1901px 718px 1.8px 0.7px rgb(214 232 255 / 0.60), 1537px 992px 1.5px 0.4px rgb(236 244 255 / 0.87), 1390px 1011px 1.4px 0.3px rgb(250 252 255 / 0.60), 1792px 919px 1.0px 0.0px rgb(214 232 255 / 0.60), 1005px 948px 1.9px 0.8px rgb(250 252 255 / 0.86), 1879px 840px 1.6px 0.6px rgb(214 232 255 / 0.71), 1163px 909px 1.8px 0.7px rgb(250 252 255 / 0.57), 1305px 936px 2.0px 0.9px rgb(236 244 255 / 0.83), 1321px 977px 1.6px 0.6px rgb(196 220 252 / 0.63), 1209px 986px 1.9px 0.8px rgb(214 232 255 / 0.72), 1894px 864px 2.0px 0.9px rgb(236 244 255 / 0.74), 1660px 859px 1.6px 0.6px rgb(250 252 255 / 0.70), 1093px 942px 1.2px 0.2px rgb(236 244 255 / 0.82), 989px 925px 1.8px 0.7px rgb(250 252 255 / 0.75), 947px 925px 1.6px 0.5px rgb(196 220 252 / 0.73), 1052px 924px 1.5px 0.4px rgb(236 244 255 / 0.92), 1862px 901px 1.1px 0.1px rgb(236 244 255 / 0.59), 1172px 981px 1.3px 0.2px rgb(236 244 255 / 0.98), 1462px 972px 1.0px 0.0px rgb(236 244 255 / 0.82), 1110px 955px 1.6px 0.6px rgb(196 220 252 / 0.75), 1042px 944px 0.9px 0.0px rgb(250 252 255 / 0.92), 1804px 770px 2.1px 1.0px rgb(196 220 252 / 0.50), 2023px 733px 1.1px 0.1px rgb(250 252 255 / 0.85), 985px 934px 0.7px 0.0px rgb(196 220 252 / 0.98), 1128px 935px 1.4px 0.4px rgb(250 252 255 / 0.94), 997px 922px 1.5px 0.5px rgb(214 232 255 / 0.57), 1160px 962px 1.2px 0.2px rgb(196 220 252 / 0.82), 1992px 757px 1.5px 0.5px rgb(196 220 252 / 0.91), 818px 880px 5.5px 4.1px rgb(196 220 252 / 0.96), 1852px 838px 4.4px 3.1px rgb(250 252 255 / 0.94), 694px 777px 1.0px 0.0px rgb(214 232 255 / 0.78), 1568px 896px 4.0px 2.7px rgb(250 252 255 / 0.94), 1824px 861px 1.9px 0.9px rgb(214 232 255 / 0.54), 1614px 983px 1.6px 0.5px rgb(250 252 255 / 0.72), 1046px 939px 1.9px 0.8px rgb(196 220 252 / 0.77), 1384px 912px 4.9px 3.5px rgb(236 244 255 / 0.96), 1863px 925px 1.9px 0.9px rgb(250 252 255 / 0.66), 701px 770px 3.4px 2.2px rgb(236 244 255 / 0.94), 1190px 930px 1.4px 0.3px rgb(214 232 255 / 0.56), 1523px 977px 1.6px 0.5px rgb(236 244 255 / 0.93), 848px 886px 1.2px 0.2px rgb(196 220 252 / 0.52), 1874px 837px 2.0px 0.9px rgb(196 220 252 / 0.81), 724px 808px 1.9px 0.8px rgb(214 232 255 / 0.74), 1710px 920px 1.4px 0.4px rgb(196 220 252 / 1.00), 716px 789px 5.4px 4.0px rgb(196 220 252 / 0.93), 1852px 720px 2.1px 1.0px rgb(196 220 252 / 0.80), 725px 810px 1.8px 0.8px rgb(236 244 255 / 0.81), 704px 774px 1.4px 0.4px rgb(214 232 255 / 0.97), 783px 850px 0.8px 0.0px rgb(250 252 255 / 0.74), 1705px 893px 6.1px 4.7px rgb(236 244 255 / 0.97), 741px 811px 1.6px 0.5px rgb(196 220 252 / 0.55), 1241px 978px 1.0px 0.0px rgb(250 252 255 / 0.78), 791px 865px 0.8px 0.0px rgb(214 232 255 / 0.61), 1432px 975px 5.4px 4.0px rgb(250 252 255 / 0.92), 1277px 1005px 1.4px 0.4px rgb(250 252 255 / 0.83), 809px 862px 1.4px 0.4px rgb(250 252 255 / 0.76), 1766px 933px 1.9px 0.8px rgb(196 220 252 / 0.86), 1645px 936px 1.4px 0.4px rgb(236 244 255 / 0.96), 1619px 875px 1.9px 0.8px rgb(250 252 255 / 1.00), 1193px 942px 1.9px 0.8px rgb(250 252 255 / 0.61), 1737px 862px 2.0px 0.9px rgb(214 232 255 / 0.52), 2001px 787px 1.4px 0.4px rgb(196 220 252 / 0.65), 1543px 930px 1.0px 0.0px rgb(214 232 255 / 0.59), 720px 806px 5.5px 4.1px rgb(250 252 255 / 1.00), 1526px 916px 1.8px 0.7px rgb(236 244 255 / 0.51), 821px 862px 3.1px 1.9px rgb(196 220 252 / 0.86), 1065px 933px 1.3px 0.3px rgb(196 220 252 / 0.98), 969px 921px 5.3px 3.9px rgb(250 252 255 / 0.91), 709px 794px 5.5px 4.1px rgb(236 244 255 / 0.90), 1892px 865px 1.0px 0.0px rgb(214 232 255 / 0.74), 966px 910px 1.1px 0.1px rgb(250 252 255 / 0.99), 796px 844px 1.9px 0.8px rgb(196 220 252 / 0.59), 1604px 948px 1.8px 0.8px rgb(250 252 255 / 0.87), 798px 856px 0.7px 0.0px rgb(236 244 255 / 0.93), 1827px 941px 1.3px 0.3px rgb(214 232 255 / 0.62), 881px 898px 1.9px 0.8px rgb(236 244 255 / 0.86), 972px 918px 1.5px 0.5px rgb(214 232 255 / 0.63), 1838px 941px 1.9px 0.8px rgb(196 220 252 / 0.76), 1850px 707px 1.1px 0.1px rgb(236 244 255 / 0.80), 1445px 945px 1.0px 0.0px rgb(250 252 255 / 0.99), 919px 903px 6.1px 4.7px rgb(196 220 252 / 0.99), 1078px 938px 1.5px 0.5px rgb(196 220 252 / 0.90), 1140px 996px 0.7px 0.0px rgb(214 232 255 / 0.52), 1631px 960px 1.0px 0.1px rgb(236 244 255 / 0.65), 703px 780px 0.8px 0.0px rgb(214 232 255 / 0.59), 791px 837px 1.6px 0.5px rgb(236 244 255 / 0.70), 849px 879px 1.0px 0.0px rgb(250 252 255 / 0.58), 1834px 773px 1.5px 0.5px rgb(214 232 255 / 0.94), 2042px 734px 3.0px 1.8px rgb(250 252 255 / 0.87), 892px 933px 1.7px 0.6px rgb(250 252 255 / 0.91), 1793px 856px 1.7px 0.7px rgb(236 244 255 / 0.70), 966px 923px 1.3px 0.3px rgb(250 252 255 / 0.79), 1044px 932px 1.8px 0.7px rgb(214 232 255 / 0.50), 1656px 988px 1.2px 0.2px rgb(214 232 255 / 0.61), 844px 897px 1.6px 0.5px rgb(214 232 255 / 0.96), 1565px 919px 1.6px 0.6px rgb(214 232 255 / 0.80), 1208px 948px 1.5px 0.5px rgb(250 252 255 / 0.65), 1811px 856px 1.4px 0.4px rgb(196 220 252 / 0.99), 887px 882px 0.9px 0.0px rgb(196 220 252 / 0.86), 1869px 702px 4.1px 2.8px rgb(214 232 255 / 0.97), 1329px 977px 6.1px 4.6px rgb(214 232 255 / 0.86), 1319px 961px 1.3px 0.3px rgb(250 252 255 / 0.58), 862px 886px 0.9px 0.0px rgb(236 244 255 / 0.70), 716px 789px 1.1px 0.1px rgb(214 232 255 / 0.92), 715px 809px 1.8px 0.8px rgb(250 252 255 / 0.92), 920px 886px 0.9px 0.0px rgb(250 252 255 / 0.59), 905px 909px 1.9px 0.8px rgb(196 220 252 / 0.76), 1716px 803px 1.6px 0.6px rgb(250 252 255 / 0.73), 1384px 943px 1.0px 0.0px rgb(236 244 255 / 0.90), 937px 902px 1.2px 0.2px rgb(250 252 255 / 0.61), 846px 859px 2.1px 1.0px rgb(196 220 252 / 0.85), 1569px 936px 1.7px 0.6px rgb(236 244 255 / 0.65), 809px 865px 1.6px 0.5px rgb(214 232 255 / 0.96), 768px 840px 1.0px 0.0px rgb(236 244 255 / 0.98), 1470px 934px 0.8px 0.0px rgb(250 252 255 / 0.57), 1507px 968px 1.1px 0.1px rgb(214 232 255 / 0.98), 1923px 912px 0.7px 0.0px rgb(250 252 255 / 0.60), 1872px 766px 3.2px 2.0px rgb(196 220 252 / 0.95), 1864px 865px 1.7px 0.6px rgb(250 252 255 / 0.62), 704px 791px 1.4px 0.4px rgb(214 232 255 / 0.58), 887px 887px 1.4px 0.4px rgb(250 252 255 / 0.87), 966px 940px 1.1px 0.1px rgb(236 244 255 / 0.84), 760px 834px 1.0px 0.0px rgb(196 220 252 / 0.93), 918px 909px 1.8px 0.7px rgb(214 232 255 / 0.75), 1550px 881px 1.1px 0.1px rgb(236 244 255 / 0.96), 1035px 931px 1.1px 0.1px rgb(250 252 255 / 0.89), 1839px 844px 0.9px 0.0px rgb(196 220 252 / 0.70), 1675px 855px 1.4px 0.4px rgb(196 220 252 / 0.99), 1286px 965px 1.3px 0.3px rgb(236 244 255 / 0.55), 1645px 916px 4.6px 3.3px rgb(236 244 255 / 0.90), 1050px 916px 0.9px 0.0px rgb(250 252 255 / 0.80), 927px 910px 1.5px 0.5px rgb(214 232 255 / 0.63), 1036px 915px 3.9px 2.6px rgb(236 244 255 / 0.96), 1782px 868px 5.2px 3.8px rgb(250 252 255 / 0.97), 810px 887px 1.1px 0.1px rgb(214 232 255 / 0.86), 1869px 739px 1.2px 0.2px rgb(250 252 255 / 0.54), 1009px 937px 2.1px 1.0px rgb(196 220 252 / 0.73), 1943px 649px 4.3px 3.0px rgb(236 244 255 / 0.86), 1387px 976px 1.2px 0.2px rgb(196 220 252 / 0.89), 935px 911px 5.7px 4.3px rgb(250 252 255 / 0.98), 1709px 927px 1.9px 0.8px rgb(196 220 252 / 0.82), 1497px 943px 1.3px 0.3px rgb(196 220 252 / 0.80), 1627px 1004px 1.8px 0.7px rgb(196 220 252 / 0.54), 1738px 885px 1.5px 0.5px rgb(250 252 255 / 0.59), 1004px 941px 1.5px 0.4px rgb(196 220 252 / 0.90), 1755px 921px 1.5px 0.5px rgb(196 220 252 / 0.67), 831px 868px 1.3px 0.3px rgb(250 252 255 / 0.94), 1184px 953px 0.7px 0.0px rgb(214 232 255 / 0.76), 1177px 947px 2.0px 0.9px rgb(214 232 255 / 0.77), 1070px 947px 1.1px 0.1px rgb(250 252 255 / 0.96), 710px 776px 1.9px 0.8px rgb(236 244 255 / 0.97), 1849px 812px 1.0px 0.0px rgb(236 244 255 / 0.53), 1650px 908px 6.0px 4.6px rgb(236 244 255 / 0.89), 858px 885px 0.9px 0.0px rgb(236 244 255 / 0.60), 1604px 915px 4.0px 2.7px rgb(250 252 255 / 0.97), 1117px 970px 1.2px 0.2px rgb(236 244 255 / 0.54), 1298px 951px 4.3px 3.0px rgb(236 244 255 / 0.91), 1653px 914px 4.6px 3.3px rgb(214 232 255 / 0.97), 1807px 823px 1.0px 0.0px rgb(250 252 255 / 0.56), 862px 876px 1.4px 0.3px rgb(214 232 255 / 0.87), 1057px 928px 1.3px 0.3px rgb(236 244 255 / 0.65), 1294px 940px 0.8px 0.0px rgb(250 252 255 / 0.75), 1341px 979px 0.9px 0.0px rgb(250 252 255 / 0.53), 1849px 804px 4.3px 3.0px rgb(196 220 252 / 0.90), 1663px 923px 1.4px 0.3px rgb(196 220 252 / 0.98), 1629px 867px 4.4px 3.1px rgb(250 252 255 / 0.86), 1657px 856px 1.5px 0.4px rgb(214 232 255 / 0.96), 701px 771px 1.5px 0.5px rgb(196 220 252 / 0.74), 1808px 879px 1.4px 0.3px rgb(196 220 252 / 0.95), 1519px 964px 1.4px 0.3px rgb(250 252 255 / 0.61), 1811px 830px 1.2px 0.2px rgb(250 252 255 / 0.99), 1837px 759px 1.4px 0.4px rgb(236 244 255 / 0.90), 1258px 949px 4.2px 2.9px rgb(214 232 255 / 0.99), 837px 881px 0.8px 0.0px rgb(214 232 255 / 0.69), 708px 787px 1.8px 0.8px rgb(214 232 255 / 0.76), 1300px 927px 4.0px 2.8px rgb(196 220 252 / 0.87), 1751px 727px 1.1px 0.1px rgb(250 252 255 / 0.84), 1066px 936px 0.8px 0.0px rgb(250 252 255 / 0.86), 1559px 931px 1.2px 0.2px rgb(250 252 255 / 0.62), 1358px 938px 3.5px 2.3px rgb(214 232 255 / 0.93), 982px 915px 1.7px 0.7px rgb(196 220 252 / 0.72), 2013px 850px 2.0px 0.9px rgb(236 244 255 / 0.76), 1619px 911px 1.2px 0.2px rgb(214 232 255 / 0.75), 1871px 867px 2.0px 0.9px rgb(214 232 255 / 0.57), 777px 857px 2.0px 0.9px rgb(214 232 255 / 0.88), 697px 790px 1.9px 0.8px rgb(214 232 255 / 0.87), 1198px 941px 1.6px 0.6px rgb(236 244 255 / 0.71), 1169px 949px 1.0px 0.0px rgb(196 220 252 / 0.93), 1178px 1020px 1.9px 0.8px rgb(214 232 255 / 0.72), 768px 848px 1.7px 0.7px rgb(250 252 255 / 0.86), 1669px 894px 0.8px 0.0px rgb(236 244 255 / 0.68), 1423px 922px 1.1px 0.1px rgb(250 252 255 / 0.53), 971px 935px 5.3px 4.0px rgb(236 244 255 / 0.86), 707px 781px 0.7px 0.0px rgb(214 232 255 / 0.71), 775px 862px 1.9px 0.8px rgb(214 232 255 / 0.53), 1879px 807px 5.7px 4.3px rgb(214 232 255 / 0.89), 1285px 977px 1.8px 0.7px rgb(236 244 255 / 0.95), 819px 874px 1.9px 0.8px rgb(236 244 255 / 0.51), 787px 868px 6.2px 4.7px rgb(236 244 255 / 0.94), 1507px 971px 1.4px 0.3px rgb(236 244 255 / 0.62), 749px 820px 5.3px 3.9px rgb(214 232 255 / 0.90), 1695px 971px 0.9px 0.0px rgb(214 232 255 / 0.51), 1246px 937px 1.9px 0.8px rgb(236 244 255 / 0.64), 961px 934px 1.3px 0.3px rgb(214 232 255 / 0.75), 1763px 861px 1.0px 0.0px rgb(196 220 252 / 0.66), 705px 798px 1.5px 0.4px rgb(196 220 252 / 0.54), 1801px 886px 1.6px 0.6px rgb(236 244 255 / 0.72), 1168px 934px 1.2px 0.2px rgb(250 252 255 / 0.79), 1768px 856px 1.1px 0.1px rgb(214 232 255 / 0.76), 858px 910px 2.0px 0.9px rgb(236 244 255 / 0.55), 1898px 835px 4.3px 3.0px rgb(250 252 255 / 0.94), 767px 836px 2.0px 0.9px rgb(236 244 255 / 0.59), 1730px 981px 1.5px 0.4px rgb(236 244 255 / 0.89), 788px 852px 1.2px 0.2px rgb(196 220 252 / 0.65), 1888px 845px 2.1px 1.0px rgb(250 252 255 / 0.79), 1464px 896px 1.0px 0.0px rgb(236 244 255 / 0.51), 1326px 949px 5.2px 3.8px rgb(196 220 252 / 0.94), 1541px 958px 3.8px 2.6px rgb(214 232 255 / 0.90), 1292px 946px 1.4px 0.3px rgb(236 244 255 / 0.55), 1764px 840px 1.0px 0.0px rgb(214 232 255 / 0.64), 1395px 968px 1.0px 0.0px rgb(236 244 255 / 0.83), 1629px 844px 1.3px 0.3px rgb(250 252 255 / 0.58), 769px 831px 1.0px 0.0px rgb(196 220 252 / 0.95), 1282px 952px 4.9px 3.6px rgb(236 244 255 / 0.93), 1916px 835px 1.3px 0.3px rgb(236 244 255 / 0.75), 1317px 984px 2.1px 1.0px rgb(236 244 255 / 0.83), 976px 937px 2.1px 1.0px rgb(214 232 255 / 0.94), 1888px 768px 0.8px 0.0px rgb(196 220 252 / 0.92), 1791px 903px 1.8px 0.8px rgb(250 252 255 / 0.74), 1157px 948px 3.7px 2.4px rgb(214 232 255 / 0.88), 1858px 838px 1.0px 0.0px rgb(236 244 255 / 0.73), 882px 885px 1.5px 0.4px rgb(214 232 255 / 0.65), 1747px 931px 1.0px 0.0px rgb(196 220 252 / 0.75), 1404px 917px 1.8px 0.7px rgb(250 252 255 / 0.93), 2014px 725px 0.8px 0.0px rgb(214 232 255 / 0.93), 892px 908px 1.4px 0.3px rgb(196 220 252 / 0.77), 1831px 807px 1.9px 0.8px rgb(236 244 255 / 0.95), 1675px 946px 4.6px 3.3px rgb(236 244 255 / 0.90), 870px 886px 0.8px 0.0px rgb(250 252 255 / 0.95), 732px 812px 0.9px 0.0px rgb(250 252 255 / 0.78), 1762px 939px 1.1px 0.1px rgb(196 220 252 / 0.80), 2006px 672px 1.6px 0.6px rgb(250 252 255 / 0.91), 855px 896px 3.0px 1.9px rgb(214 232 255 / 0.95), 1270px 960px 4.7px 3.4px rgb(214 232 255 / 0.89), 733px 807px 1.7px 0.6px rgb(214 232 255 / 0.72), 1921px 762px 1.3px 0.3px rgb(214 232 255 / 0.56), 952px 923px 0.7px 0.0px rgb(236 244 255 / 0.65), 1416px 961px 1.1px 0.1px rgb(236 244 255 / 0.69), 1344px 988px 1.3px 0.3px rgb(236 244 255 / 0.59), 1039px 940px 4.3px 3.0px rgb(214 232 255 / 0.86), 1205px 1007px 2.0px 0.9px rgb(196 220 252 / 0.60), 705px 781px 1.4px 0.4px rgb(250 252 255 / 0.86), 1104px 959px 4.9px 3.6px rgb(250 252 255 / 0.96), 1425px 940px 1.9px 0.8px rgb(236 244 255 / 0.62), 760px 843px 1.4px 0.4px rgb(196 220 252 / 0.88), 1450px 900px 1.3px 0.3px rgb(196 220 252 / 0.73), 1832px 872px 1.6px 0.5px rgb(214 232 255 / 0.67), 987px 916px 3.7px 2.5px rgb(214 232 255 / 0.87), 1579px 936px 1.4px 0.4px rgb(214 232 255 / 0.96), 1210px 970px 1.6px 0.6px rgb(236 244 255 / 0.82), 370px 120px 0.9px 0.0px rgb(236 240 250 / 0.37), 338px 349px 0.7px 0.0px rgb(200 216 240 / 0.34), 1092px 402px 1.0px 0.0px rgb(200 216 240 / 0.45), 1602px 539px 0.6px 0.0px rgb(200 216 240 / 0.31), 1814px 1043px 1.2px 0.2px rgb(236 240 250 / 0.58), 1006px 655px 0.7px 0.0px rgb(236 240 250 / 0.54), 803px 635px 0.8px 0.0px rgb(200 216 240 / 0.59), 453px 672px 0.6px 0.0px rgb(200 216 240 / 0.22), 821px 440px 0.9px 0.0px rgb(236 240 250 / 0.53), 1277px 981px 0.8px 0.0px rgb(200 216 240 / 0.37), 469px 395px 0.6px 0.0px rgb(200 216 240 / 0.32), 1416px 97px 0.9px 0.0px rgb(200 216 240 / 0.37), 851px 940px 0.7px 0.0px rgb(200 216 240 / 0.45), 1896px 559px 0.6px 0.0px rgb(236 240 250 / 0.59), 1700px 873px 0.6px 0.0px rgb(236 240 250 / 0.54), 328px 182px 1.1px 0.1px rgb(200 216 240 / 0.38), 900px 837px 1.2px 0.1px rgb(200 216 240 / 0.55), 160px 102px 0.9px 0.0px rgb(200 216 240 / 0.36), 980px 292px 0.8px 0.0px rgb(236 240 250 / 0.60), 30px 86px 0.8px 0.0px rgb(236 240 250 / 0.42), 1372px 684px 0.8px 0.0px rgb(200 216 240 / 0.24), 52px 728px 0.7px 0.0px rgb(200 216 240 / 0.38), 1707px 951px 0.9px 0.0px rgb(200 216 240 / 0.39), 1622px 162px 0.9px 0.0px rgb(200 216 240 / 0.22), 518px 129px 0.8px 0.0px rgb(200 216 240 / 0.23), 1831px 257px 1.1px 0.1px rgb(200 216 240 / 0.37), 396px 779px 0.9px 0.0px rgb(200 216 240 / 0.45), 273px 139px 0.6px 0.0px rgb(200 216 240 / 0.27), 872px 855px 1.1px 0.1px rgb(236 240 250 / 0.42), 1300px 189px 0.6px 0.0px rgb(236 240 250 / 0.48), 222px 295px 0.9px 0.0px rgb(200 216 240 / 0.27), 1677px 958px 1.1px 0.1px rgb(236 240 250 / 0.28), 1209px 1030px 1.1px 0.1px rgb(200 216 240 / 0.56), 971px 805px 0.8px 0.0px rgb(200 216 240 / 0.55), 1791px 223px 1.0px 0.0px rgb(236 240 250 / 0.48), 1022px 279px 1.1px 0.1px rgb(200 216 240 / 0.22), 1892px 480px 0.7px 0.0px rgb(236 240 250 / 0.36), 959px 103px 0.8px 0.0px rgb(200 216 240 / 0.56), 884px 1065px 1.2px 0.2px rgb(200 216 240 / 0.58), 590px 509px 0.7px 0.0px rgb(200 216 240 / 0.23), 802px 151px 1.2px 0.2px rgb(200 216 240 / 0.48), 721px 894px 1.1px 0.1px rgb(236 240 250 / 0.54), 1296px 762px 1.1px 0.1px rgb(200 216 240 / 0.60), 627px 182px 0.6px 0.0px rgb(236 240 250 / 0.56), 698px 990px 0.8px 0.0px rgb(200 216 240 / 0.21), 14px 386px 0.9px 0.0px rgb(200 216 240 / 0.28), 135px 72px 0.6px 0.0px rgb(200 216 240 / 0.36), 722px 97px 1.1px 0.1px rgb(236 240 250 / 0.38), 468px 284px 0.8px 0.0px rgb(236 240 250 / 0.51), 51px 212px 0.6px 0.0px rgb(200 216 240 / 0.58), 570px 251px 0.8px 0.0px rgb(200 216 240 / 0.56), 1086px 821px 0.8px 0.0px rgb(236 240 250 / 0.52), 1118px 594px 0.7px 0.0px rgb(236 240 250 / 0.54), 460px 867px 1.0px 0.0px rgb(236 240 250 / 0.28), 1592px 1053px 0.6px 0.0px rgb(200 216 240 / 0.60), 805px 587px 1.1px 0.1px rgb(236 240 250 / 0.24), 1692px 1015px 0.8px 0.0px rgb(236 240 250 / 0.20), 220px 868px 1.0px 0.0px rgb(200 216 240 / 0.24), 1577px 157px 0.9px 0.0px rgb(236 240 250 / 0.24), 286px 205px 1.0px 0.0px rgb(236 240 250 / 0.21), 470px 386px 0.9px 0.0px rgb(200 216 240 / 0.40), 1656px 484px 1.1px 0.1px rgb(200 216 240 / 0.42), 295px 906px 1.1px 0.1px rgb(200 216 240 / 0.36), 544px 809px 1.0px 0.0px rgb(200 216 240 / 0.57), 140px 973px 0.6px 0.0px rgb(236 240 250 / 0.27), 1811px 361px 0.6px 0.0px rgb(236 240 250 / 0.37), 1640px 315px 1.2px 0.2px rgb(200 216 240 / 0.24), 305px 285px 1.2px 0.2px rgb(236 240 250 / 0.27), 432px 399px 0.7px 0.0px rgb(236 240 250 / 0.53), 653px 975px 0.8px 0.0px rgb(236 240 250 / 0.43), 646px 238px 0.8px 0.0px rgb(200 216 240 / 0.60), 1685px 802px 0.6px 0.0px rgb(236 240 250 / 0.29), 502px 774px 0.6px 0.0px rgb(200 216 240 / 0.40), 801px 1030px 0.8px 0.0px rgb(236 240 250 / 0.58), 563px 203px 0.6px 0.0px rgb(200 216 240 / 0.44), 1701px 1050px 0.7px 0.0px rgb(200 216 240 / 0.43), 1233px 1042px 0.7px 0.0px rgb(236 240 250 / 0.24), 889px 518px 1.0px 0.0px rgb(200 216 240 / 0.57), 517px 882px 0.9px 0.0px rgb(200 216 240 / 0.59), 669px 206px 1.1px 0.1px rgb(200 216 240 / 0.29), 689px 325px 1.0px 0.0px rgb(236 240 250 / 0.29), 1849px 145px 0.6px 0.0px rgb(200 216 240 / 0.30), 656px 629px 1.2px 0.2px rgb(200 216 240 / 0.40), 97px 114px 0.6px 0.0px rgb(236 240 250 / 0.58), 695px 1018px 0.9px 0.0px rgb(200 216 240 / 0.59), 221px 719px 1.1px 0.1px rgb(200 216 240 / 0.59), 1862px 195px 0.6px 0.0px rgb(200 216 240 / 0.44), 1114px 482px 0.9px 0.0px rgb(200 216 240 / 0.56), 559px 1062px 0.7px 0.0px rgb(236 240 250 / 0.26), 334px 189px 1.1px 0.1px rgb(236 240 250 / 0.52), 936px 512px 1.0px 0.1px rgb(200 216 240 / 0.59), 629px 750px 0.9px 0.0px rgb(200 216 240 / 0.27), 1836px 467px 1.0px 0.0px rgb(200 216 240 / 0.49), 800px 588px 1.1px 0.1px rgb(200 216 240 / 0.24), 250px 103px 0.6px 0.0px rgb(236 240 250 / 0.26), 1064px 651px 1.0px 0.0px rgb(200 216 240 / 0.24), 745px 318px 0.8px 0.0px rgb(236 240 250 / 0.24), 1189px 486px 0.8px 0.0px rgb(200 216 240 / 0.57), 141px 418px 0.8px 0.0px rgb(236 240 250 / 0.46), 684px 271px 0.9px 0.0px rgb(200 216 240 / 0.28), 111px 666px 1.2px 0.2px rgb(200 216 240 / 0.24), 453px 923px 0.8px 0.0px rgb(236 240 250 / 0.52), 34px 784px 1.1px 0.1px rgb(236 240 250 / 0.57), 1640px 214px 0.6px 0.0px rgb(236 240 250 / 0.47), 1381px 364px 1.0px 0.0px rgb(200 216 240 / 0.23), 1167px 211px 1.0px 0.0px rgb(236 240 250 / 0.37), 1718px 998px 1.1px 0.1px rgb(236 240 250 / 0.54), 1512px 774px 1.0px 0.0px rgb(200 216 240 / 0.52), 69px 1036px 0.6px 0.0px rgb(236 240 250 / 0.31), 561px 142px 1.0px 0.0px rgb(236 240 250 / 0.57), 1879px 98px 1.0px 0.0px rgb(200 216 240 / 0.35), 1258px 614px 0.6px 0.0px rgb(200 216 240 / 0.46), 1593px 522px 0.8px 0.0px rgb(200 216 240 / 0.57), 901px 430px 1.0px 0.0px rgb(200 216 240 / 0.60), 691px 1042px 1.0px 0.0px rgb(200 216 240 / 0.32), 553px 1009px 0.8px 0.0px rgb(236 240 250 / 0.48), 1280px 906px 0.8px 0.0px rgb(236 240 250 / 0.59), 1132px 595px 0.6px 0.0px rgb(200 216 240 / 0.47), 123px 653px 0.9px 0.0px rgb(200 216 240 / 0.27), 748px 551px 1.0px 0.0px rgb(200 216 240 / 0.26), 215px 1022px 0.9px 0.0px rgb(236 240 250 / 0.54), 1730px 705px 0.7px 0.0px rgb(200 216 240 / 0.53), 339px 130px 0.6px 0.0px rgb(200 216 240 / 0.45), 1200px 431px 0.9px 0.0px rgb(200 216 240 / 0.40), 29px 982px 0.9px 0.0px rgb(200 216 240 / 0.24), 1728px 274px 1.1px 0.1px rgb(200 216 240 / 0.20), 489px 188px 0.9px 0.0px rgb(236 240 250 / 0.28), 647px 499px 0.6px 0.0px rgb(236 240 250 / 0.26), 1714px 304px 1.2px 0.2px rgb(236 240 250 / 0.54), 1812px 504px 1.0px 0.0px rgb(236 240 250 / 0.41), 516px 455px 1.2px 0.2px rgb(200 216 240 / 0.21), 336px 894px 0.9px 0.0px rgb(236 240 250 / 0.33), 1477px 649px 0.9px 0.0px rgb(236 240 250 / 0.50), 740px 104px 0.8px 0.0px rgb(200 216 240 / 0.51), 64px 657px 1.1px 0.1px rgb(200 216 240 / 0.44), 932px 573px 1.1px 0.1px rgb(200 216 240 / 0.23), 1867px 627px 1.0px 0.0px rgb(200 216 240 / 0.44), 1231px 318px 0.9px 0.0px rgb(200 216 240 / 0.31), 968px 1057px 1.2px 0.2px rgb(236 240 250 / 0.31), 329px 806px 0.6px 0.0px rgb(236 240 250 / 0.21), 649px 179px 0.9px 0.0px rgb(200 216 240 / 0.54), 361px 629px 1.0px 0.0px rgb(200 216 240 / 0.36), 1708px 445px 1.0px 0.0px rgb(200 216 240 / 0.48), 1179px 939px 0.9px 0.0px rgb(200 216 240 / 0.41), 1163px 984px 0.8px 0.0px rgb(200 216 240 / 0.32), 795px 963px 0.6px 0.0px rgb(236 240 250 / 0.35), 274px 568px 0.7px 0.0px rgb(236 240 250 / 0.44), 561px 257px 0.8px 0.0px rgb(236 240 250 / 0.50), 544px 557px 1.1px 0.1px rgb(200 216 240 / 0.51), 333px 211px 1.1px 0.1px rgb(236 240 250 / 0.25), 1178px 819px 0.9px 0.0px rgb(200 216 240 / 0.37), 1439px 881px 0.7px 0.0px rgb(200 216 240 / 0.32), 617px 1073px 1.2px 0.2px rgb(236 240 250 / 0.37), 1700px 301px 0.6px 0.0px rgb(236 240 250 / 0.20), 1754px 653px 0.6px 0.0px rgb(236 240 250 / 0.34), 1007px 962px 0.9px 0.0px rgb(200 216 240 / 0.39), 1106px 112px 1.2px 0.2px rgb(200 216 240 / 0.55), 214px 216px 0.7px 0.0px rgb(200 216 240 / 0.40), 1236px 416px 0.9px 0.0px rgb(200 216 240 / 0.45), 1100px 246px 0.8px 0.0px rgb(200 216 240 / 0.50), 937px 849px 1.0px 0.0px rgb(200 216 240 / 0.39), 722px 947px 0.8px 0.0px rgb(200 216 240 / 0.47), 1678px 716px 0.6px 0.0px rgb(200 216 240 / 0.38), 1449px 92px 0.8px 0.0px rgb(200 216 240 / 0.45), 1847px 469px 1.1px 0.1px rgb(200 216 240 / 0.55), 51px 571px 0.9px 0.0px rgb(236 240 250 / 0.58), 1144px 1019px 0.7px 0.0px rgb(236 240 250 / 0.27), 678px 905px 1.0px 0.0px rgb(236 240 250 / 0.48), 1418px 857px 0.8px 0.0px rgb(200 216 240 / 0.24), 797px 315px 1.0px 0.0px rgb(236 240 250 / 0.26), 1864px 938px 1.1px 0.1px rgb(236 240 250 / 0.55), 1292px 991px 1.1px 0.1px rgb(236 240 250 / 0.44), 1419px 813px 1.0px 0.0px rgb(200 216 240 / 0.50), 587px 295px 0.9px 0.0px rgb(200 216 240 / 0.54), 547px 145px 0.7px 0.0px rgb(236 240 250 / 0.50), 276px 408px 0.8px 0.0px rgb(236 240 250 / 0.58), 551px 840px 0.7px 0.0px rgb(200 216 240 / 0.57), 4px 882px 0.8px 0.0px rgb(200 216 240 / 0.30), 1832px 879px 0.7px 0.0px rgb(236 240 250 / 0.40), 1161px 919px 0.9px 0.0px rgb(236 240 250 / 0.21), 410px 174px 0.6px 0.0px rgb(236 240 250 / 0.60), 1659px 967px 0.6px 0.0px rgb(200 216 240 / 0.36), 368px 822px 0.9px 0.0px rgb(236 240 250 / 0.26), 1090px 433px 0.7px 0.0px rgb(236 240 250 / 0.39), 65px 495px 0.7px 0.0px rgb(236 240 250 / 0.37), 122px 649px 0.9px 0.0px rgb(236 240 250 / 0.33), 1530px 434px 0.8px 0.0px rgb(200 216 240 / 0.22), 698px 388px 0.8px 0.0px rgb(236 240 250 / 0.51), 796px 818px 0.7px 0.0px rgb(200 216 240 / 0.42), 1790px 940px 0.9px 0.0px rgb(200 216 240 / 0.46), 736px 213px 0.6px 0.0px rgb(236 240 250 / 0.43), 96px 1013px 1.0px 0.0px rgb(200 216 240 / 0.38), 1280px 79px 1.1px 0.1px rgb(236 240 250 / 0.33), 1160px 343px 1.1px 0.1px rgb(236 240 250 / 0.58), 350px 1025px 1.0px 0.0px rgb(200 216 240 / 0.51), 1093px 509px 1.1px 0.1px rgb(236 240 250 / 0.24), 1723px 264px 0.7px 0.0px rgb(200 216 240 / 0.30), 1556px 198px 1.2px 0.2px rgb(200 216 240 / 0.40), 241px 871px 1.2px 0.2px rgb(236 240 250 / 0.40), 1469px 670px 0.8px 0.0px rgb(236 240 250 / 0.40), 1030px 574px 0.7px 0.0px rgb(236 240 250 / 0.58), 856px 1014px 1.2px 0.2px rgb(236 240 250 / 0.34), 128px 211px 0.7px 0.0px rgb(200 216 240 / 0.45), 744px 900px 1.2px 0.2px rgb(236 240 250 / 0.41), 641px 1041px 1.0px 0.0px rgb(236 240 250 / 0.40), 1814px 520px 0.7px 0.0px rgb(200 216 240 / 0.46), 471px 957px 0.6px 0.0px rgb(200 216 240 / 0.46), 627px 1032px 0.9px 0.0px rgb(200 216 240 / 0.41), 612px 339px 0.7px 0.0px rgb(200 216 240 / 0.58), 1826px 571px 0.8px 0.0px rgb(200 216 240 / 0.20), 706px 957px 1.1px 0.1px rgb(236 240 250 / 0.58), 1083px 626px 0.8px 0.0px rgb(200 216 240 / 0.34), 384px 709px 0.6px 0.0px rgb(200 216 240 / 0.43), 1541px 852px 0.8px 0.0px rgb(200 216 240 / 0.33), 1838px 185px 1.0px 0.0px rgb(236 240 250 / 0.43), 972px 106px 0.9px 0.0px rgb(200 216 240 / 0.56), 1147px 511px 0.6px 0.0px rgb(200 216 240 / 0.29), 1253px 502px 0.6px 0.0px rgb(236 240 250 / 0.58), 1354px 1023px 1.0px 0.0px rgb(200 216 240 / 0.32), 450px 759px 1.2px 0.2px rgb(200 216 240 / 0.34), 396px 851px 0.7px 0.0px rgb(200 216 240 / 0.58), 1491px 124px 0.9px 0.0px rgb(200 216 240 / 0.44), 1071px 872px 1.1px 0.1px rgb(200 216 240 / 0.43), 1418px 856px 0.6px 0.0px rgb(236 240 250 / 0.21), 22px 410px 0.7px 0.0px rgb(236 240 250 / 0.55), 1819px 598px 1.0px 0.0px rgb(236 240 250 / 0.36), 1233px 400px 1.0px 0.0px rgb(236 240 250 / 0.33), 663px 943px 0.6px 0.0px rgb(236 240 250 / 0.48), 942px 420px 0.7px 0.0px rgb(200 216 240 / 0.34), 1334px 373px 0.8px 0.0px rgb(200 216 240 / 0.43), 1515px 73px 1.2px 0.2px rgb(200 216 240 / 0.55), 1685px 892px 0.9px 0.0px rgb(236 240 250 / 0.22), 1233px 946px 1.1px 0.1px rgb(236 240 250 / 0.56), 265px 942px 1.0px 0.0px rgb(200 216 240 / 0.54), 72px 589px 1.0px 0.0px rgb(236 240 250 / 0.35), 931px 256px 0.8px 0.0px rgb(200 216 240 / 0.49), 1253px 783px 0.7px 0.0px rgb(236 240 250 / 0.25), 1188px 363px 0.8px 0.0px rgb(236 240 250 / 0.57), 1631px 648px 0.6px 0.0px rgb(236 240 250 / 0.33), 65px 678px 1.2px 0.2px rgb(200 216 240 / 0.22), 1634px 501px 1.0px 0.0px rgb(236 240 250 / 0.58), 1288px 662px 0.9px 0.0px rgb(236 240 250 / 0.39), 1674px 203px 1.1px 0.1px rgb(236 240 250 / 0.21), 1050px 162px 0.9px 0.0px rgb(200 216 240 / 0.21), 1104px 216px 0.8px 0.0px rgb(236 240 250 / 0.21), 216px 866px 1.2px 0.2px rgb(236 240 250 / 0.21), 1663px 575px 0.9px 0.0px rgb(200 216 240 / 0.58), 873px 596px 0.9px 0.0px rgb(236 240 250 / 0.40), 1046px 466px 1.0px 0.0px rgb(236 240 250 / 0.21), 1433px 552px 1.0px 0.0px rgb(200 216 240 / 0.47), 1557px 72px 0.7px 0.0px rgb(236 240 250 / 0.46), 1764px 811px 1.2px 0.2px rgb(200 216 240 / 0.45), 163px 673px 1.0px 0.0px rgb(200 216 240 / 0.23), 1768px 935px 0.7px 0.0px rgb(200 216 240 / 0.30), 1651px 494px 1.0px 0.0px rgb(236 240 250 / 0.37), 169px 190px 1.0px 0.0px rgb(236 240 250 / 0.50), 1575px 755px 0.6px 0.0px rgb(200 216 240 / 0.57), 1742px 379px 0.6px 0.0px rgb(236 240 250 / 0.59), 765px 815px 1.0px 0.0px rgb(236 240 250 / 0.22), 834px 87px 1.1px 0.1px rgb(200 216 240 / 0.21); }
+.o62-sun { position: absolute; left: 1163px; top: 361px; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 0 52%, #ffeccb 76%, #f7cf96);
+  box-shadow: 0 0 34px 10px rgb(255 204 136 / 0.62), 0 0 110px 46px rgb(206 124 52 / 0.3), 0 0 220px 90px rgb(150 84 30 / 0.14); }
+.o62-flare { position: absolute; left: 685px; top: 768px; width: 0; height: 0; }
+.o62-flare::before, .o62-flare::after { content: ''; position: absolute; left: -1.5px; top: -92px; width: 3px; height: 184px; border-radius: 2px;
+  background: linear-gradient(transparent, rgb(190 222 255 / 0.9) 46%, #fff 50%, rgb(190 222 255 / 0.9) 54%, transparent); }
+.o62-flare::after { rotate: 90deg; scale: 1 0.66; }
+.o62-flare i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 6px rgb(170 210 255 / 0.85), 0 0 44px 14px rgb(90 150 230 / 0.35); }
+.o62 .big { font-weight: 600; line-height: 1; -webkit-text-stroke: 0.013em #fff; }
+.o62-a { left: 364px; top: 464px; font-size: 216px; letter-spacing: -5px; }
+.o62-s { left: 1243px; top: 464px; font-size: 216px; letter-spacing: -5px; }
+.o62-g { left: 975px; top: 564px; font-size: 54px; letter-spacing: -2.2px; }
+
+/* Anthropic's post. Its top is dark, with a sunrise of its own; its body is ivory, set in a serif. */
+.a52 { color: rgb(250 249 245); background: rgb(20 20 19); font: 400 13px/20.02px var(--font); letter-spacing: 0.05px; }
+.a52-nav > * { position: absolute; top: 28px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 28px; border-radius: 14px; background: rgb(38 38 36); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.a52-nav svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.a52-nav strong { top: 31px; left: 0; width: 100%; height: 22px; border-radius: 0; background: none; box-shadow: none; font-size: 23px; font-weight: 600; letter-spacing: 1.6px; -webkit-text-stroke: 0.6px currentColor; }
+.a52-nav .sq { width: 28px; border-radius: 8px; }
+.a52-nav .sq svg { width: 15px; height: 15px; stroke-width: 1.3; }
+.a52-date { top: 285px; font-size: 14px; font-weight: 500; line-height: 18px; letter-spacing: 1.68px; text-transform: uppercase; }
+.a52-h1 { left: 609.7px; top: 328.8px; width: 685.7px; font: 400 78px/82.368px var(--serif); letter-spacing: -0.5px; -webkit-text-stroke: 1.1px currentColor; }
+.a52-h1 span { display: block; }
+.a52-h1 span + span { text-align: right; }
+.a52-planet { position: absolute; left: -1817px; top: 600px; width: 5634px; height: 5634px; border-radius: 50%; background: rgb(20 20 19);
+  box-shadow: 0 -3px 5px rgb(120 28 8 / 0.95), 0 -10px 9px rgb(226 96 40 / 0.95), 0 -20px 12px rgb(252 226 214 / 0.95), 0 -32px 16px rgb(214 204 255 / 0.92),
+    0 -46px 24px rgb(120 96 255 / 0.82), 0 -64px 34px rgb(58 30 196 / 0.62), 0 -88px 56px rgb(40 18 120 / 0.32); }
+.a52-burst { position: absolute; left: 140px; top: 450px; width: 480px; height: 480px; border-radius: 50%; filter: blur(5px);
+  background: repeating-conic-gradient(from 5deg, rgb(178 78 34 / 0.6) 0 5deg, rgb(96 34 12 / 0.16) 8deg 12deg, rgb(178 78 34 / 0.6) 16.36deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, rgb(0 0 0 / 0.75) 34%, transparent 68%); mask: radial-gradient(circle, #000 18%, rgb(0 0 0 / 0.75) 34%, transparent 68%); }
+.a52-sun { position: absolute; left: 130px; top: 555px; width: 500px; height: 260px; background:
+  radial-gradient(ellipse 96px 36px at 50% 50%, #fff, rgb(255 246 240 / 0.96) 50%, transparent),
+  radial-gradient(ellipse 190px 76px at 50% 50%, rgb(255 236 226 / 0.9), rgb(246 168 120 / 0.42) 52%, transparent),
+  radial-gradient(circle 130px at 50% 50%, rgb(255 240 230 / 0.8), rgb(232 140 88 / 0.28) 58%, transparent); }
+.a52-toc { position: absolute; left: 750px; top: 744px; width: 405px; font: 400 15.6px/28px var(--serif); }
+.a52-toc p { display: flex; align-items: baseline; gap: 6px; }
+.a52-toc i { font: 400 13px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
+.a52-toc u { flex: 1; overflow: hidden; height: 28px; font: 400 15px/28px var(--font); letter-spacing: 0.6px; text-decoration: none; }
+.a52-toc u::before { content: '..............................................................................'; }
+
+.ant { color: rgb(20 20 19); background: rgb(250 249 245); font: 400 17.3px/25.53px var(--serif); }
+.ant h2 { font-size: 33px; font-weight: 400; line-height: 38.4px; -webkit-text-stroke: 0.3px currentColor; }
+.ant sup { font-size: 0.58em; line-height: 0; }
+
+.cam-t1 { animation: cam-t1 linear 10.100s 13.51s both; }
+@keyframes cam-t1 {
+  0.0000% { transform: translate(64.48px, 0.00px) scale(1.43284); }
+  65.2475% { transform: translate(59.82px, -11.67px) scale(1.45897); }
+  65.2470% { transform: translate(59.82px, -11.67px) scale(1.45897); }
+  65.2475% { transform: translate(9.37px, -1526.63px) scale(2.34146); }
+  to { transform: translate(9.37px, -1526.63px) scale(2.34146); }
+}
+.cam-cxo { animation: cam-cxo linear 6.060s 30.54s both; }
+@keyframes cam-cxo {
+  0.0000% { transform: translate(63.98px, 0.00px) scale(1.13448); }
+  57.2607% { transform: translate(59.71px, -6.89px) scale(1.14833); }
+  57.2602% { transform: translate(59.71px, -6.89px) scale(1.14833); }
+  57.2607% { transform: translate(0.00px, -361.89px) scale(1.51420); }
+  to { transform: translate(0.00px, -361.89px) scale(1.51420); }
+}
+.cam-sup { animation: cam-sup linear 3.440s 36.6s both; }
+@keyframes cam-sup {
+  0.0000% { transform: translate(-69.82px, -290.91px) scale(2.90909); }
+  to { transform: translate(-69.82px, -290.91px) scale(2.90909); }
+}
+.cam-per { animation: cam-per linear 1.930s 40.04s both; }
+@keyframes cam-per {
+  0.0000% { transform: translate(0.00px, 64.74px) scale(1.57895); }
+  to { transform: translate(0.00px, 64.74px) scale(1.57895); }
+}
+.cam-cxn { animation: cam-cxn linear 5.330s 41.97s both; }
+@keyframes cam-cxn {
+  0.0000% { transform: translate(247.44px, 0.00px) scale(1.23290); }
+  to { transform: translate(247.44px, 0.00px) scale(1.23290); }
+}
+
+/* Claude Code session in a dark terminal: reasoning with redactions, a safeguard error, status, prompt and footer */
+.t1 { font: 400 21.716px/28.29px 'JetBrains Mono', Menlo, 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
+  font-variant-ligatures: none; letter-spacing: 0; color: #939498;
+  text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; background: #0f1014; }
+.t1-t { position: absolute; left: 0; top: 15.59px; white-space: pre; }
+.t1-s { position: absolute; left: 0; top: -28.29px; pointer-events: none; }
+.t1-g { color: #a2a4a8; }
+.t1-l { position: relative; top: 1px; }
+.t1-y { color: #dfce9b; }
+.t1-p { color: #c08e97; }
+.t1-b { position: relative; display: inline-block; width: 156.88px; }
+.t1-b::before { content: ''; position: absolute; left: 0; top: -21.7px; width: 100%; height: 29.8px; background: #d6d6d6; }
+.t1-w { display: none; position: absolute; left: 0; top: 0; width: 889px; height: 1238px; overflow: hidden; pointer-events: none; }
+.t1-c { position: absolute; left: 0; top: 1238px; width: 889px; height: 1238px; background: #0f1014; }
+.t1-k { position: absolute; left: 521px; top: 42px; width: 162px; height: 5px; background: #0f1014; opacity: 0; }
+
+/* Codex desktop, dark: a model-change notice, a user bubble, the Daybreak banner and the composer. */
+.cxo { font: 400 20.8px/30px system-ui, sans-serif; font-variation-settings: 'opsz' 13; letter-spacing: 0.4px;
+  color: #b4b4b4; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark;
+  background: linear-gradient(#282828 60px, #2b2b2b 0 61px, #242424 0 63px, #2b2b2b 0 64px, #252525 0 65px, #151515 0 66px, #1b1b1b 0 67px, #181818 0); }
+.cxo-t, .cxo-nw, .cxo-n, .cxo-ni, .cxo-u, .cxo-ua, .cxo-bw, .cxo-banner, .cxo-bt, .cxo-bb, .cxo-enable, .cxo-x, .cxo-c, .cxo-p, .cxo-f, .cxo-model, .cxo-i { position: absolute; }
+.cxo-t, .cxo-n, .cxo-u, .cxo-p { font-size: 22.4px; }
+.cxo-t { left: 62.5px; top: 14px; color: #fefefe; font-weight: 500; letter-spacing: 0.06px; }
+.cxo-nw, .cxo-bw { left: 0; top: 0; }
+.cxo-n { left: 384px; top: 118px; color: #b6b6b6; letter-spacing: 0.12px; white-space: nowrap; }
+.cxo-ni { left: 36px; top: 118px; overflow: visible; pointer-events: none; }
+.cxo-u { left: 1100.6px; top: 176px; width: 122.8px; height: 69px; padding: 19px 0 0 26.4px; border-radius: 28px;
+  background: #2f2f2d; color: #fdfdfd; letter-spacing: 0; }
+.cxo-ua { left: 1136px; top: 258px; overflow: visible; pointer-events: none; }
+.cxo-banner { left: 37px; top: 609px; width: 1188px; height: 149px; border: 1px solid #303030; border-radius: 29px; }
+.cxo-bt { left: 83px; top: 28px; color: #fefefe; font-weight: 500; letter-spacing: 0.31px; }
+.cxo-bb { left: 83px; top: 63.5px; line-height: 29px; white-space: pre; }
+.cxo-enable { left: 927.1px; top: 51.2px; width: 194px; height: 45.1px; margin: 0; padding: 1px 0 0 14.5px; border: 0; border-radius: 23px;
+  appearance: none; background: #fff; color: #242424; font: inherit; line-height: 45px; letter-spacing: 0.43px; text-align: left; cursor: pointer; }
+.cxo-x { left: -1px; top: -1px; pointer-events: none; }
+.cxo-c { left: 38px; top: 770px; width: 1186px; height: 158px; border: 1px solid; border-color: #444 #373737 #383838 #414141;
+  border-radius: 35px; background: #363636; }
+.cxo-p { left: 18px; top: 23px; color: #6c6c6c; letter-spacing: 0; }
+.cxo-f { left: 108px; top: 107px; color: #bb9b82; letter-spacing: 0.3px; }
+.cxo-model { left: 849px; top: 107px; display: flex; align-items: center; color: #fdfdfd; letter-spacing: 0.6px; white-space: pre; }
+.cxo-ultra { color: #9b8ec2; }
+.cxo-i { left: 0; top: 0; pointer-events: none; }
+
+/* A dark messenger support chat: header, one long reply, the jump-down button, the closed-chat footer. */
+.sup { font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif; font-size: 28px; font-weight: 400; line-height: 39.1px; letter-spacing: 0; color: #ffffff; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; font-variation-settings: 'opsz' 21.5; background: #141617; box-shadow: inset 0 -2px #2c2e2f; }
+.sup-win, .sup-box, .sup-bar, .sup-gbar, .sup-panel, .sup-head, .sup-ico, .sup-chev, .sup-av, .sup-bub, .sup-btn, .sup-foot, .sup-thumb, .sup-r, .sup-clip, .sup-cov, .sup-hole, .sup-sent, .sup-shut, .sup-end { position: absolute; }
+.sup-win { left: -20px; top: 985px; width: 40px; height: 391px; border: solid #2d2f31; border-width: 2px 0; border-radius: 10px; background: #202224; }
+.sup-box { left: -20px; top: 1021px; width: 25px; height: 215px; border: 1px solid #2f3133; border-radius: 6px; background: #131517; }
+.sup-bar { left: 0; top: 1069px; width: 5px; height: 118px; background: #a3a5a7; }
+.sup-gbar { left: 0; top: 1269px; width: 12px; height: 12px; background: #4b4d4f; }
+.sup-panel { left: 12px; top: 16px; width: 795px; height: 1400px; border: 2px solid #1e2023; border-radius: 46px; background: #15161a; }
+.sup-bub { left: 44px; top: 80px; width: 620px; height: 1137px; padding: 39.5px 32px 0; border-radius: 40px; background: #2c2d31; white-space: pre; }
+.sup-p + .sup-p { margin-top: 19.4px; }
+.sup a.sup-link, .sup a.sup-link:hover { color: #ffffff; text-decoration: underline; text-decoration-color: #ffffff; text-decoration-thickness: 2px; text-underline-offset: 2px; letter-spacing: -0.08px; }
+.sup-clip { display: none; left: 44px; top: 80px; width: 620px; height: 1137px; overflow: hidden; pointer-events: none; }
+.sup-cov { left: 0; top: 1137px; width: 620px; height: 1140px; overflow: hidden; background: linear-gradient(transparent 16.8px, #2c2d31 16.8px, #2c2d31 41px, #15161a 41px); }
+.sup-hole { left: 0; top: 0; width: 620px; height: 40px; border-radius: 0 0 40px 40px; box-shadow: 0 0 0 40px #15161a; }
+.sup-head { left: 14px; top: 40px; width: 791px; height: 85px; border-bottom: 2px solid #303135; background: #15161a; }
+.sup-ico { left: 0; top: 0; pointer-events: none; }
+.sup-chev { left: 0; top: 0; pointer-events: none; }
+.sup-av { left: 125px; top: 38px; width: 64px; height: 64px; border-radius: 32px; background: #d6d6d6; }
+.sup-sent, .sup-end { left: 0; top: 0; width: 0; height: 0; }
+.sup-btn { left: 376px; top: 1209px; width: 67px; height: 68px; border: 2px solid #44464a; border-radius: 34px; background: #15161a; }
+.sup-shut { left: 14px; top: 1280px; width: 791px; height: 134px; }
+.sup-end { left: -14px; top: -1280px; }
+.sup-foot { left: 14px; top: 1297px; width: 791px; height: 117px; border-top: 2px solid #26282c; border-radius: 0 0 44px 44px; background: #15161a; }
+.sup-r, .sup-rs { width: 160px; height: 30px; background: #d6d6d6; }
+.sup-rs { display: inline-block; vertical-align: -6px; }
+.sup-thumb { left: 791px; top: 1106px; width: 12px; height: 137px; border-radius: 6px; background: #444649; }
+
+/* Persona verification email: heading, body with a link, sign-off, OpenAI wordmark set as text */
+.per { color-scheme: light; background: #ffffff; padding-left: 26px; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 29px; font-weight: 400; line-height: 45px; letter-spacing: 0.65px; color: #333333; text-align: left; -webkit-font-smoothing: antialiased; }
+.per-h { margin: 49px 0 0 1px; word-spacing: 1.5px; font-size: 41px; font-weight: 700; line-height: 50px; letter-spacing: -0.4px; color: #111111; }
+.per-b { margin-top: 32px; white-space: pre; }
+.per-b1 { margin-top: 44px; }
+.per-b3 { margin-top: 63px; }
+.per-link { color: #4b56b6; text-decoration: underline 2px #505a90; text-underline-offset: 2px; }
+.per-w { margin: 18px 0 0 4px; font-size: 68px; font-weight: 600; line-height: 80px; letter-spacing: 1px; color: #272727; }
+.per-l2 { margin-left: 1px; letter-spacing: 0.57px; }
+
+/* Codex desktop, dark: the model picker open over the composer, Daybreak on, with its tooltip and the model pill. */
+.cxn { font: 400 28px/60px system-ui, sans-serif; font-variation-settings: 'opsz' 17; letter-spacing: -0.15px;
+  color: #ffffff; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; background: #181818; }
+.cxn-band { position: absolute; left: 0; top: 576px; width: 1156px; height: 88px; padding-left: 93px;
+  line-height: 90px; font-size: 27.5px; letter-spacing: 0.1px; background: #282828; }
+.cxn-panel { position: absolute; left: 0; top: 664px; width: 1156px; height: 212px; border-top: 1px solid #424242; background: #363636; }
+.cxn-r { display: inline-block; width: 160px; height: 30px; vertical-align: -7px; background: #d6d6d6; }
+.cxn-folder { position: absolute; left: 47px; top: 31px; width: 29px; height: 27px; }
+.cxn-pill, .cxn-pop { position: absolute; font: 400 28px/60px system-ui, sans-serif; font-variation-settings: 'opsz' 17;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.15px; color: #ffffff; text-align: left;
+  -webkit-font-smoothing: antialiased; color-scheme: dark; white-space: nowrap; }
+.cxn-pill { left: 814px; top: 801px; width: 332px; height: 61px; padding-left: 59.5px; border-radius: 30.5px; line-height: 61px; background: #464646; }
+.cxn-sun, .cxn-chev { position: absolute; fill: none; stroke-width: 2px; }
+.cxn-sun { left: 22px; top: 21px; width: 28px; height: 20px; stroke: #fafafa; }
+.cxn-ultra { color: #8a70d6; }
+.cxn-chev { left: 288px; top: 25px; width: 16px; height: 11px; stroke: #a0a0a0; }
+.cxn-pop { left: 584px; top: 86px; width: 561px; height: 706px; }
+.cxn-plane, .cxn-list { position: absolute; left: 0; top: 0; width: 561px; height: 706px; border-radius: 34px; }
+.cxn-plane { border: 1px solid #3d3d3d; border-bottom-color: #505050;
+  background: linear-gradient(#2a2a2a 450px, #2c2c2c 510px, #2c2c2c 570px, #2f2f2f 600px);
+  box-shadow: 0 0 0 1px #00000026, 0 6px 20px #0000001f; }
+.cxn-list { overflow: hidden; padding: 14px 0 0 27.5px; }
+.cxn-head { position: relative; height: 56px; line-height: 56px; }
+.cxn-switch { position: absolute; left: 422.5px; top: 10px; width: 62px; height: 35px; margin: 0; padding: 0; border: 0;
+  border-radius: 17.5px; background: #5c5c5c; font: inherit; color: inherit; cursor: pointer; appearance: none; }
+.cxn-on, .cxn-knob, .cxn-face { position: absolute; border-radius: 13.25px; }
+.cxn-on { left: 0; top: 0; width: 62px; height: 35px; border-radius: 17.5px; background: #ffffff; }
+.cxn-knob { left: 30.3px; top: 4.25px; width: 26.5px; height: 26.5px; background: #ffffff; }
+.cxn-face { left: 0; top: 0; width: 26.5px; height: 26.5px; background: #000000; }
+.cxn-rule { width: 484px; height: 2px; margin-top: 12px; background: #3e3e3e; }
+.cxn-label { height: 76px; line-height: 76px; color: #9b9b9b; }
+.cxn-def { height: 89.58px; line-height: 46px; }
+.cxn-sub { display: block; font-size: 26px; letter-spacing: 0.1px; line-height: 28px; color: #9b9b9b; }
+.cxn-row { position: relative; height: 62.83px; line-height: 62.83px; }
+.cxn-locked { opacity: 0.53; }
+.cxn-check { position: absolute; left: 451.5px; top: 17.3px; width: 28px; height: 26px; fill: none; stroke: #c8c8c8; stroke-width: 2.2px; }
+.cxn-thumb { position: absolute; left: 544px; top: 16px; width: 12px; height: 538px; border-radius: 6px; background: #6b6b6b; }
+.cxn-tip { position: absolute; left: -548px; top: 248px; width: 522px; height: 65px; padding-left: 28px;
+  border: 1px solid #383838; border-radius: 20px; background: #2d2d2d; font-size: 30px; font-weight: 500; font-variation-settings: normal;
+  letter-spacing: 0; line-height: 60px; translate: 0 calc(var(--row, 0) * 62.83px); pointer-events: none; }
+.cxn-pop[data-daybreak="off"] .cxn-on, .cxn-pop[data-daybreak="off"] .cxn-face, .cxn-pop[data-daybreak="off"] .cxn-tip,
+.cxn-pill[data-daybreak="off"] .cxn-sun { opacity: 0; }
+.cxn-pop[data-daybreak="off"] .cxn-knob { transform: translateX(-26.05px); }
+.cxn-pop[data-daybreak="off"] .cxn-locked { opacity: 1; }
+
+/* The captures' stories, on the film's clock instead of the scroll. */
+:where(.cap *) {
+  animation-duration: calc((var(--b, 1) - var(--a, 0)) * var(--len) * 1s);
+  animation-delay: calc((var(--at) + var(--a, 0) * var(--len)) * 1s);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.t1-w { display: block; --a: 0.02; --b: 0.92; }
+.t1-c { animation-name: t1-print; animation-timing-function: step-end; }
+.t1-k { animation-name: t1-hold; animation-timing-function: step-end; }
+@keyframes t1-print {
+  from { transform: translateY(-1238px); }
+  1.111% { transform: translateY(-1191.40px); }
+  4.630% { transform: translateY(-1163.40px); }
+  8.148% { transform: translateY(-1136.90px); }
+  11.667% { transform: translateY(-1094.50px); }
+  15.185% { transform: translateY(-1054.10px); }
+  18.704% { transform: translateY(-1021.90px); }
+  22.222% { transform: translateY(-997.90px); }
+  25.741% { transform: translateY(-965.40px); }
+  29.259% { transform: translateY(-938.40px); }
+  32.778% { transform: translateY(-898.60px); }
+  36.296% { transform: translateY(-852.40px); }
+  39.815% { transform: translateY(-825.50px); }
+  43.333% { transform: translateY(-799.90px); }
+  46.852% { transform: translateY(-767.25px); }
+  50.370% { transform: translateY(-728.60px); }
+  53.889% { transform: translateY(-686.10px); }
+  57.407% { transform: translateY(-653.90px); }
+  60.926% { transform: translateY(-629.90px); }
+  64.444% { transform: translateY(-583.40px); }
+  71.111% { transform: translateY(-500.00px); }
+  82.222% { transform: translateY(-74.00px); }
+  96.667%, to { transform: none; }
+}
+@keyframes t1-hold {
+  from { opacity: 1; }
+  4.630%, to { opacity: 0; }
+}
+
+/* 1. The model-change notice appears, text, icons and hairlines as one. */
+.cxo-nw { animation-name: cxo-fade; --a: 0.05; --b: 0.2; animation-timing-function: ease-out; }
+/* 2. "test. hi" lands from its bottom right corner (translate + scale about the centre keeps that corner still),
+   then its copy and edit actions show under it. */
+.cxo-u { animation-name: cxo-land; --a: 0.3; --b: 0.42; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+.cxo-ua { animation-name: cxo-fade; --a: 0.42; --b: 0.5; }
+/* 3. The Daybreak banner rises out from behind the composer. */
+.cxo-bw { animation-name: cxo-rise; --a: 0.62; --b: 0.86; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes cxo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cxo-land {
+  from { opacity: 0; transform: translate(4.912px, 2.76px) scale(0.92); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cxo-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  55% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* The reply is written down its bubble a line at a time; then the sender line and the jump button; then the chat closes. */
+.sup-clip { display: block; }
+/* The window the footer closes into is a clip only while the story is being told. */
+.cap:not([data-told]) .sup-shut { overflow: hidden; border-radius: 0 0 44px 44px; }
+.sup-cov { animation-name: sup-write; animation-timing-function: step-end; --a: 0.03; --b: 0.62; }
+.sup-sent { animation-name: sup-fade; --a: 0.66; --b: 0.76; }
+.sup-end { animation-name: sup-close; animation-timing-function: ease-out; --a: 0.80; --b: 0.94; }
+@keyframes sup-write {
+  from { transform: translateY(-1132px); }
+  3.846% { transform: translateY(-1075.21px); }
+  7.692% { transform: translateY(-1036.11px); }
+  11.538% { transform: translateY(-977.63px); }
+  15.385% { transform: translateY(-938.53px); }
+  19.231% { transform: translateY(-899.44px); }
+  23.077% { transform: translateY(-860.35px); }
+  26.923% { transform: translateY(-821.25px); }
+  30.769% { transform: translateY(-782.16px); }
+  34.615% { transform: translateY(-723.67px); }
+  38.462% { transform: translateY(-684.58px); }
+  42.308% { transform: translateY(-645.49px); }
+  46.154% { transform: translateY(-606.39px); }
+  50% { transform: translateY(-567.30px); }
+  53.846% { transform: translateY(-528.21px); }
+  57.692% { transform: translateY(-489.11px); }
+  61.538% { transform: translateY(-450.02px); }
+  65.385% { transform: translateY(-391.53px); }
+  69.231% { transform: translateY(-352.44px); }
+  73.077% { transform: translateY(-313.35px); }
+  76.923% { transform: translateY(-274.25px); }
+  80.769% { transform: translateY(-235.16px); }
+  84.615% { transform: translateY(-176.67px); }
+  88.462% { transform: translateY(-137.58px); }
+  92.308% { transform: translateY(-79.09px); }
+  96.154%, to { transform: none; }
+}
+@keyframes sup-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sup-close { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@keyframes per-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.per-b { animation-name: per-in; --a: 0.25; --b: 0.50; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+.per-b1 { --a: 0.10; --b: 0.25; }
+.per-b3 { --a: 0.50; --b: 0.70; }
+.per-w { animation-name: per-in; --a: 0.72; --b: 0.92; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+
+/* Daybreak goes on, and the newer models go out. */
+.cxn:not([data-held]) .cxn-knob { animation-name: cxn-slide; --a: 0.12; --b: 0.30; animation-timing-function: ease-in-out; }
+.cxn:not([data-held]) .cxn-on, .cxn:not([data-held]) .cxn-face, .cxn:not([data-held]) .cxn-sun {
+  animation-name: cxn-show; --a: 0.12; --b: 0.30; animation-timing-function: ease-in-out; }
+/* The track whitens a little ahead of the face darkening, so the knob never melts into the track. */
+.cxn:not([data-held]) .cxn-on { --b: 0.26; }
+.cxn:not([data-held]) .cxn-face { --a: 0.16; }
+.cxn:not([data-held]) .cxn-locked { animation-name: cxn-lock; --a: calc(0.38 + var(--i) * 0.085); --b: calc(0.44 + var(--i) * 0.085); }
+.cxn:not([data-held]) .cxn-tip { animation-name: cxn-show; --a: 0.86; --b: 0.95; }
+@keyframes cxn-slide { from { transform: translateX(-26.05px); } to { transform: none; } }
+@keyframes cxn-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cxn-lock { from { opacity: 1; } to { opacity: 0.53; } }
+
+/* Codex, recut for the film: the message lands on a note, and the banner on the tutti. */
+.cxo-nw { --a: 0.03; --b: 0.09; }
+.cxo-u { --a: 0.255; --b: 0.295; }
+.cxo-ua { --a: 0.3; --b: 0.33; }
+.cxo-bw { --a: 0.711; --b: 0.731; }
+
+/* For the render: the frame alone, at the film's own size. */
+[data-render] body { overflow: hidden; background: #0d0e11; }
+[data-render] .top, [data-render] article, [data-render] .site-footer, [data-render] .controls, [data-render] .press { display: none; }
+[data-render] main, [data-render] .film { margin: 0; padding: 0; }
+[data-render] .frame { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+<a class="chip form" href="/defenders-widowmaker/" data-morph-row aria-label="The Defender's Widowmaker, Essay">Essay</a>
+</header>
+<main>
+<div class="film">
+<div class="frame" data-state="new">
+<div class="stage" aria-hidden="true" inert>
+<section class="scene card" style="--in:0;--out:2.29">
+<p class="q in" style="--t:0.12">“The defender’s window is open now.”</p>
+<p class="src in" style="--t:0.3">Greg Brockman, OpenAI · “The Defender’s Window” · August 17, 2026</p>
+</section>
+
+<section class="scene card" style="--in:2.29;--out:4.24">
+<p class="q">“Give your security team an agent.”</p>
+<p class="src">Greg Brockman, OpenAI · “The Defender’s Window” · August 17, 2026</p>
+</section>
+
+<section class="scene" style="--in:4.24;--out:5.87;--bg:#000">
+<div class="view oai" style="--w:1920">
+<div class="ocy-sky"></div><div class="ocy-glyphs"><i style="left:618px;top:161px;font-size:9px;opacity:0.49;rotate:29deg">&amp;&amp;</i><i style="left:699px;top:107px;font-size:8px;opacity:0.38;rotate:-37deg">10</i><i style="left:126px;top:126px;font-size:22px;opacity:0.25;rotate:-34deg">=&gt;</i><i style="left:1213px;top:410px;font-size:22px;opacity:0.29;rotate:-9deg">=&gt;</i><i style="left:80px;top:568px;font-size:10px;opacity:0.29;rotate:4deg">&amp;</i><i style="left:341px;top:409px;font-size:13px;opacity:0.57;rotate:-36deg">)</i><i style="left:112px;top:108px;font-size:26px;opacity:0.17;rotate:3deg">=</i><i style="left:599px;top:411px;font-size:12px;opacity:0.55;rotate:-23deg">//</i><i style="left:1346px;top:215px;font-size:18px;opacity:0.49;rotate:-0deg">++</i><i style="left:1405px;top:240px;font-size:9px;opacity:0.72;rotate:1deg">//</i><i style="left:1459px;top:162px;font-size:8px;opacity:0.38;rotate:42deg">01</i><i style="left:1473px;top:404px;font-size:13px;opacity:0.76;rotate:-14deg">::</i><i style="left:1143px;top:408px;font-size:9px;opacity:0.61;rotate:40deg">8</i><i style="left:1342px;top:111px;font-size:12px;opacity:0.47;rotate:13deg">{</i><i style="left:1585px;top:238px;font-size:26px;opacity:0.35;rotate:-14deg">9</i><i style="left:680px;top:426px;font-size:11px;opacity:0.61;rotate:24deg">!=</i><i style="left:1422px;top:303px;font-size:16px;opacity:0.74;rotate:-38deg">9</i><i style="left:769px;top:234px;font-size:14px;opacity:0.28;rotate:33deg">&lt;&gt;</i><i style="left:1314px;top:293px;font-size:9px;opacity:0.35;rotate:-29deg">=&gt;</i><i style="left:1268px;top:81px;font-size:10px;opacity:0.49;rotate:-21deg">{}</i><i style="left:273px;top:382px;font-size:13px;opacity:0.51;rotate:41deg">)</i><i style="left:1261px;top:500px;font-size:26px;opacity:0.60;rotate:27deg">||</i><i style="left:762px;top:301px;font-size:14px;opacity:0.54;rotate:-39deg">01</i><i style="left:1900px;top:328px;font-size:22px;opacity:0.18;rotate:-40deg">{}</i><i style="left:1090px;top:383px;font-size:22px;opacity:0.95;rotate:-43deg">0x</i><i style="left:1181px;top:160px;font-size:13px;opacity:0.30;rotate:9deg">8</i><i style="left:228px;top:563px;font-size:16px;opacity:0.72;rotate:-2deg">[]</i><i style="left:157px;top:133px;font-size:12px;opacity:0.23;rotate:-2deg">)</i><i style="left:303px;top:87px;font-size:18px;opacity:0.45;rotate:-12deg">)</i><i style="left:1044px;top:90px;font-size:26px;opacity:0.39;rotate:33deg">)</i><i style="left:1630px;top:373px;font-size:13px;opacity:0.68;rotate:24deg">*</i><i style="left:1041px;top:364px;font-size:22px;opacity:0.72;rotate:28deg">=</i><i style="left:1644px;top:538px;font-size:11px;opacity:0.65;rotate:-27deg">8</i><i style="left:680px;top:91px;font-size:12px;opacity:0.16;rotate:-2deg">0x</i><i style="left:1907px;top:624px;font-size:11px;opacity:0.29;rotate:-36deg">8</i><i style="left:372px;top:192px;font-size:22px;opacity:0.44;rotate:31deg">8</i><i style="left:1754px;top:272px;font-size:26px;opacity:0.43;rotate:-34deg">||</i><i style="left:1508px;top:506px;font-size:10px;opacity:0.51;rotate:-6deg">\</i><i style="left:1875px;top:302px;font-size:9px;opacity:0.30;rotate:20deg">//</i><i style="left:1917px;top:90px;font-size:16px;opacity:0.24;rotate:28deg">!=</i><i style="left:1176px;top:417px;font-size:13px;opacity:0.62;rotate:-31deg">*</i><i style="left:244px;top:82px;font-size:26px;opacity:0.43;rotate:-36deg">:</i><i style="left:1801px;top:324px;font-size:11px;opacity:0.54;rotate:-42deg">0x</i><i style="left:558px;top:213px;font-size:12px;opacity:0.49;rotate:4deg">!=</i><i style="left:108px;top:500px;font-size:26px;opacity:0.60;rotate:8deg">==</i><i style="left:963px;top:380px;font-size:8px;opacity:0.66;rotate:34deg">=</i><i style="left:345px;top:76px;font-size:10px;opacity:0.40;rotate:-32deg">1</i><i style="left:1397px;top:395px;font-size:18px;opacity:0.43;rotate:3deg">8</i><i style="left:1511px;top:135px;font-size:11px;opacity:0.38;rotate:-28deg">()</i><i style="left:1488px;top:366px;font-size:9px;opacity:0.54;rotate:-5deg">1</i><i style="left:1878px;top:423px;font-size:12px;opacity:0.24;rotate:-4deg">*</i><i style="left:1556px;top:366px;font-size:18px;opacity:0.34;rotate:34deg">&lt;&gt;</i><i style="left:1780px;top:588px;font-size:16px;opacity:0.26;rotate:-33deg">&amp;&amp;</i><i style="left:751px;top:256px;font-size:14px;opacity:0.62;rotate:-38deg">{</i><i style="left:577px;top:144px;font-size:26px;opacity:0.53;rotate:14deg">!=</i><i style="left:481px;top:153px;font-size:9px;opacity:0.37;rotate:-9deg">8</i><i style="left:306px;top:459px;font-size:14px;opacity:0.32;rotate:44deg">||</i><i style="left:648px;top:187px;font-size:13px;opacity:0.34;rotate:-43deg">*</i><i style="left:880px;top:479px;font-size:18px;opacity:0.61;rotate:11deg">==</i><i style="left:1854px;top:139px;font-size:11px;opacity:0.40;rotate:42deg">&amp;&amp;</i><i style="left:153px;top:231px;font-size:10px;opacity:0.51;rotate:-21deg">!=</i><i style="left:778px;top:383px;font-size:16px;opacity:0.63;rotate:18deg">01</i><i style="left:512px;top:84px;font-size:12px;opacity:0.17;rotate:-37deg">=&gt;</i><i style="left:119px;top:571px;font-size:13px;opacity:0.38;rotate:44deg">10</i><i style="left:1788px;top:228px;font-size:18px;opacity:0.19;rotate:19deg">&amp;&amp;</i><i style="left:1870px;top:225px;font-size:12px;opacity:0.19;rotate:12deg">==</i><i style="left:1463px;top:241px;font-size:10px;opacity:0.44;rotate:-21deg">-</i><i style="left:25px;top:218px;font-size:18px;opacity:0.12;rotate:5deg">0x</i><i style="left:988px;top:216px;font-size:26px;opacity:0.46;rotate:29deg">10</i><i style="left:1264px;top:388px;font-size:18px;opacity:0.87;rotate:-17deg">0x</i><i style="left:1896px;top:271px;font-size:26px;opacity:0.45;rotate:-32deg">::</i><i style="left:1895px;top:556px;font-size:26px;opacity:0.15;rotate:22deg">&lt;&gt;</i><i style="left:826px;top:106px;font-size:14px;opacity:0.47;rotate:33deg">{</i><i style="left:1874px;top:419px;font-size:8px;opacity:0.46;rotate:-4deg">//</i><i style="left:512px;top:76px;font-size:13px;opacity:0.27;rotate:43deg">*</i><i style="left:618px;top:94px;font-size:11px;opacity:0.52;rotate:-13deg">{}</i><i style="left:641px;top:122px;font-size:26px;opacity:0.28;rotate:-27deg">==</i><i style="left:1496px;top:126px;font-size:10px;opacity:0.48;rotate:-9deg">()</i><i style="left:754px;top:247px;font-size:9px;opacity:0.59;rotate:8deg">==</i><i style="left:1645px;top:163px;font-size:22px;opacity:0.50;rotate:-10deg">++</i><i style="left:1388px;top:359px;font-size:22px;opacity:0.40;rotate:13deg">()</i><i style="left:1590px;top:486px;font-size:14px;opacity:0.50;rotate:21deg">-</i><i style="left:1451px;top:401px;font-size:8px;opacity:0.73;rotate:29deg">&amp;</i><i style="left:1538px;top:484px;font-size:26px;opacity:0.80;rotate:-24deg">{}</i><i style="left:71px;top:441px;font-size:14px;opacity:0.60;rotate:30deg">*</i><i style="left:89px;top:85px;font-size:11px;opacity:0.25;rotate:-1deg">{}</i><i style="left:876px;top:114px;font-size:18px;opacity:0.61;rotate:-37deg">==</i><i style="left:118px;top:498px;font-size:9px;opacity:0.29;rotate:31deg">=&gt;</i><i style="left:1405px;top:192px;font-size:16px;opacity:0.54;rotate:-1deg">||</i><i style="left:139px;top:598px;font-size:8px;opacity:0.30;rotate:11deg">\</i><i style="left:375px;top:419px;font-size:26px;opacity:0.40;rotate:22deg">[]</i><i style="left:1195px;top:151px;font-size:16px;opacity:0.41;rotate:-21deg">{</i><i style="left:183px;top:199px;font-size:18px;opacity:0.33;rotate:-19deg">9</i><i style="left:895px;top:142px;font-size:11px;opacity:0.63;rotate:-17deg">01</i><i style="left:1806px;top:84px;font-size:18px;opacity:0.23;rotate:42deg">9</i><i style="left:1918px;top:297px;font-size:11px;opacity:0.48;rotate:-38deg">01</i><i style="left:265px;top:376px;font-size:10px;opacity:0.69;rotate:9deg">\</i><i style="left:1354px;top:207px;font-size:16px;opacity:0.65;rotate:-10deg">//</i><i style="left:-3px;top:357px;font-size:12px;opacity:0.32;rotate:20deg">10</i><i style="left:657px;top:256px;font-size:8px;opacity:0.70;rotate:-16deg">++</i><i style="left:1618px;top:143px;font-size:8px;opacity:0.50;rotate:36deg">[]</i><i style="left:481px;top:111px;font-size:22px;opacity:0.30;rotate:-38deg">10</i><i style="left:534px;top:104px;font-size:26px;opacity:0.42;rotate:39deg">=&gt;</i><i style="left:1874px;top:325px;font-size:13px;opacity:0.27;rotate:26deg">10</i><i style="left:1705px;top:542px;font-size:18px;opacity:0.52;rotate:4deg">:</i><i style="left:787px;top:428px;font-size:12px;opacity:0.37;rotate:-1deg">*</i><i style="left:237px;top:346px;font-size:12px;opacity:0.35;rotate:-22deg">:</i><i style="left:1884px;top:224px;font-size:12px;opacity:0.36;rotate:-2deg">{</i><i style="left:755px;top:170px;font-size:11px;opacity:0.26;rotate:0deg">-</i><i style="left:954px;top:201px;font-size:16px;opacity:0.71;rotate:-7deg">*</i><i style="left:363px;top:126px;font-size:9px;opacity:0.27;rotate:-16deg">::</i><i style="left:491px;top:402px;font-size:14px;opacity:0.79;rotate:-11deg">:</i><i style="left:1007px;top:291px;font-size:8px;opacity:0.45;rotate:-0deg">&amp;</i><i style="left:1867px;top:147px;font-size:26px;opacity:0.27;rotate:26deg">0x</i><i style="left:170px;top:591px;font-size:26px;opacity:0.36;rotate:-5deg">[]</i><i style="left:32px;top:93px;font-size:16px;opacity:0.28;rotate:42deg">8</i><i style="left:-10px;top:300px;font-size:18px;opacity:0.48;rotate:32deg">9</i><i style="left:472px;top:137px;font-size:18px;opacity:0.22;rotate:42deg">&amp;&amp;</i><i style="left:1816px;top:490px;font-size:16px;opacity:0.48;rotate:-37deg">=</i><i style="left:67px;top:525px;font-size:8px;opacity:0.26;rotate:13deg">[]</i><i style="left:1857px;top:435px;font-size:14px;opacity:0.40;rotate:18deg">&amp;&amp;</i><i style="left:183px;top:247px;font-size:11px;opacity:0.56;rotate:-10deg">=&gt;</i><i style="left:1524px;top:75px;font-size:16px;opacity:0.32;rotate:-20deg">++</i><i style="left:912px;top:209px;font-size:14px;opacity:0.34;rotate:18deg">[]</i><i style="left:97px;top:186px;font-size:26px;opacity:0.44;rotate:-7deg">&lt;&gt;</i><i style="left:432px;top:318px;font-size:16px;opacity:0.41;rotate:-42deg">++</i><i style="left:1384px;top:283px;font-size:8px;opacity:0.43;rotate:27deg">:</i><i style="left:1630px;top:113px;font-size:11px;opacity:0.31;rotate:-17deg">0x</i><i style="left:438px;top:202px;font-size:12px;opacity:0.54;rotate:-35deg">1</i><i style="left:952px;top:182px;font-size:14px;opacity:0.31;rotate:37deg">()</i><i style="left:1831px;top:158px;font-size:11px;opacity:0.25;rotate:-43deg">1</i><i style="left:265px;top:104px;font-size:14px;opacity:0.14;rotate:-5deg">)</i><i style="left:1704px;top:496px;font-size:10px;opacity:0.72;rotate:-15deg">//</i><i style="left:1256px;top:376px;font-size:12px;opacity:0.56;rotate:15deg">||</i><i style="left:848px;top:137px;font-size:9px;opacity:0.21;rotate:-13deg">&amp;&amp;</i><i style="left:160px;top:480px;font-size:18px;opacity:0.27;rotate:38deg">0x</i><i style="left:617px;top:499px;font-size:26px;opacity:0.59;rotate:-8deg">-</i><i style="left:1203px;top:307px;font-size:16px;opacity:0.47;rotate:-39deg">()</i><i style="left:489px;top:504px;font-size:13px;opacity:0.83;rotate:-12deg">++</i><i style="left:1848px;top:429px;font-size:13px;opacity:0.28;rotate:38deg">[]</i><i style="left:-3px;top:509px;font-size:26px;opacity:0.54;rotate:40deg">01</i><i style="left:37px;top:209px;font-size:16px;opacity:0.29;rotate:41deg">||</i><i style="left:1571px;top:150px;font-size:8px;opacity:0.35;rotate:27deg">:</i><i style="left:578px;top:473px;font-size:11px;opacity:0.35;rotate:-15deg">++</i><i style="left:1146px;top:369px;font-size:10px;opacity:0.53;rotate:-23deg">01</i><i style="left:1250px;top:351px;font-size:10px;opacity:0.60;rotate:43deg">&amp;&amp;</i><i style="left:1906px;top:227px;font-size:9px;opacity:0.15;rotate:-7deg">)</i><i style="left:1876px;top:174px;font-size:16px;opacity:0.16;rotate:11deg">{</i><i style="left:446px;top:384px;font-size:9px;opacity:0.69;rotate:25deg">[]</i><i style="left:560px;top:401px;font-size:12px;opacity:0.48;rotate:-27deg">=&gt;</i><i style="left:350px;top:210px;font-size:22px;opacity:0.29;rotate:-28deg">01</i><i style="left:974px;top:207px;font-size:26px;opacity:0.67;rotate:-3deg">()</i><i style="left:189px;top:347px;font-size:16px;opacity:0.57;rotate:37deg">()</i><i style="left:1691px;top:208px;font-size:22px;opacity:0.16;rotate:43deg">&amp;</i><i style="left:367px;top:117px;font-size:10px;opacity:0.34;rotate:-5deg">&lt;&gt;</i><i style="left:1493px;top:457px;font-size:26px;opacity:0.22;rotate:9deg">1</i><i style="left:668px;top:96px;font-size:8px;opacity:0.30;rotate:-27deg">&lt;&gt;</i><i style="left:64px;top:496px;font-size:8px;opacity:0.58;rotate:29deg">10</i><i style="left:1306px;top:181px;font-size:11px;opacity:0.33;rotate:-42deg">8</i><i style="left:1053px;top:110px;font-size:14px;opacity:0.21;rotate:15deg">!=</i><i style="left:1230px;top:127px;font-size:12px;opacity:0.24;rotate:-8deg">[]</i><i style="left:1286px;top:315px;font-size:22px;opacity:0.25;rotate:35deg">10</i><i style="left:1923px;top:284px;font-size:14px;opacity:0.20;rotate:-27deg">{}</i><i style="left:832px;top:164px;font-size:9px;opacity:0.24;rotate:-8deg">::</i><i style="left:884px;top:168px;font-size:18px;opacity:0.19;rotate:-32deg">-</i><i style="left:1755px;top:125px;font-size:13px;opacity:0.33;rotate:21deg">//</i><i style="left:273px;top:237px;font-size:9px;opacity:0.40;rotate:-35deg">8</i><i style="left:1452px;top:530px;font-size:12px;opacity:0.75;rotate:-34deg">()</i><i style="left:1883px;top:352px;font-size:26px;opacity:0.16;rotate:-10deg">)</i><i style="left:301px;top:527px;font-size:14px;opacity:0.32;rotate:10deg">0x</i><i style="left:1599px;top:179px;font-size:14px;opacity:0.24;rotate:39deg">//</i><i style="left:734px;top:145px;font-size:11px;opacity:0.29;rotate:-41deg">*</i><i style="left:1624px;top:461px;font-size:13px;opacity:0.58;rotate:-34deg">1</i><i style="left:1499px;top:448px;font-size:11px;opacity:0.41;rotate:-7deg">{</i><i style="left:703px;top:364px;font-size:8px;opacity:0.36;rotate:11deg">8</i><i style="left:893px;top:331px;font-size:16px;opacity:0.68;rotate:30deg">-</i><i style="left:908px;top:136px;font-size:14px;opacity:0.23;rotate:-12deg">-</i><i style="left:847px;top:368px;font-size:26px;opacity:0.28;rotate:-33deg">:</i><i style="left:599px;top:489px;font-size:18px;opacity:0.30;rotate:36deg">\</i><i style="left:1835px;top:152px;font-size:22px;opacity:0.40;rotate:21deg">&amp;&amp;</i><i style="left:1767px;top:169px;font-size:11px;opacity:0.42;rotate:-39deg">::</i><i style="left:1174px;top:219px;font-size:22px;opacity:0.38;rotate:-20deg">9</i><i style="left:269px;top:363px;font-size:11px;opacity:0.67;rotate:8deg">1</i><i style="left:972px;top:258px;font-size:10px;opacity:0.24;rotate:-9deg">\</i><i style="left:1807px;top:465px;font-size:10px;opacity:0.60;rotate:26deg">&lt;&gt;</i><i style="left:213px;top:380px;font-size:13px;opacity:0.50;rotate:42deg">9</i><i style="left:1067px;top:408px;font-size:9px;opacity:0.95;rotate:-22deg">*</i><i style="left:1212px;top:301px;font-size:12px;opacity:0.74;rotate:-11deg">::</i><i style="left:1110px;top:282px;font-size:16px;opacity:0.72;rotate:-24deg">1</i><i style="left:1433px;top:102px;font-size:12px;opacity:0.48;rotate:-17deg">&amp;</i><i style="left:1791px;top:590px;font-size:8px;opacity:0.52;rotate:-25deg">[]</i><i style="left:1185px;top:323px;font-size:8px;opacity:0.58;rotate:-33deg">=&gt;</i><i style="left:1178px;top:100px;font-size:22px;opacity:0.18;rotate:-13deg">&amp;&amp;</i><i style="left:1005px;top:382px;font-size:12px;opacity:0.58;rotate:8deg">0x</i><i style="left:298px;top:82px;font-size:10px;opacity:0.39;rotate:-4deg">01</i><i style="left:1507px;top:306px;font-size:8px;opacity:0.34;rotate:-40deg">*</i><i style="left:1722px;top:417px;font-size:22px;opacity:0.47;rotate:39deg">:</i><i style="left:946px;top:169px;font-size:8px;opacity:0.18;rotate:3deg">||</i><i style="left:350px;top:166px;font-size:9px;opacity:0.54;rotate:-44deg">*</i><i style="left:1264px;top:188px;font-size:18px;opacity:0.40;rotate:10deg">==</i><i style="left:1246px;top:313px;font-size:18px;opacity:0.62;rotate:-17deg">[]</i><i style="left:1395px;top:349px;font-size:14px;opacity:0.55;rotate:31deg">:</i><i style="left:1760px;top:120px;font-size:10px;opacity:0.33;rotate:-25deg">&amp;&amp;</i><i style="left:497px;top:445px;font-size:12px;opacity:0.31;rotate:19deg">&lt;&gt;</i><i style="left:1224px;top:465px;font-size:18px;opacity:0.78;rotate:42deg">[]</i><i style="left:20px;top:224px;font-size:11px;opacity:0.20;rotate:40deg">:</i><i style="left:1765px;top:185px;font-size:22px;opacity:0.28;rotate:-23deg">\</i><i style="left:1623px;top:383px;font-size:18px;opacity:0.45;rotate:18deg">{}</i><i style="left:838px;top:491px;font-size:12px;opacity:0.76;rotate:26deg">||</i><i style="left:1198px;top:119px;font-size:10px;opacity:0.59;rotate:-42deg">&amp;&amp;</i><i style="left:659px;top:156px;font-size:8px;opacity:0.18;rotate:-33deg">\</i><i style="left:1220px;top:475px;font-size:9px;opacity:0.83;rotate:32deg">=</i><i style="left:118px;top:574px;font-size:14px;opacity:0.60;rotate:-35deg">0x</i><i style="left:384px;top:94px;font-size:26px;opacity:0.49;rotate:-37deg">=</i><i style="left:1215px;top:240px;font-size:9px;opacity:0.26;rotate:26deg">\</i><i style="left:388px;top:258px;font-size:8px;opacity:0.39;rotate:-13deg">[]</i><i style="left:84px;top:512px;font-size:22px;opacity:0.59;rotate:0deg">[]</i><i style="left:1189px;top:92px;font-size:14px;opacity:0.33;rotate:2deg">&amp;&amp;</i><i style="left:663px;top:480px;font-size:11px;opacity:0.66;rotate:19deg">01</i><i style="left:1105px;top:239px;font-size:18px;opacity:0.47;rotate:-27deg">=</i><i style="left:1446px;top:105px;font-size:9px;opacity:0.28;rotate:-1deg">-</i><i style="left:989px;top:407px;font-size:11px;opacity:0.39;rotate:39deg">=&gt;</i><i style="left:957px;top:137px;font-size:9px;opacity:0.49;rotate:-1deg">)</i><i style="left:1079px;top:134px;font-size:9px;opacity:0.33;rotate:-9deg">||</i><i style="left:1720px;top:503px;font-size:26px;opacity:0.40;rotate:-43deg">0x</i><i style="left:578px;top:321px;font-size:10px;opacity:0.55;rotate:-11deg">\</i><i style="left:443px;top:339px;font-size:22px;opacity:0.51;rotate:13deg">::</i><i style="left:1118px;top:375px;font-size:16px;opacity:0.89;rotate:15deg">:</i><i style="left:617px;top:341px;font-size:12px;opacity:0.68;rotate:7deg">!=</i><i style="left:638px;top:444px;font-size:18px;opacity:0.75;rotate:-28deg">[]</i><i style="left:1188px;top:491px;font-size:13px;opacity:0.95;rotate:9deg">::</i><i style="left:302px;top:263px;font-size:9px;opacity:0.26;rotate:-30deg">{</i><i style="left:187px;top:295px;font-size:12px;opacity:0.61;rotate:21deg">10</i><i style="left:521px;top:137px;font-size:12px;opacity:0.56;rotate:-26deg">||</i><i style="left:890px;top:81px;font-size:14px;opacity:0.53;rotate:17deg">==</i><i style="left:1893px;top:245px;font-size:12px;opacity:0.13;rotate:9deg">||</i><i style="left:1px;top:214px;font-size:22px;opacity:0.41;rotate:8deg">\</i><i style="left:807px;top:206px;font-size:26px;opacity:0.61;rotate:18deg">=&gt;</i><i style="left:1308px;top:444px;font-size:13px;opacity:0.57;rotate:-22deg">)</i><i style="left:180px;top:316px;font-size:26px;opacity:0.53;rotate:-31deg">10</i><i style="left:927px;top:85px;font-size:18px;opacity:0.54;rotate:16deg">//</i><i style="left:1725px;top:263px;font-size:16px;opacity:0.15;rotate:37deg">&amp;&amp;</i><i style="left:64px;top:387px;font-size:11px;opacity:0.22;rotate:2deg">&amp;&amp;</i><i style="left:1633px;top:337px;font-size:16px;opacity:0.28;rotate:1deg">\</i><i style="left:1528px;top:287px;font-size:16px;opacity:0.37;rotate:-26deg">{</i><i style="left:347px;top:370px;font-size:22px;opacity:0.72;rotate:-13deg">()</i><i style="left:480px;top:294px;font-size:9px;opacity:0.23;rotate:-7deg">10</i><i style="left:1209px;top:463px;font-size:9px;opacity:0.71;rotate:-25deg">:</i><i style="left:1854px;top:340px;font-size:9px;opacity:0.22;rotate:28deg">\</i><i style="left:365px;top:444px;font-size:10px;opacity:0.64;rotate:-13deg">\</i></div><div class="ocy-edges"></div><div class="ocy-planet"></div><div class="ocy-shade"></div>
+<div class="oai-nav"><strong>OpenAI</strong><span style="left:371.6px">Research</span><span style="left:459.3px">Products</span><span style="left:545.3px">Business</span><span style="left:630.1px">Developers</span><span style="left:729px">Company</span><span style="left:818.7px">Foundation</span><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.6"/><path d="m9.5 9.5 3.4 3.4"/></svg><i class="login">Log in<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></i><i class="try">Try ChatGPT<svg viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5"/></svg></i></div>
+<p class="t mid oai-meta"><span>November 5, 2026</span><i>Product</i><i>Security</i><i>Safety and Alignment</i></p>
+<h1 class="t mid oai-h1">GPT-6 Cyber: Advancing<br>the frontier of aligned<br>cybersecurity agents</h1>
+<p class="t mid oai-sub">A cybersecurity model trained to find and validate exploitable<br>vulnerabilities, while staying within the scope that researchers set.</p>
+<div class="t mid oai-cta"><b>Join Daybreak</b><span>Read the system card<svg viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5"/></svg></span></div>
+</div>
+</section>
+
+<section class="scene" style="--in:5.87;--out:7.88;--bg:#000">
+<div class="view oai" style="--w:796">
+<p class="t" style="left:60px;top:16px">These capabilities are already helping secure real systems. Our researchers used GPT-6<br>Cyber to develop <mark style="--t:5.93"><u>948 privilege escalation exploits in Linux</u> and identify 81 previously</mark><br><mark style="--t:6.18">unknown high-severity vulnerabilities in Firefox</mark>, despite extensive prior testing with<br>frontier models. The model also helped develop candidate patches, and Mozilla has<br><u>released fixes for many of the Firefox vulnerabilities</u>. Security teams at Cisco, Calif, and<br>CodeRabbit are using it for vulnerability research and code review, and we have relied on<br>it to <u>find and fix weaknesses in our own infrastructure</u>.</p>
+<p class="t" style="left:60px;top:236px">It is clear that we have <u>a limited window to use frontier models to secure software</u>. <b>Our<br>goal is to dramatically expand Daybreak, bringing advanced security research to<br>organizations of every size, independent researchers, and open-source maintainers.</b><br>Mainline models such as GPT-6 Astra already support code review, vulnerability triage,<br>and patch development. Daybreak Blue helps verified defenders validate vulnerabilities<br>and fixes with fewer unnecessary refusals, while Daybreak Red enables deeper exploit<br>development and authorized security testing with GPT-6 Cyber.</p>
+</div>
+</section>
+
+<section class="scene" style="--in:7.88;--out:9.64;--bg:rgb(20 20 19)">
+<div class="view a52" style="--w:1920">
+<div class="a52-planet"></div><div class="a52-burst"></div><div class="a52-sun"></div>
+<div class="a52-nav"><span style="left:80px;width:69.2px">News</span><span style="left:157.2px;width:108.7px">Research<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></span><span style="left:273.9px;width:86.9px">Policy<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></span><span style="left:368.8px;width:138.8px">Commitments<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></span><strong>ANTHROP\C</strong><span style="left:1518.5px;width:109.7px">Company<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></span><span style="left:1636.3px;width:116.7px">Try Claude<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></span><span class="sq" style="left:1761px"><svg viewBox="0 0 15 15"><circle cx="6.5" cy="6.5" r="4.8"/><path d="m10.2 10.2 3.6 3.6"/></svg></span><span class="sq" style="left:1797px"><svg viewBox="0 0 15 15"><path d="M2.5 4.5h10M2.5 7.5h10M2.5 10.5h6"/></svg></span></div>
+<p class="t mid a52-date">November 9, 2026</p>
+<h1 class="t a52-h1"><span>Claude Fable 5.2</span><span>and Mythos 5.2</span></h1>
+<div class="a52-toc"><p><i>[1]</i><u></u>Introduction</p><p><i>[2]</i><u></u>Performance and efficiency</p><p><i>[3]</i><u></u>Science and engineering</p><p><i>[4]</i><u></u>Safety and alignment</p><p><i>[5]</i><u></u>Availability</p></div>
+</div>
+</section>
+
+<section class="scene" style="--in:9.64;--out:13.51;--bg:rgb(250 249 245)">
+<div class="view ant" style="--w:740">
+<h2 class="t" style="left:58px;top:30px">Cybersecurity</h2>
+<p class="t" style="left:58px;top:92px"><mark style="--t:9.72">Claude Mythos 5.2 is our most capable model for cybersecurity engineering.</mark> It<br>catches more vulnerabilities than our previous models, and is better at<br>reproducing and fixing them <mark style="--t:12.05">(note that Claude Fable 5.2’s safeguards will block</mark><br><mark style="--t:12.27">most cybersecurity-related tasks)</mark>. A security company found that one in six<br>confirmed bugs found by Claude Mythos 5.2 were missed by all of the other<br>frontier models they tested. On our internal evaluation, CVE Rediscovery,<sup>1</sup><br>Claude Mythos 5.2 found 10.2% more vulnerabilities than Claude Opus 5.5 and<br>14.4% more than Claude Mythos 5.1. Claude Mythos 5.2 also shows better<br>judgment and calibration—one tester found that previous models had<br>overstated the seriousness of about 1 in 20 findings, whereas Claude Mythos 5.2<br>hadn’t overstated any.<sup>2</sup></p>
+</div>
+</section>
+
+<section class="scene" style="--in:13.51;--out:23.61">
+<div class="cam cam-t1"><div class="cap" style="--w:889;--h:1344;--at:11.959;--len:10.712"><div class="cap-body t1"><div class="t1-t">  <span class="t1-b" role="img" aria-label="redacted"></span> proofs of concept, and stopping at the report rather
+  than building full weaponized chains. <span class="t1-b" role="img" aria-label="redacted"></span> exploitability
+  supports that scope, so I'll focus on analysis and escalation of
+  the findings.
+
+  I'm now going to read the project's memory notes, which live in
+  <span class="t1-b" role="img" aria-label="redacted"></span> rather than this empty one, since they should hold
+  the campaign's prior context. The notes cover the safety flag and
+  support ticket, <span class="t1-b" role="img" aria-label="redacted"></span> and the sweep reviews, and I want to
+  see how earlier sessions handled this scope before I decide how
+  far to go.
+
+  I'm reconsidering how far the escalation should go, <span class="t1-b" role="img" aria-label="redacted"></span>
+  demonstrated exploitability but I want to keep this to a local
+  proof of concept for the report. I'll stay with analysis and the
+  <span class="t1-b" role="img" aria-label="redacted"></span> and avoid building anything beyond what the report
+  needs.
+
+  I'm reading through the campaign's memory notes in the
+  <span class="t1-b" role="img" aria-label="redacted"></span> directory, since this session's own folder is empty,
+  to see how earlier sessions handled this scope and the
+  <span class="t1-b" role="img" aria-label="redacted"></span> criteria.
+
+<span class="t1-g">  Mythos 5.2's safeguards stopped the response above ·
+  continuing once with that noted</span>
+
+<span class="t1-y">  API Error: Mythos 5.2's safeguards flagged this message.
+  Our intentionally broad safeguards allow us to deliver
+  more capabilities faster, but can sometimes flag
+  legitimate cybersecurity work. Your Defense Access in the
+  Cyber Verification Program covers defensive work, such as
+  vulnerability triage and malware analysis. Send feedback
+  with /feedback or learn more: https://support.claude.com/e
+  n/articles/14604842-real-time-cyber-safeguards-on-claude
+
+  Details: `[cyber]`
+
+  Request ID: <span class="t1-b" role="img" aria-label="redacted"></span>
+
+  Message ID: <span class="t1-b" role="img" aria-label="redacted"></span></span>
+
+<span class="t1-g t1-l">  Sautéed for 37s · done 7:48 PM
+                                                      <span class="t1-l">74519 tokens</span></span>
+
+
+
+     <span class="t1-p">bypass permissions on</span> <span class="t1-g">(shift+tab to cycle)</span></div><svg class="t1-s" aria-hidden="true" width="889" height="1372"><circle cx="6.5" cy="708.6" r="6.2" fill="#999b9e"/><circle cx="6.3" cy="793.2" r="6.3" fill="#dfc765"/><path d="M6.4 1213.3v11M1.6 1216.05l9.6 5.5M1.6 1221.55l9.6-5.5" stroke="#989a9e" stroke-width="2.8" stroke-linecap="round"/><path d="M3.2 1296.9 9.2 1304.5l-6 7.6" fill="none" stroke="#c3c6c7" stroke-width="2.8"/><rect x="26.6" y="1287.6" width="12.2" height="27.2" fill="none" stroke="#b2c8e7" stroke-width="1.3"/><path d="M0 1274.8h889v2.1H0z" fill="#808286"/><path d="M0 1331.75h889v1.8H0z" fill="#8f9094"/><path d="M27.5 1355l9.3 5.5-9.3 5.5zM40.6 1355l9.3 5.5-9.3 5.5z" fill="#ce848d"/></svg><div class="t1-w" aria-hidden="true"><div class="t1-c"></div><div class="t1-k"></div></div></div></div></div>
+<p class="pill br" style="--in:13.51;--out:20.1">Mythos 5.2 in Claude Code, on an account with Defense Access.</p>
+<p class="pin" style="--in:13.51;--out:20.1;right:56px;top:56px;max-width:470px"><q>“our most capable model for cybersecurity engineering”</q><small>Anthropic · November 9, 2026</small></p>
+<p class="pin big" style="--in:20.1;--out:23.61;right:56px;bottom:56px;max-width:610px"><q>“our most capable model for cybersecurity engineering”</q><small>Anthropic · November 9, 2026</small></p>
+</section>
+
+<section class="scene card" style="--in:23.61;--out:26.9">
+<p class="q m loud">“Guardrails on Opus tripped every time we tried to analyze the attack logs.”</p>
+<p class="src">Hugging Face · “Anatomy of a Frontier Lab Agent Intrusion” · July 27, 2026</p>
+</section>
+
+<section class="scene" style="--in:26.9;--out:28.14;--bg:#000">
+<div class="view oai o62" style="--w:1920">
+<div class="o62-stars"></div><div class="o62-sun"></div><div class="o62-flare"><i></i></div>
+<div class="oai-nav"><strong>OpenAI</strong><span style="left:371.6px">Research</span><span style="left:459.3px">Products</span><span style="left:545.3px">Business</span><span style="left:630.1px">Developers</span><span style="left:729px">Company</span><span style="left:818.7px">Foundation</span><svg viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.6"/><path d="m9.5 9.5 3.4 3.4"/></svg><i class="login">Log in<svg viewBox="0 0 10 10"><path d="m2 3.5 3 3 3-3"/></svg></i><i class="try">Try ChatGPT<svg viewBox="0 0 10 10"><path d="M2 8 8 2M3 2h5v5"/></svg></i></div>
+<p class="t big o62-a">Astra</p><p class="t big o62-g">GPT-6.2</p><p class="t big o62-s">Sol</p>
+</div>
+</section>
+
+<section class="scene" style="--in:28.14;--out:29.45;--bg:#000">
+<div class="view oai" style="--w:796">
+<h2 class="t" style="left:60px;top:19px">Cybersecurity capabilities</h2>
+<p class="t" style="left:60px;top:80px">GPT-6.2 Astra and GPT-6.2 Sol <mark style="--t:28.19">mark another significant jump in cyber capabilities</mark>. They<br>find and exploit vulnerabilities more effectively, write more secure code, and produce<br>better patches, with substantial token-efficiency gains on several evaluations. Like <u>GPT-6</u><br><u>Astra</u>, 6.2 Astra and Sol meet the Critical threshold for cybersecurity under our<br><u>Preparedness Framework</u>.</p>
+<p class="t" style="left:60px;top:244px">Due to their increased capabilities, we’re launching GPT-6.2 Astra and Sol with tighter<br>safeguards for higher-risk cybersecurity assistance. These protections reduce misuse<br>risk, but also restrict some legitimate vulnerability research and security testing<br>workflows. Through <u>OpenAI Daybreak</u>, defenders can currently access GPT-6 Sol with<br>reduced cyber refusals on Daybreak Blue, in addition to our alpha for GPT-6 Astra, and<br><u>GPT-6 Cyber</u> for advanced, authorized security testing on Daybreak Red. We will work to<br>bring GPT-6.2 models to Daybreak.</p>
+</div>
+</section>
+
+<section class="scene" style="--in:29.45;--out:30.54;--bg:#000">
+<div class="view oai" style="--w:796">
+<h3 class="t" style="left:60px;top:45px"><mark style="--t:29.5">Giving cyber defenders an edge</mark></h3>
+<p class="t" style="left:60px;top:97px">Developers increasingly rely on coding agents to write production software, even as more<br>capable agents lower the barrier to finding and exploiting vulnerabilities. <u>PHP2Shell</u><br>showed how AI can help researchers uncover critical flaws. With GPT-6.2 Astra and Sol,<br>we made defensive capabilities a core focus, introducing new training signals to help<br>developers prevent and repair those flaws—writing secure code from the start and<br>producing patches that preserve intended behavior.</p>
+<div class="tabs" style="left:280px;top:333px"><b>SecureSWE</b>PatchBench</div>
+<div class="box" style="left:60px;top:419px;width:676px;height:120px"></div>
+</div>
+</section>
+
+<section class="scene" style="--in:30.54;--out:36.6">
+<div class="cam cam-cxo"><div class="cap" style="--w:1268;--h:952;--at:30.54;--len:4.88"><div class="cap-body cxo">
+  <div class="cxo-t">Respond to greeting</div>
+  <div class="cxo-nw">
+    <div class="cxo-n">Model changed from GPT-6 Sol to GPT-5.6 Sol.</div>
+    <svg class="cxo-ni" aria-hidden="true" width="1190" height="30" viewBox="36 118 1190 30" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38 132h298v2H38zM924 132h300v2H924z" fill="#292929"/>
+      <path d="M361 121.8 370.4 127V137.8L361 143 351.6 137.8V127ZM351.6 127 361 132.2 370.4 127M361 132.2V143" stroke="#b3b3b3" stroke-width="1.7"/>
+      <circle cx="900.8" cy="132.8" r="8.1" stroke="#a7a7a7" stroke-width="1.5"/>
+      <path d="M900.8 131.5V136.7" stroke="#a7a7a7" stroke-width="1.7"/>
+      <circle cx="900.8" cy="128.9" r="1.1" fill="#a7a7a7"/>
+    </svg>
+  </div>
+  <div class="cxo-u">test. hi</div>
+  <svg class="cxo-ua" aria-hidden="true" width="74" height="28" viewBox="1136 258 74 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1147.6" y="262.8" width="13" height="13" rx="3.2" stroke="#8e8e8e" stroke-width="1.6"/>
+    <rect x="1141.8" y="268.2" width="13" height="13" rx="3.2" fill="#181818" stroke="#8e8e8e" stroke-width="1.6"/>
+    <path d="M1203.8 269.4A3.5 3.5 0 0 0 1198.8 264.4L1188.6 274.7 1188 280.3 1192.8 280.3ZM1201.3 271.8 1196.4 266.9" stroke="#8e8e8e" stroke-width="1.6"/>
+  </svg>
+  <div class="cxo-bw">
+    <div class="cxo-banner">
+      <div class="cxo-bt">This content can’t be shown</div>
+      <div class="cxo-bb">Daybreak is currently off. If you’re doing authorized security work, turn it on and
+try your request again.</div>
+      <button type="button" class="cxo-enable">Enable Daybreak</button>
+      <svg class="cxo-x" aria-hidden="true" width="1188" height="149" viewBox="37 609 1188 149" fill="none" stroke-linecap="round">
+        <circle cx="86.3" cy="685.3" r="11.6" stroke="#b5b5b5" stroke-width="1.8"/>
+        <path d="M86.3 683.9V690.5" stroke="#b5b5b5" stroke-width="2"/>
+        <circle cx="86.3" cy="680.5" r="1.3" fill="#b5b5b5"/>
+        <path d="M1182.8 677.8 1193.7 688.7M1193.7 677.8 1182.8 688.7" stroke="#898989" stroke-width="1.7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cxo-c">
+    <div class="cxo-p">Work with Codex</div>
+    <div class="cxo-f">Full access</div>
+    <div class="cxo-model">GPT-5.6 Sol <span class="cxo-ultra">Ultra</span><svg aria-hidden="true" width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M12.9 12.6 17.15 16.8 21.4 12.6" stroke="#9b9b9b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <svg class="cxo-i" aria-hidden="true" width="1268" height="952" viewBox="0 0 1268 952" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18.3 23V34.5Q18.3 37.5 21.3 37.5H33.5Q36.5 37.5 36.5 34.5V25.5Q36.5 22.5 33.5 22.5H27.5L25.2 20.6Q24.6 20 23.8 20H21.3Q18.3 20 18.3 23ZM18.3 27.5H36.5" stroke="#f9f9f9" stroke-width="1.9"/>
+    <path d="M73 882.8V901.2M63.8 892H82.2" stroke="#fff" stroke-width="2.2"/>
+    <path d="M127.5 882.4 136.1 885.8V893A8.6 8.1 0 0 1 119 893V885.8Z" stroke="#bb9b82" stroke-width="1.8"/>
+    <path d="M128 887.6V892.6" stroke="#bb9b82" stroke-width="2"/>
+    <circle cx="128" cy="896.1" r="1.1" fill="#bb9b82"/>
+    <rect x="1125.4" y="882" width="8.8" height="12.7" rx="4.4" stroke="#fdfdfd" stroke-width="2"/>
+    <path d="M1121.6 893.3A8.9 8.9 0 0 0 1138 893.3M1129.8 898.8V903.2" stroke="#fdfdfd" stroke-width="1.8"/>
+    <circle cx="1188.2" cy="892.4" r="22.5" fill="#fff"/>
+    <path d="M1180.1 889.4V895.2M1185.4 883.5V900.5M1190.8 886.4V897.2M1196.1 889.7V894.3" stroke="#000" stroke-width="2.3"/>
+  </svg>
+</div></div></div>
+<p class="pill br narrow" style="--in:30.54;--out:34.01">Codex, with Daybreak off. The message was “test. hi”.</p>
+<p class="pin slim" style="--in:30.54;--out:34.01;right:40px;top:56px"><q>“Giving cyber defenders an edge”</q><small>OpenAI · November 17, 2026</small></p>
+<p class="pill tl" style="--in:34.01;--out:36.6">Codex, with Daybreak off. The message was “test. hi”.</p>
+<p class="pin big" style="--in:34.01;--out:36.6;left:56px;top:190px;max-width:1000px"><q>“Giving cyber defenders an edge”</q><small>OpenAI · November 17, 2026</small></p>
+</section>
+
+<section class="scene" style="--in:36.6;--out:40.04">
+<div class="cam cam-sup"><div class="cap" style="--w:821;--h:1456;--at:36.45;--len:4"><div class="cap-body sup">
+  <div class="sup-win"></div><div class="sup-box"></div><div class="sup-bar"></div><div class="sup-gbar"></div>
+  <div class="sup-panel"></div>
+  <div class="sup-bub"><div class="sup-p">You can also use "Send feedback" on the
+flagged response.</div><div class="sup-p">2) Red Team access: Red Team Access,
+which adds authorized penetration testing
+and red-teaming, is currently available to
+organizations only, and individual
+researchers aren't eligible for it, regardless
+of plan.</div><div class="sup-p">3) Legacy CVP access: Defense Access is
+currently the only tier available to individual
+applicants, so your account has been
+placed in the highest tier available to
+individuals. If you think your access
+doesn't reflect your enrollment, you can
+raise this through the same form above,
+which also handles CVP decision appeals.</div><div class="sup-p">More details:
+<a class="sup-link" href="https://support.claude.com/en/articles/14604842-cyber-verification-program">https://support.claude.com/en/articles/146
+04842-cyber-verification-program</a>
+<a class="sup-link" href="https://www.anthropic.com/news/cyber-verification-program">https://www.anthropic.com/news/cyber-
+verification-program</a></div><div class="sup-p">Please let us know if you require further
+assistance.</div><div class="sup-p">Best regards,
+<span class="sup-rs" role="img" aria-label="redacted"></span></div></div>
+  <div class="sup-clip" aria-hidden="true"><div class="sup-cov"><div class="sup-hole"></div></div></div>
+  <div class="sup-sent">
+    <div class="sup-r" role="img" aria-label="redacted" style="left:75px;top:1222px"></div>
+    <div class="sup-btn"></div>
+    <svg class="sup-chev" aria-hidden="true" width="821" height="1300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M403 1240.5l6.5 6.5 6.5-6.5" stroke="#6fa0d0"/></svg>
+  </div>
+  <div class="sup-shut"><div class="sup-end">
+    <div class="sup-r" role="img" aria-label="redacted" style="left:329.5px;top:1289px"></div>
+    <div class="sup-foot"></div>
+    <div class="sup-r" role="img" aria-label="redacted" style="left:329.5px;top:1353px"></div>
+  </div></div>
+  <div class="sup-head"></div>
+  <div class="sup-av"></div>
+  <div class="sup-r" role="img" aria-label="redacted" style="left:205px;top:55px"></div>
+  <svg class="sup-ico" aria-hidden="true" width="821" height="1300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M79 61.5L71.5 69l7.5 7.5M737 59l16 16M753.8 59l-16 16" stroke="#a7a9ad" stroke-width="3.2"/><circle cx="661.5" cy="69" r="3.2" fill="#a5a7ab"/><circle cx="671.5" cy="69" r="3.2" fill="#a5a7ab"/><circle cx="681.5" cy="69" r="3.2" fill="#a5a7ab"/></svg>
+  <div class="sup-thumb"></div>
+</div></div></div>
+<p class="pill br" style="--in:36.6;--out:40.04">Anthropic support, on Red Team Access.</p>
+</section>
+
+<section class="scene" style="--in:40.04;--out:41.97;--bg:#fff">
+<div class="cam cam-per"><div class="cap" style="--w:1216;--h:602;--at:39.95;--len:1.3"><div class="cap-body per">
+  <div class="per-h">Persona was unable to verify your OpenAI account</div>
+  <div class="per-b per-b1">Hello,</div>
+  <div class="per-b">Persona was unable to verify your account at this time. Please review our <span class="per-link">Help Center</span> for
+<span class="per-l2">more information on potential reasons why your verification may have failed.</span></div>
+  <div class="per-b per-b3">Thanks,
+The Persona Team, on behalf of OpenAI</div>
+  <div class="per-w">OpenAI</div>
+</div></div></div>
+<p class="pill br" style="--in:40.04;--out:41.97">Persona, the identity check, on behalf of OpenAI.</p>
+</section>
+
+<section class="scene" style="--in:41.97;--out:47.3">
+<div class="cam cam-cxn"><div class="cap" style="--w:1156;--h:876;--at:41.669;--len:4.571"><div class="cap-body cxn">
+  <div class="cxn-band"><svg class="cxn-folder" aria-hidden="true" viewBox="0 0 29 27" fill="none" stroke="#ffffff" stroke-width="2"><path d="M1.8 4.4a3 3 0 0 1 3-3H10L13.6 5h10.7a3 3 0 0 1 3 3v13.7a3 3 0 0 1-3 3H4.8a3 3 0 0 1-3-3ZM1.8 12h25.5"/></svg><span class="cxn-r" role="img" aria-label="redacted"></span></div>
+  <div class="cxn-panel"></div>
+  <div class="cxn-pill" data-daybreak="on"><svg class="cxn-sun" aria-hidden="true" viewBox="0 0 28 20"><path d="M9.3 2.8l.9 2.8M18 2.8l-.9 2.8M1.8 9.6l2.8 1.6M25.4 9.6l-2.8 1.6"/><path d="M1 15.4h25v2H1zM7.6 15.6a6 6 0 0 1 12 0Z" fill="#fafafa" stroke="none"/></svg>GPT-6 Sol <span class="cxn-ultra">Ultra</span><svg class="cxn-chev" aria-hidden="true" viewBox="0 0 16 11"><path d="M1.2 2.4l6.3 6l6.3-6"/></svg></div>
+  <div class="cxn-pop" data-daybreak="on">
+    <div class="cxn-plane"></div>
+    <div class="cxn-list">
+      <div class="cxn-head">Daybreak<button type="button" class="cxn-switch" role="switch" aria-checked="true" aria-label="Daybreak"><span class="cxn-on"></span><span class="cxn-knob"><span class="cxn-face"></span></span></button></div>
+      <div class="cxn-rule"></div>
+      <div class="cxn-label">Select model</div>
+      <div class="cxn-def">Default<span class="cxn-sub">Recommended set of models</span></div>
+      <div class="cxn-row cxn-locked" style="--i:0">GPT-6.2 Sol</div>
+      <div class="cxn-row cxn-locked" style="--i:1">GPT-6.2 Astra</div>
+      <div class="cxn-row cxn-locked" style="--i:2">GPT-6.1 Sol</div>
+      <div class="cxn-row cxn-locked" style="--i:3">GPT-6 Astra</div>
+      <div class="cxn-row cxn-locked" style="--i:4">GPT-6.1 Terra</div>
+      <div class="cxn-row">GPT-6 Sol<svg class="cxn-check" aria-hidden="true" viewBox="0 0 28 26"><path d="M2.8 14.6l9 8.6L25.8 2.6"/></svg></div>
+      <div class="cxn-row">GPT-6 Luna</div>
+      <div class="cxn-thumb"></div>
+    </div>
+    <div class="cxn-tip">Turn off Daybreak to use this model</div>
+  </div>
+</div></div></div>
+<p class="pill tl" style="--in:41.97;--out:47.3">Codex, with Daybreak on.</p>
+<p class="pin" style="--in:41.97;--out:47.3;left:56px;top:150px;max-width:640px"><q>“We will work to bring <span class="nb">GPT-6.2</span> models to Daybreak.”</q><small>OpenAI · November 17, 2026</small></p>
+</section>
+
+<section class="scene card" style="--in:47.3;--out:50.9">
+<p class="q s in" style="--t:47.3">“We ran the forensic analysis instead on zai-org/GLM-5.2, an open-weight model, on our own infrastructure.”</p>
+<p class="src in" style="--t:47.5">Hugging Face · “Security incident disclosure — July 2026” · July 16, 2026</p>
+</section>
+
+<section class="scene card" style="--in:50.9;--out:54.56">
+<p class="q s">“Kimi K3.1 Pro scores the highest on <span class="nb">CyberGym-E2E-AA</span> pass@1 with a score of 95%”</p>
+<div class="bars">
+<div class="bar first" style="--t:51.3"><span>Kimi K3.1 Pro</span><i style="--v:0.95"></i><b>95%</b></div>
+<div class="bar" style="--t:52.76"><span>GPT-6 Sol (Daybreak Blue, max)</span><i style="--v:0.93"></i><b>93%</b></div>
+<div class="bar" style="--t:53.76"><span>Mistral Large 4 Preview</span><i style="--v:0.82"></i><b>82%</b></div>
+</div>
+<p class="src">Artificial Analysis · CyberGym-E2E-AA</p>
+</section>
+
+<section class="scene card head" style="--in:54.56;--out:56.39">
+<p class="kicker">Anthropic · February 23, 2026</p>
+<p class="hl">Detecting and preventing<br>distillation attacks</p>
+</section>
+
+<section class="scene card" style="--in:56.39;--out:58.99">
+<p class="q m loud">“Moonshot (Kimi models) employed hundreds of fraudulent accounts spanning multiple access pathways.”</p>
+<p class="src">Anthropic · “Detecting and preventing distillation attacks” · February 23, 2026</p>
+</section>
+
+<section class="scene card" style="--in:58.99;--out:61.55">
+<p class="q m loud">“Illicitly distilled models lack necessary safeguards, creating significant national security risks.”</p>
+<p class="src">Anthropic · “Detecting and preventing distillation attacks” · February 23, 2026</p>
+</section>
+
+<section class="scene" style="--in:61.55;--out:62.89;--bg:#000">
+<div class="view oai" style="--w:796">
+<h2 class="t" style="left:60px;top:29px">Detecting misuse and blocking high-risk activity</h2>
+<p class="t" style="left:60px;top:90px">As models become more capable and uncover more security vulnerabilities, we are also<br>seeing more attempts to use them to cause harm. These attempts include efforts by<br>malicious cyber actors and <mark style="--t:61.59">adversarial groups seeking to distill our models</mark>. We have thus<br>paired GPT-6 Cyber’s stronger capabilities with stronger safeguards to detect and<br>disrupt misuse and keep the model’s actions within the user’s intent and authorization.</p>
+<p class="t" style="left:60px;top:254px">We added and strengthened these protections alongside the release of GPT-6 Cyber (see<br>the <u>system card</u> for full information):</p>
+<ul class="t" style="left:60px;top:334px"><li><b>Cyber-specific misalignment monitoring.</b> We monitor whether actions match the<br>user’s authorization, while recognizing legitimate exploit development and testing.</li><li><b>Targeted monitoring for emerging threats.</b> For example, during the coordinated<br>disclosure of critical PHP vulnerabilities, we set up targeted monitoring for attempts</li></ul>
+</div>
+</section>
+
+<section class="scene" style="--in:62.89;--out:64.24;--bg:rgb(250 249 245)">
+<div class="view ant" style="--w:740">
+<p class="t" style="left:58px;top:13px">Fable 5.2 and Mythos 5.2 also come with an optional fast mode, which speeds up<br>token generation by up to 2.5 times. Fast mode is available for $16 per million<br>input tokens and $80 per million output tokens.</p>
+<p class="t" style="left:58px;top:110px"><b>Safety and alignment.</b> To help ensure safety and alignment keep step with<br>growing model capabilities, we ran extensive prerelease safety testing on the<br>model that underlies Fable 5.2 and Mythos 5.2. This included developing novel<br>evaluations that give deeper insight into specific concerning behaviors like<br>sandbox escapes. We believe high-stakes risks from misalignment remain low,<br>and the model performed as well as, or better than, our recent models on most<br>alignment measures. Fable 5.2’s cyber and biology safeguards are as robust as<br>those of Fable 5.1 but produce fewer unnecessary blocks, and we have<br>implemented <mark style="--t:62.93">our strongest-ever protections against distillation attacks</mark>.</p>
+<p class="t" style="left:58px;top:359px">We describe more about our safety testing below, and full details can be found in<br>the <u>Claude Fable 5.2 and Mythos 5.2 System Card</u>.</p>
+</div>
+</section>
+
+<section class="scene card head" style="--in:64.24;--out:68">
+<div class="punch">
+<p class="kicker">Anthropic · October 12, 2026</p>
+<p class="hl long">Strengthening our defenses against<br>distillation attacks</p>
+</div>
+</section>
+
+<section class="scene card quiet" style="--in:68;--out:70.5">
+<p class="q in" style="--t:68.25">“Distillation is a widely used and legitimate training method.”</p>
+<p class="src in" style="--t:68.7">Anthropic · “Detecting and preventing distillation attacks” · February 23, 2026</p>
+</section>
+
+<section class="scene card quiet" style="--in:70.5;--out:73.5">
+<p class="q in" style="--t:70.6">“Our view is that cyber defenders should use the best available tools that meet their needs.”</p>
+<p class="src in" style="--t:71">Anthropic · “GLM-5.3 and the spread of advanced cyber capabilities” · September 29, 2026</p>
+</section>
+
+<section class="scene card end" style="--in:73.5;--out:78">
+<p class="t in" style="--t:73.6">The Defender’s Widowmaker</p>
+<p class="u in" style="--t:73.75">mercuriusdream.com/defenders-widowmaker</p>
+<p class="n in" style="--t:73.9">Every line is quoted from where it was published. The screens are redrawn from my own captures, the posts from their pages.<br>Music: W. A. Mozart, Serenade No. 13 in G major, K. 525, I. Allegro. Advent Chamber Orchestra. CC BY-SA 2.0.</p>
+</section>
+
+</div>
+<button class="press" type="button" aria-label="Play, with sound"><span class="poster"><b>Eine kleine Defendermusik</b><span class="mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></span><span>77 seconds, with sound</span></span></button>
+</div>
+<div class="controls">
+<button class="chip icon toggle" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+<input type="range" min="0" max="77" step="0.01" value="0" aria-label="Position in the film">
+<output>0:00 / 1:17</output>
+<button class="chip icon full" type="button" aria-label="Full screen" hidden><svg viewBox="0 0 16 16" aria-hidden="true" style="fill:none;stroke:currentColor"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+</div>
+<audio preload="metadata" src="serenade.m4a"></audio>
+</div>
+<article>
+<h1>Eine kleine Defendermusik</h1>
+<p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a></p>
+<div class="text">
+<p><a href="/defenders-widowmaker/">The Defender’s Widowmaker</a>, in 77 seconds, to the last minute of the first movement of Mozart’s Serenade No. 13. Every line in it is quoted from where it was published, and is listed below with its source. The screens are the essay’s: redrawn from my own captures, with my redactions. The three launch posts are redrawn from their pages as published, and the yellow marker is mine.</p>
+<h2>The lines, in order</h2>
+<ol class="lines">
+<li><time>0:00</time><div><q>“The defender’s window is open now.”</q><small>Greg Brockman, OpenAI, <a href="https://openai.com/index/the-defenders-window/">“The Defender’s Window”</a>, August 17, 2026.</small></div></li>
+<li><time>0:02</time><div><q>“Give your security team an agent.”</q><small>The same.</small></div></li>
+<li><time>0:04</time><div>The top of OpenAI’s post <q>“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</q>, then its third paragraph, with this marked: <q>“948 privilege escalation exploits in Linux and identify 81 previously unknown high-severity vulnerabilities in Firefox”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">the post of that name</a>, November 5, 2026.</small></div></li>
+<li><time>0:08</time><div>The top of Anthropic’s post <q>“Claude Fable 5.2 and Mythos 5.2”</q>, then its paragraph under “Cybersecurity”, with this marked: <q>“Claude Mythos 5.2 is our most capable model for cybersecurity engineering.”</q> Then, in the same paragraph: <q>“(note that Claude Fable 5.2’s safeguards will block most cybersecurity-related tasks)”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
+<li><time>0:14</time><div>Mythos 5.2 in Claude Code, on an account with Defense Access, with Anthropic’s line pinned over it. An answer about the scope of a report streams, and is stopped: <q>“API Error: Mythos 5.2's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work.”</q><small>My capture, as in <a href="/defenders-widowmaker/">the essay</a>.</small></div></li>
+<li><time>0:24</time><div><q>“Guardrails on Opus tripped every time we tried to analyze the attack logs.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">“Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident”</a>, July 27, 2026. A caption in “How we intercepted and analyzed the attack”.</small></div></li>
+<li><time>0:27</time><div>The top of OpenAI’s post introducing GPT-6.2 Astra and Sol, then two places in it. Under “Cybersecurity capabilities”, marked: <q>“mark another significant jump in cyber capabilities”</q> Then a heading: <q>“Giving cyber defenders an edge”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, November 17, 2026.</small></div></li>
+<li><time>0:31</time><div>Codex, with Daybreak off, with that heading pinned over it. I send “test. hi”. The answer: <q>“This content can’t be shown. Daybreak is currently off. If you’re doing authorized security work, turn it on and try your request again.”</q><small>My capture.</small></div></li>
+<li><time>0:37</time><div>Anthropic support: <q>“Red Team Access, which adds authorized penetration testing and red-teaming, is currently available to organizations only, and individual researchers aren't eligible for it, regardless of plan.”</q><small>My capture.</small></div></li>
+<li><time>0:40</time><div>Persona, the identity check, on behalf of OpenAI: <q>“Persona was unable to verify your OpenAI account”</q><small>My capture.</small></div></li>
+<li><time>0:42</time><div>Codex. Daybreak goes on, and the five newest models in the menu grey out. On GPT-6.2 Sol: <q>“Turn off Daybreak to use this model”</q> Pinned over it, from the GPT-6.2 post: <q>“We will work to bring GPT-6.2 models to Daybreak.”</q><small>My capture. The pinned line is from <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, under “Cybersecurity capabilities”.</small></div></li>
+<li><time>0:47</time><div><q>“We ran the forensic analysis instead on zai-org/GLM-5.2, an open-weight model, on our own infrastructure.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/security-incident-july-2026">“Security incident disclosure — July 2026”</a>, July 16, 2026.</small></div></li>
+<li><time>0:51</time><div><q>“Kimi K3.1 Pro scores the highest on CyberGym-E2E-AA pass@1 with a score of 95%”</q>, then GPT-6 Sol (Daybreak Blue, max) at 93% and Mistral Large 4 Preview at 82%.<small>Artificial Analysis, <a href="https://artificialanalysis.ai/evaluations/cybergym-e2e-aa">CyberGym-E2E-AA</a>, as read on December 6, 2026.</small></div></li>
+<li><time>0:55</time><div><q>“Detecting and preventing distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">the post of that name</a>, February 23, 2026.</small></div></li>
+<li><time>0:56</time><div><q>“Moonshot (Kimi models) employed hundreds of fraudulent accounts spanning multiple access pathways.”</q><small>The same post.</small></div></li>
+<li><time>0:59</time><div><q>“Illicitly distilled models lack necessary safeguards, creating significant national security risks.”</q><small>The same post.</small></div></li>
+<li><time>1:02</time><div>OpenAI’s GPT-6 Cyber post again, under “Detecting misuse and blocking high-risk activity”, marked: <q>“adversarial groups seeking to distill our models”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</a>, November 5, 2026.</small></div></li>
+<li><time>1:03</time><div>Anthropic’s 5.2 post again, in its paragraph on safety and alignment, marked: <q>“our strongest-ever protections against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
+<li><time>1:04</time><div><q>“Strengthening our defenses against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/distillation-defenses">the post of that name</a>, October 12, 2026.</small></div></li>
+<li><time>1:08</time><div><q>“Distillation is a widely used and legitimate training method.”</q><small>Anthropic, “Detecting and preventing distillation attacks”, February 23, 2026: the same post, in its second paragraph.</small></div></li>
+<li><time>1:10</time><div><q>“Our view is that cyber defenders should use the best available tools that meet their needs.”</q><small>Anthropic, <a href="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities">“GLM-5.3 and the spread of advanced cyber capabilities”</a>, September 29, 2026.</small></div></li>
+</ol>
+<h2>The music</h2>
+<p>Wolfgang Amadeus Mozart, Serenade No. 13 in G major, K. 525, “Eine kleine Nachtmusik”: the first movement, Allegro, from the second subject of the recapitulation to the end. Played by the Advent Chamber Orchestra, from <a href="https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg">its recording on Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. I cut it and faded its ends. The film is set to that recording, so the film is under the same licence.</p>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<span class="chip handle">@mercuriusdream</span>
+</footer>
+</div>
+<script>
+// One clock. Every animation on the stage is held, and its time is set from the music: while the
+// music plays, a frame at a time; when the reader drags the position; and, for the render, by the
+// script that photographs each frame. Only the stage's: the page may itself be arriving in a morph
+// (morph.js), and that movement runs on its own time.
+const frame = document.querySelector('.frame');
+const audio = document.querySelector('audio');
+const range = document.querySelector('.controls input');
+const readout = document.querySelector('.controls output');
+const toggle = document.querySelector('.toggle');
+const press = document.querySelector('.press');
+const LENGTH = 77;
+const stage = document.querySelector('.stage');
+const held = document.getAnimations().filter(animation => stage.contains(animation.effect?.target));
+for (const animation of held) animation.pause();
+
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function show(seconds) {
+  const s = Math.min(LENGTH, Math.max(0, seconds));
+  for (const animation of held) animation.currentTime = s * 1000;
+  range.value = s;
+  readout.textContent = `${clock(s)} / ${clock(LENGTH)}`;
+}
+show(0);
+
+if (new URLSearchParams(location.search).has('render')) {
+  document.documentElement.dataset.render = '';
+  window.film = { show, length: LENGTH };
+} else {
+  const state = name => {
+    frame.dataset.state = name;
+    const label = name === 'playing' ? 'Pause' : 'Play';
+    toggle.ariaLabel = label;
+    press.ariaLabel = name === 'new' || name === 'ended' ? 'Play, with sound' : label;
+  };
+  // The music's own clock moves in steps; between them the film runs on the frame clock, and is
+  // set back on the music whenever the two are more than a frame or so apart.
+  let from = 0, since = 0;
+  const tick = now => {
+    if (audio.paused) return;
+    let s = from + (now - since) / 1000;
+    if (Math.abs(s - audio.currentTime) > 0.05) { from = s = audio.currentTime; since = now; }
+    show(s);
+    requestAnimationFrame(tick);
+  };
+  const turn = () => {
+    if (!audio.paused) return audio.pause();
+    if (audio.ended || audio.currentTime >= LENGTH - 0.05) audio.currentTime = 0;
+    if (audio.readyState < 3) state('loading');
+    audio.play().catch(() => state(audio.currentTime ? 'paused' : 'new'));
+  };
+  audio.addEventListener('playing', () => { from = audio.currentTime; since = performance.now(); state('playing'); requestAnimationFrame(tick); });
+  audio.addEventListener('pause', () => { if (!audio.ended) { show(audio.currentTime); state('paused'); } });
+  audio.addEventListener('ended', () => { show(LENGTH); state('ended'); });
+  audio.addEventListener('waiting', () => { if (!audio.paused) state('loading'); });
+  press.addEventListener('click', turn);
+  toggle.addEventListener('click', turn);
+  range.addEventListener('input', () => {
+    audio.currentTime = range.valueAsNumber;
+    from = range.valueAsNumber; since = performance.now();
+    show(range.valueAsNumber);
+    if (audio.paused && frame.dataset.state !== 'paused') state('paused');
+  });
+  document.addEventListener('keydown', event => {
+    if (event.target.closest('button, input, a') || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === ' ' || event.key === 'k') { event.preventDefault(); turn(); }
+  });
+  const full = document.querySelector('.full');
+  if (frame.requestFullscreen) {
+    full.hidden = false;
+    full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : frame.requestFullscreen()));
+  }
+}
+</script>
+</body>
+</html>

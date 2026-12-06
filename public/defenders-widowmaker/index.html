@@ -169,10 +169,18 @@ body {
 .top,
 .site-footer { padding-inline: calc(var(--edge) - var(--inset)); }
 
-.top { padding-top: 1.5rem; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+}
 
 /* The icon sits where the home page's text starts. */
 .top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+
+/* The essay's other form, a film cut from it: a raised plane, as the home page's buttons are, at
+   the far end from the way back. Its page opens out of this plane. */
+.form { background: var(--plane-raised); }
 
 .site-footer {
   display: flex;
@@ -793,6 +801,7 @@ p {
 <div class="page">
 <header class="top">
 <a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+<a class="chip form" href="/defenders-widowmaker/serenade/" data-morph-row aria-label="The Defender's Widowmaker, Serenade">Serenade</a>
 </header>
 <main>
 <article>
