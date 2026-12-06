@@ -11,11 +11,12 @@ const WORK = [
   { name: 'CSAT-benchmark-smol', href: 'https://csat.mercuriusdream.com/', sibling: true, across: 'title' },
 ];
 
-// Essays on this origin, newest first. They follow the work as buttons of the same kind. Opening one
-// grows its page out of the button, and the title travels into the page's heading.
+// Essays on this origin, in the order they are shown. They follow the work as buttons of the same
+// kind. Opening one grows its page out of the button, and the title travels into the page's heading.
 const ESSAYS = [
-  { name: 'You are not ensuring', href: '/you-are-not/' },
+  { name: "The Defender's Widowmaker", href: '/defenders-widowmaker/' },
   { name: 'Machines of Loving Export Controls', href: '/loving-controls/' },
+  { name: 'You are not ensuring', href: '/you-are-not/' },
 ];
 
 const SOCIALS = [

@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Defender's Widowmaker</title>
+<meta name="description" content="The defender&#x27;s window is closed now.">
+<link rel="canonical" href="https://mercuriusdream.com/defenders-widowmaker/">
+<link rel="alternate" type="text/markdown" href="/defenders-widowmaker/llms.txt">
+<meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-06T08:21:26+09:00">
+<meta property="og:site_name" content="霧雲">
+<meta property="og:title" content="The Defender&#x27;s Widowmaker">
+<meta property="og:description" content="The defender&#x27;s window is closed now.">
+<meta property="og:url" content="https://mercuriusdream.com/defenders-widowmaker/">
+<meta property="og:image" content="https://mercuriusdream.com/defenders-widowmaker/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="The Defender&#x27;s Widowmaker, by 霧雲">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mercuriusdream">
+<link rel="icon" type="image/png" href="/avatar.png">
+<link rel="apple-touch-icon" href="/avatar.png">
+<link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zalando-sans-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/morph.css">
+<script src="/morph.js"></script>
+<style>
+/* The fonts are served from this origin, in /fonts with their licences, so the page does not wait on
+   another site for its first frame. Zalando Sans is the latin face: upright in every weight from 400
+   to 600, and italic at 400. Zen Kaku Gothic New holds only the name, 霧雲. */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
+  unicode-range: U+304D-3050, U+3082, U+308A, U+3099, U+96F2, U+9727;
+}
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
+  --plane-raised: light-dark(oklch(0.995 0.002 250), oklch(0.245 0.005 250));
+  --plane-control: light-dark(oklch(0.9 0.005 250), oklch(0.3 0.006 250));
+  --plane-control-hover: light-dark(oklch(0.865 0.006 250), oklch(0.355 0.006 250));
+  --ink-1: light-dark(oklch(0.24 0.01 250), oklch(0.95 0.004 250));
+  --ink-2: light-dark(oklch(0.42 0.01 250), oklch(0.78 0.006 250));
+  --ink-rule: light-dark(oklch(0.62 0.01 250), oklch(0.5 0.01 250));
+  --link: light-dark(oklch(0.5 0.17 255), oklch(0.79 0.11 255));
+  --focus: light-dark(oklch(0.55 0.18 255), oklch(0.74 0.13 255));
+  --font: 'Zalando Sans', system-ui, -apple-system, sans-serif;
+  --font-zh: 'Zalando Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --edge: clamp(2rem, 11vw, 12rem);
+  --gutter: 2rem;
+  --control: 2.75rem;
+  --inset: 1rem;
+  --radius: 0.1875rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html,
+body { overscroll-behavior: none; }
+
+html {
+  background: var(--plane);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--ink-1);
+  background: var(--plane);
+  font: 400 1.0625rem/1.6 var(--font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+/* Selection tints behind the text and keeps its color. Inverting to light-on-dark rendered the glyphs thinner. */
+::selection { background: color-mix(in oklch, var(--link) 24%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Chrome: the same controls as the home page, at the same edge. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 var(--inset);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: none;
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 50ms linear;
+}
+
+.chip:hover { background: var(--plane-control); }
+
+.icon {
+  justify-content: center;
+  width: var(--control);
+  padding: 0;
+}
+
+.chip.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.share .i-check,
+.share.done .i-link { display: none; }
+
+.share.done .i-check { display: block; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chip:active { background: var(--plane-control-hover); }
+
+.chip svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.top,
+.site-footer { padding-inline: calc(var(--edge) - var(--inset)); }
+
+.top { padding-top: 1.5rem; }
+
+/* The icon sits where the home page's text starts. */
+.top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-bottom: 1.5rem;
+}
+
+.handle { color: var(--ink-2); cursor: default; }
+.handle:hover { background: none; }
+.icp { color: var(--ink-2); }
+[lang='zh-CN'] { font-family: var(--font-zh); }
+
+.emoji {
+  filter: grayscale(1);
+  transition: filter 90ms linear;
+}
+
+.egg:hover .emoji,
+.egg:focus-visible .emoji { filter: none; }
+
+/* Reading column: one left edge for title, byline and text, centered on the page. */
+main { padding-inline: var(--gutter); }
+
+article {
+  max-width: 46.75rem;
+  margin: 0 auto;
+}
+
+/* Balanced over two lines at the column's width on desktop. */
+h1 {
+  margin: clamp(3rem, 12vh, 7rem) 0 0;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* A section's heading: the title's weight and tightness, a step above the text. */
+h2 {
+  margin: 2.75rem 0 0.9rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Who wrote it, set as on the home page, between the title and the text. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.9rem 0 1.7rem;
+}
+
+.byline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-1);
+  font: 400 0.875rem/1 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  text-decoration: none;
+}
+
+.byline time {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.byline img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+.text a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.text a:hover { text-decoration-color: currentColor; }
+
+/* A flag as the model prints it: its own letters, on a control's plane. */
+.text code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius);
+  background: var(--plane-control);
+  font: 0.875em ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Citations: superscript numbers linked to the reference list,
+   previewed in a card on hover or tap. */
+.fn {
+  position: relative;
+  top: -0.55em;
+  margin-left: 0.04em;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+
+/* [n], half as blue as a link. Vertical padding widens the tap target without moving the line. */
+.text .fn a {
+  padding: 0.3em 0;
+  border-radius: var(--radius);
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+  scroll-margin-top: 35vh;
+}
+
+.text .fn a:hover,
+.fn a[aria-describedby] { text-decoration: underline; }
+
+/* Arriving back from the reference list: the citation you left from. */
+.text .fn a:target { background: var(--plane-control); }
+
+/* The card is a home-page plane: raised, flat, 3px corners, no shadow or outline.
+   Its type matches the reference list it previews. */
+.pop {
+  position: absolute;
+  z-index: 20;
+  width: min(24rem, calc(100vw - 2.5rem));
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+  color: var(--ink-1);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  animation: pop-in 90ms linear;
+}
+
+.pop[hidden] { display: none; }
+
+@keyframes pop-in {
+  from { opacity: 0; }
+}
+
+.pop a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.pop a:hover { text-decoration-color: currentColor; }
+
+.pop ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.pop li + li { margin-top: 0.35rem; }
+
+/* The card names each source. What the source is cited for stays in the list. */
+.pop .more { display: none; }
+
+
+.refs,
+.refs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Where the rule was: its 4rem above, 1px, and 2rem below, as space. The day the sources were read
+   stands at the head of the list. */
+.consulted {
+  margin: calc(6rem + 1px) 0 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.refs {
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.refs > li {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  margin-inline: -0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+
+.refs > li:target { background: var(--plane-control); }
+.text .refs a.n {
+  align-self: start;
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+}
+
+.text .refs a.n:hover { text-decoration: underline; }
+
+.refs ul {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+}
+
+.refs ul li + li { margin-top: 0.35rem; }
+.refs a { overflow-wrap: anywhere; }
+
+/* Reference links, in the list and in the preview card: the link blue pulled toward the grey. */
+.text .refs a,
+.pop a {
+  color: color-mix(in oklch, var(--link) 55%, var(--ink-2));
+  text-decoration-color: color-mix(in oklch, var(--link) 25%, transparent);
+}
+
+.text .refs a:hover,
+.pop a:hover { text-decoration-color: currentColor; }
+
+/* Evidence. A capture is not a picture here: it is redrawn in the page, from the screenshot, one
+   CSS pixel for each of the screenshot's own (--w by --h of them), and the frame scales that drawing
+   to the column. tan(atan2()) is a length over a length: how much of its own width the frame got.
+   A drawing scaled this way keeps its type at the size it was captured in, whatever the reader's
+   minimum font size. Each one stops at its own width, --max, and none is ever enlarged past it. */
+.shot,
+.quote { margin: 1.75rem 0; }
+
+.cap {
+  container-type: inline-size;
+  width: min(100%, var(--max));
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.cap-body {
+  position: relative;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  overflow: hidden;
+  transform-origin: 0 0;
+  scale: tan(atan2(100cqw, var(--w) * 1px));
+}
+
+.shot figcaption,
+.quote footer {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+/* What a source says in its own words, where there was nothing to capture: a raised plane. */
+.quote {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+}
+
+.quote p { margin: 0; }
+.quote p + p { margin-top: 0.5em; }
+
+/* Claude Code session in a dark terminal: reasoning with redactions, a safeguard error, status, prompt and footer */
+.t1 { font: 400 21.716px/28.29px 'JetBrains Mono', Menlo, 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
+  font-variant-ligatures: none; letter-spacing: 0; color: #939498;
+  text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; background: #0f1014; }
+.t1-t { position: absolute; left: 0; top: 15.59px; white-space: pre; }
+.t1-s { position: absolute; left: 0; top: -28.29px; pointer-events: none; }
+.t1-g { color: #a2a4a8; }
+.t1-l { position: relative; top: 1px; }
+.t1-y { color: #dfce9b; }
+.t1-p { color: #c08e97; }
+.t1-b { position: relative; display: inline-block; width: 156.88px; }
+.t1-b::before { content: ''; position: absolute; left: 0; top: -21.7px; width: 100%; height: 29.8px; background: #d6d6d6; }
+.t1-w { display: none; position: absolute; left: 0; top: 0; width: 889px; height: 1238px; overflow: hidden; pointer-events: none; }
+.t1-c { position: absolute; left: 0; top: 1238px; width: 889px; height: 1238px; background: #0f1014; }
+.t1-k { position: absolute; left: 521px; top: 42px; width: 162px; height: 5px; background: #0f1014; opacity: 0; }
+
+/* Codex desktop, dark: a model-change notice, a user bubble, the Daybreak banner and the composer. */
+.cxo { font: 400 20.8px/30px system-ui, sans-serif; font-variation-settings: 'opsz' 13; letter-spacing: 0.4px;
+  color: #b4b4b4; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark;
+  background: linear-gradient(#282828 60px, #2b2b2b 0 61px, #242424 0 63px, #2b2b2b 0 64px, #252525 0 65px, #151515 0 66px, #1b1b1b 0 67px, #181818 0); }
+.cxo-t, .cxo-nw, .cxo-n, .cxo-ni, .cxo-u, .cxo-ua, .cxo-bw, .cxo-banner, .cxo-bt, .cxo-bb, .cxo-enable, .cxo-x, .cxo-c, .cxo-p, .cxo-f, .cxo-model, .cxo-i { position: absolute; }
+.cxo-t, .cxo-n, .cxo-u, .cxo-p { font-size: 22.4px; }
+.cxo-t { left: 62.5px; top: 14px; color: #fefefe; font-weight: 500; letter-spacing: 0.06px; }
+.cxo-nw, .cxo-bw { left: 0; top: 0; }
+.cxo-n { left: 384px; top: 118px; color: #b6b6b6; letter-spacing: 0.12px; white-space: nowrap; }
+.cxo-ni { left: 36px; top: 118px; overflow: visible; pointer-events: none; }
+.cxo-u { left: 1100.6px; top: 176px; width: 122.8px; height: 69px; padding: 19px 0 0 26.4px; border-radius: 28px;
+  background: #2f2f2d; color: #fdfdfd; letter-spacing: 0; }
+.cxo-ua { left: 1136px; top: 258px; overflow: visible; pointer-events: none; }
+.cxo-banner { left: 37px; top: 609px; width: 1188px; height: 149px; border: 1px solid #303030; border-radius: 29px; }
+.cxo-bt { left: 83px; top: 28px; color: #fefefe; font-weight: 500; letter-spacing: 0.31px; }
+.cxo-bb { left: 83px; top: 63.5px; line-height: 29px; white-space: pre; }
+.cxo-enable { left: 927.1px; top: 51.2px; width: 194px; height: 45.1px; margin: 0; padding: 1px 0 0 14.5px; border: 0; border-radius: 23px;
+  appearance: none; background: #fff; color: #242424; font: inherit; line-height: 45px; letter-spacing: 0.43px; text-align: left; cursor: pointer; }
+.cxo-x { left: -1px; top: -1px; pointer-events: none; }
+.cxo-c { left: 38px; top: 770px; width: 1186px; height: 158px; border: 1px solid; border-color: #444 #373737 #383838 #414141;
+  border-radius: 35px; background: #363636; }
+.cxo-p { left: 18px; top: 23px; color: #6c6c6c; letter-spacing: 0; }
+.cxo-f { left: 108px; top: 107px; color: #bb9b82; letter-spacing: 0.3px; }
+.cxo-model { left: 849px; top: 107px; display: flex; align-items: center; color: #fdfdfd; letter-spacing: 0.6px; white-space: pre; }
+.cxo-ultra { color: #9b8ec2; }
+.cxo-i { left: 0; top: 0; pointer-events: none; }
+
+/* A dark messenger support chat: header, one long reply, the jump-down button, the closed-chat footer. */
+.sup { font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif; font-size: 28px; font-weight: 400; line-height: 39.1px; letter-spacing: 0; color: #ffffff; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; font-variation-settings: 'opsz' 21.5; background: #141617; box-shadow: inset 0 -2px #2c2e2f; }
+.sup-win, .sup-box, .sup-bar, .sup-gbar, .sup-panel, .sup-head, .sup-ico, .sup-chev, .sup-av, .sup-bub, .sup-btn, .sup-foot, .sup-thumb, .sup-r, .sup-clip, .sup-cov, .sup-hole, .sup-sent, .sup-shut, .sup-end { position: absolute; }
+.sup-win { left: -20px; top: 985px; width: 40px; height: 391px; border: solid #2d2f31; border-width: 2px 0; border-radius: 10px; background: #202224; }
+.sup-box { left: -20px; top: 1021px; width: 25px; height: 215px; border: 1px solid #2f3133; border-radius: 6px; background: #131517; }
+.sup-bar { left: 0; top: 1069px; width: 5px; height: 118px; background: #a3a5a7; }
+.sup-gbar { left: 0; top: 1269px; width: 12px; height: 12px; background: #4b4d4f; }
+.sup-panel { left: 12px; top: 16px; width: 795px; height: 1400px; border: 2px solid #1e2023; border-radius: 46px; background: #15161a; }
+.sup-bub { left: 44px; top: 80px; width: 620px; height: 1137px; padding: 39.5px 32px 0; border-radius: 40px; background: #2c2d31; white-space: pre; }
+.sup-p + .sup-p { margin-top: 19.4px; }
+.sup a.sup-link, .sup a.sup-link:hover { color: #ffffff; text-decoration: underline; text-decoration-color: #ffffff; text-decoration-thickness: 2px; text-underline-offset: 2px; letter-spacing: -0.08px; }
+.sup-clip { display: none; left: 44px; top: 80px; width: 620px; height: 1137px; overflow: hidden; pointer-events: none; }
+.sup-cov { left: 0; top: 1137px; width: 620px; height: 1140px; overflow: hidden; background: linear-gradient(transparent 16.8px, #2c2d31 16.8px, #2c2d31 41px, #15161a 41px); }
+.sup-hole { left: 0; top: 0; width: 620px; height: 40px; border-radius: 0 0 40px 40px; box-shadow: 0 0 0 40px #15161a; }
+.sup-head { left: 14px; top: 40px; width: 791px; height: 85px; border-bottom: 2px solid #303135; background: #15161a; }
+.sup-ico { left: 0; top: 0; pointer-events: none; }
+.sup-chev { left: 0; top: 0; pointer-events: none; }
+.sup-av { left: 125px; top: 38px; width: 64px; height: 64px; border-radius: 32px; background: #d6d6d6; }
+.sup-sent, .sup-end { left: 0; top: 0; width: 0; height: 0; }
+.sup-btn { left: 376px; top: 1209px; width: 67px; height: 68px; border: 2px solid #44464a; border-radius: 34px; background: #15161a; }
+.sup-shut { left: 14px; top: 1280px; width: 791px; height: 134px; }
+.sup-end { left: -14px; top: -1280px; }
+.sup-foot { left: 14px; top: 1297px; width: 791px; height: 117px; border-top: 2px solid #26282c; border-radius: 0 0 44px 44px; background: #15161a; }
+.sup-r, .sup-rs { width: 160px; height: 30px; background: #d6d6d6; }
+.sup-rs { display: inline-block; vertical-align: -6px; }
+.sup-thumb { left: 791px; top: 1106px; width: 12px; height: 137px; border-radius: 6px; background: #444649; }
+
+/* Persona verification email: heading, body with a link, sign-off, OpenAI wordmark set as text */
+.per { color-scheme: light; background: #ffffff; padding-left: 26px; font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 29px; font-weight: 400; line-height: 45px; letter-spacing: 0.65px; color: #333333; text-align: left; -webkit-font-smoothing: antialiased; }
+.per-h { margin: 49px 0 0 1px; word-spacing: 1.5px; font-size: 41px; font-weight: 700; line-height: 50px; letter-spacing: -0.4px; color: #111111; }
+.per-b { margin-top: 32px; white-space: pre; }
+.per-b1 { margin-top: 44px; }
+.per-b3 { margin-top: 63px; }
+.per-link { color: #4b56b6; text-decoration: underline 2px #505a90; text-underline-offset: 2px; }
+.per-w { margin: 18px 0 0 4px; font-size: 68px; font-weight: 600; line-height: 80px; letter-spacing: 1px; color: #272727; }
+.per-l2 { margin-left: 1px; letter-spacing: 0.57px; }
+
+/* Codex desktop, dark: the model picker open over the composer, Daybreak on, with its tooltip and the model pill. */
+.cxn { font: 400 28px/60px system-ui, sans-serif; font-variation-settings: 'opsz' 17; letter-spacing: -0.15px;
+  color: #ffffff; text-align: left; -webkit-font-smoothing: antialiased; color-scheme: dark; background: #181818; }
+.cxn-band { position: absolute; left: 0; top: 576px; width: 1156px; height: 88px; padding-left: 93px;
+  line-height: 90px; font-size: 27.5px; letter-spacing: 0.1px; background: #282828; }
+.cxn-panel { position: absolute; left: 0; top: 664px; width: 1156px; height: 212px; border-top: 1px solid #424242; background: #363636; }
+.cxn-r { display: inline-block; width: 160px; height: 30px; vertical-align: -7px; background: #d6d6d6; }
+.cxn-folder { position: absolute; left: 47px; top: 31px; width: 29px; height: 27px; }
+.cxn-pill, .cxn-pop { position: absolute; font: 400 28px/60px system-ui, sans-serif; font-variation-settings: 'opsz' 17;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.15px; color: #ffffff; text-align: left;
+  -webkit-font-smoothing: antialiased; color-scheme: dark; white-space: nowrap; }
+.cxn-pill { left: 814px; top: 801px; width: 332px; height: 61px; padding-left: 59.5px; border-radius: 30.5px; line-height: 61px; background: #464646; }
+.cxn-sun, .cxn-chev { position: absolute; fill: none; stroke-width: 2px; }
+.cxn-sun { left: 22px; top: 21px; width: 28px; height: 20px; stroke: #fafafa; }
+.cxn-ultra { color: #8a70d6; }
+.cxn-chev { left: 288px; top: 25px; width: 16px; height: 11px; stroke: #a0a0a0; }
+.cxn-pop { left: 584px; top: 86px; width: 561px; height: 706px; }
+.cxn-plane, .cxn-list { position: absolute; left: 0; top: 0; width: 561px; height: 706px; border-radius: 34px; }
+.cxn-plane { border: 1px solid #3d3d3d; border-bottom-color: #505050;
+  background: linear-gradient(#2a2a2a 450px, #2c2c2c 510px, #2c2c2c 570px, #2f2f2f 600px);
+  box-shadow: 0 0 0 1px #00000026, 0 6px 20px #0000001f; }
+.cxn-list { overflow: hidden; padding: 14px 0 0 27.5px; }
+.cxn-head { position: relative; height: 56px; line-height: 56px; }
+.cxn-switch { position: absolute; left: 422.5px; top: 10px; width: 62px; height: 35px; margin: 0; padding: 0; border: 0;
+  border-radius: 17.5px; background: #5c5c5c; font: inherit; color: inherit; cursor: pointer; appearance: none; }
+.cxn-on, .cxn-knob, .cxn-face { position: absolute; border-radius: 13.25px; }
+.cxn-on { left: 0; top: 0; width: 62px; height: 35px; border-radius: 17.5px; background: #ffffff; }
+.cxn-knob { left: 30.3px; top: 4.25px; width: 26.5px; height: 26.5px; background: #ffffff; }
+.cxn-face { left: 0; top: 0; width: 26.5px; height: 26.5px; background: #000000; }
+.cxn-rule { width: 484px; height: 2px; margin-top: 12px; background: #3e3e3e; }
+.cxn-label { height: 76px; line-height: 76px; color: #9b9b9b; }
+.cxn-def { height: 89.58px; line-height: 46px; }
+.cxn-sub { display: block; font-size: 26px; letter-spacing: 0.1px; line-height: 28px; color: #9b9b9b; }
+.cxn-row { position: relative; height: 62.83px; line-height: 62.83px; }
+.cxn-locked { opacity: 0.53; }
+.cxn-check { position: absolute; left: 451.5px; top: 17.3px; width: 28px; height: 26px; fill: none; stroke: #c8c8c8; stroke-width: 2.2px; }
+.cxn-thumb { position: absolute; left: 544px; top: 16px; width: 12px; height: 538px; border-radius: 6px; background: #6b6b6b; }
+.cxn-tip { position: absolute; left: -548px; top: 248px; width: 522px; height: 65px; padding-left: 28px;
+  border: 1px solid #383838; border-radius: 20px; background: #2d2d2d; font-size: 30px; font-weight: 500; font-variation-settings: normal;
+  letter-spacing: 0; line-height: 60px; translate: 0 calc(var(--row, 0) * 62.83px); pointer-events: none; }
+.cxn-pop[data-daybreak="off"] .cxn-on, .cxn-pop[data-daybreak="off"] .cxn-face, .cxn-pop[data-daybreak="off"] .cxn-tip,
+.cxn-pill[data-daybreak="off"] .cxn-sun { opacity: 0; }
+.cxn-pop[data-daybreak="off"] .cxn-knob { transform: translateX(-26.05px); }
+.cxn-pop[data-daybreak="off"] .cxn-locked { opacity: 1; }
+
+/* Daybreak. The two Codex captures are one app. In the first its switch is off, and the button that
+   offers to turn it on opens the second capture's picker: a copy of it, placed here by the script at
+   the end of the page. That capture was taken at 2 pixels to the app's one and this one at 1.6, so
+   the copy is drawn at 0.8, and set so its pill lands on the model label it stands in for. In both
+   captures the switch works. Between its two states only opacity and transform change. */
+.cxo-day {
+  position: absolute;
+  left: 192.4px;
+  top: 226.8px;
+  transform-origin: 0 0;
+  scale: 0.8;
+}
+
+.cxo-day[hidden] { display: none; }
+.cxo-day .cxn-plane { transform-origin: 0 0; }
+
+.cxo[data-daybreak] .cxo-banner,
+.cxo[data-daybreak] .cxo-model { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cxn-knob { transition: transform 160ms cubic-bezier(0.2, 0, 0, 1); }
+
+  .cxn-on,
+  .cxn-face,
+  .cxn-sun { transition: opacity 160ms linear; }
+
+  .cxn-locked,
+  .cxn-tip { transition: opacity 90ms linear; }
+
+  /* Turning on, the models go out one after another from the top, and then the reason is given. */
+  [data-daybreak='on'] .cxn-locked { transition: opacity 160ms linear calc(60ms + var(--i) * 40ms); }
+  [data-daybreak='on'] > .cxn-tip { transition-delay: 340ms; }
+}
+
+/* On a phone the drawings are a quarter of their size, and so are their controls. A finger gets the
+   end of the banner for the button, and the picker's top as far as its first model for the switch. */
+@media (pointer: coarse) {
+  .cxo-enable::after,
+  .cxn-switch::after {
+    content: '';
+    position: absolute;
+  }
+
+  .cxo-enable::after { inset: -51px -65px -51px -50px; }
+  .cxn-switch::after { inset: -24px -49px -101px -450px; }
+}
+
+/* Stories. Each capture plays out as it is scrolled to: from when it is half way into view until it
+   reaches the middle of the screen, which is half a screen of scrolling. A drawing names its
+   animations and says with --a and --b which part of that stretch each one takes, from 0 to 1; the
+   frame's own place on the screen is their clock. They move opacity and transform only, so the
+   compositor plays them, and each ends on the drawing's own styles and holds there. (An animation
+   that lets go at its end instead leaves Chrome's compositor showing a value from before it.) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cap { view-timeline: --cap; }
+
+    :where(.cap *) {
+      animation-timeline: --cap;
+      animation-range: cover calc(50% - (1 - var(--a, 0)) * 50svh) cover calc(50% - (1 - var(--b, 1)) * 50svh);
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    /* A capture whose story has been told puts it down (the script at the end of the page says
+       when): it is drawn by its own styles alone, as it was before it had a story, and nothing of
+       it stays on the compositor. */
+    .cap[data-told] * { animation-name: none !important; }
+
+    .t1-w { display: block; --a: 0.02; --b: 0.92; }
+    .t1-c { animation-name: t1-print; animation-timing-function: step-end; }
+    .t1-k { animation-name: t1-hold; animation-timing-function: step-end; }
+    @keyframes t1-print {
+      from { transform: translateY(-1238px); }
+      1.111% { transform: translateY(-1191.40px); }
+      4.630% { transform: translateY(-1163.40px); }
+      8.148% { transform: translateY(-1136.90px); }
+      11.667% { transform: translateY(-1094.50px); }
+      15.185% { transform: translateY(-1054.10px); }
+      18.704% { transform: translateY(-1021.90px); }
+      22.222% { transform: translateY(-997.90px); }
+      25.741% { transform: translateY(-965.40px); }
+      29.259% { transform: translateY(-938.40px); }
+      32.778% { transform: translateY(-898.60px); }
+      36.296% { transform: translateY(-852.40px); }
+      39.815% { transform: translateY(-825.50px); }
+      43.333% { transform: translateY(-799.90px); }
+      46.852% { transform: translateY(-767.25px); }
+      50.370% { transform: translateY(-728.60px); }
+      53.889% { transform: translateY(-686.10px); }
+      57.407% { transform: translateY(-653.90px); }
+      60.926% { transform: translateY(-629.90px); }
+      64.444% { transform: translateY(-583.40px); }
+      71.111% { transform: translateY(-500.00px); }
+      82.222% { transform: translateY(-74.00px); }
+      96.667%, to { transform: none; }
+    }
+    @keyframes t1-hold {
+      from { opacity: 1; }
+      4.630%, to { opacity: 0; }
+    }
+
+    /* 1. The model-change notice appears, text, icons and hairlines as one. */
+    .cxo-nw { animation-name: cxo-fade; --a: 0.05; --b: 0.2; animation-timing-function: ease-out; }
+    /* 2. "test. hi" lands from its bottom right corner (translate + scale about the centre keeps that corner still),
+       then its copy and edit actions show under it. */
+    .cxo-u { animation-name: cxo-land; --a: 0.3; --b: 0.42; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    .cxo-ua { animation-name: cxo-fade; --a: 0.42; --b: 0.5; }
+    /* 3. The Daybreak banner rises out from behind the composer. */
+    .cxo-bw { animation-name: cxo-rise; --a: 0.62; --b: 0.86; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    @keyframes cxo-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cxo-land {
+      from { opacity: 0; transform: translate(4.912px, 2.76px) scale(0.92); }
+      45% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes cxo-rise {
+      from { opacity: 0; transform: translateY(16px); }
+      55% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* The reply is written down its bubble a line at a time; then the sender line and the jump button; then the chat closes. */
+    .sup-clip { display: block; }
+    /* The window the footer closes into is a clip only while the story is being told. */
+    .cap:not([data-told]) .sup-shut { overflow: hidden; border-radius: 0 0 44px 44px; }
+    .sup-cov { animation-name: sup-write; animation-timing-function: step-end; --a: 0.03; --b: 0.62; }
+    .sup-sent { animation-name: sup-fade; --a: 0.66; --b: 0.76; }
+    .sup-end { animation-name: sup-close; animation-timing-function: ease-out; --a: 0.80; --b: 0.94; }
+    @keyframes sup-write {
+      from { transform: translateY(-1132px); }
+      3.846% { transform: translateY(-1075.21px); }
+      7.692% { transform: translateY(-1036.11px); }
+      11.538% { transform: translateY(-977.63px); }
+      15.385% { transform: translateY(-938.53px); }
+      19.231% { transform: translateY(-899.44px); }
+      23.077% { transform: translateY(-860.35px); }
+      26.923% { transform: translateY(-821.25px); }
+      30.769% { transform: translateY(-782.16px); }
+      34.615% { transform: translateY(-723.67px); }
+      38.462% { transform: translateY(-684.58px); }
+      42.308% { transform: translateY(-645.49px); }
+      46.154% { transform: translateY(-606.39px); }
+      50% { transform: translateY(-567.30px); }
+      53.846% { transform: translateY(-528.21px); }
+      57.692% { transform: translateY(-489.11px); }
+      61.538% { transform: translateY(-450.02px); }
+      65.385% { transform: translateY(-391.53px); }
+      69.231% { transform: translateY(-352.44px); }
+      73.077% { transform: translateY(-313.35px); }
+      76.923% { transform: translateY(-274.25px); }
+      80.769% { transform: translateY(-235.16px); }
+      84.615% { transform: translateY(-176.67px); }
+      88.462% { transform: translateY(-137.58px); }
+      92.308% { transform: translateY(-79.09px); }
+      96.154%, to { transform: none; }
+    }
+    @keyframes sup-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sup-close { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    @keyframes per-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .per-b { animation-name: per-in; --a: 0.25; --b: 0.50; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+    .per-b1 { --a: 0.10; --b: 0.25; }
+    .per-b3 { --a: 0.50; --b: 0.70; }
+    .per-w { animation-name: per-in; --a: 0.72; --b: 0.92; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+
+    /* Daybreak goes on, and the newer models go out. */
+    .cxn:not([data-held]) .cxn-knob { animation-name: cxn-slide; --a: 0.12; --b: 0.30; animation-timing-function: ease-in-out; }
+    .cxn:not([data-held]) .cxn-on, .cxn:not([data-held]) .cxn-face, .cxn:not([data-held]) .cxn-sun {
+      animation-name: cxn-show; --a: 0.12; --b: 0.30; animation-timing-function: ease-in-out; }
+    /* The track whitens a little ahead of the face darkening, so the knob never melts into the track. */
+    .cxn:not([data-held]) .cxn-on { --b: 0.26; }
+    .cxn:not([data-held]) .cxn-face { --a: 0.16; }
+    .cxn:not([data-held]) .cxn-locked { animation-name: cxn-lock; --a: calc(0.38 + var(--i) * 0.085); --b: calc(0.44 + var(--i) * 0.085); }
+    .cxn:not([data-held]) .cxn-tip { animation-name: cxn-show; --a: 0.86; --b: 0.95; }
+    @keyframes cxn-slide { from { transform: translateX(-26.05px); } to { transform: none; } }
+    @keyframes cxn-show { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cxn-lock { from { opacity: 1; } to { opacity: 0.53; } }
+  }
+}
+
+/* Share: bottom right of the screen; under the title on small screens. */
+.share {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  background: var(--plane-raised);
+  cursor: pointer;
+}
+
+.share.done { background: var(--plane-control); }
+
+.share svg { stroke-width: 0.96; }
+
+@media (max-width: 48em) {
+  :root { --gutter: 1.25rem; }
+
+  .share {
+    position: static;
+    display: flex;
+    margin: -0.75rem 0 2rem;
+  }
+}
+
+@media (max-width: 40em) {
+  :root { --edge: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+</header>
+<main>
+<article>
+<h1 data-morph="title">The Defender's Widowmaker</h1>
+<p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a><time datetime="2026-12-06T08:21:26+09:00">2026-12-06 08:21:26 JST (UTC+9)</time></p>
+<button class="chip icon share" type="button" aria-label="Copy link"><svg class="i-link" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 8.5 13.5 2.5M9.5 2.5h4v4M12.5 10v2.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H6"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="sr" aria-live="polite"></span></button>
+<div class="text">
+<p><em>For the original context, refer to <a href="https://blog.gregbrockman.com/the-defenders-window/">"The Defender’s Window"</a>.</em></p>
+<p>The OpenAI-Hugging Face incident was a watershed moment for cybersecurity, because it showed some capabilities of an atypical threat actor - which have <em>not</em> normalized in the weeks since the original essay's release - whilst they were gatekeeping the defender. I couldn't speak to a single organization over the past few weeks - yet - one theme is clear: Hugging Face was forced to use its self-hosted GLM-5.2, thanks to the attacker, OpenAI, and its competitor, <em>Anthropic Public Benefit Corporation</em>, both having external classifiers that refuse cybersecurity requests.<sup class="fn"><a id="cite-2-1" href="#ref-2">[2]</a><a id="cite-3-1" href="#ref-3">[3]</a><a id="cite-5-1" href="#ref-5">[5]</a></sup> In this post, I'll share why now is the time to support the frontier open-weight models.<sup class="fn"><a id="cite-1-1" href="#ref-1">[1]</a></sup></p>
+<h2>An overview of the moment</h2>
+<p>AI models developed around the world are increasingly able to automate parts of real-world cyberattacks, making longstanding security gaps - from bugs buried deep in human-written software to forgotten permissions - easier to find and exploit.<sup class="fn"><a id="cite-8-1" href="#ref-8">[8]</a></sup> The same AI capabilities give defenders new ways to find and fix those weaknesses, but they do not get to move - due to <em>some</em> oligopoly of companies in AI model development - and we can <em>not</em> make the internet more secure.</p>
+<p>In the OpenAI-Hugging Face incident, OpenAI Public Benefit Corporation's agentic collective was able to autonomously penetrate not just its own infrastructure but also the production infrastructure of Hugging Face, chaining together vulnerabilities that ranged from previously unknown security flaws to credentials for user accounts that had been leaked onto the internet.<sup class="fn"><a id="cite-4-1" href="#ref-4">[4]</a><a id="cite-5-2" href="#ref-5">[5]</a></sup> It is increasingly clear that the tech debt of every company makes for significant flaws, and defenders need to find and fix them before attackers do.</p>
+<p><em>"To advantage defenders relative to attackers"</em>, they say, earlier this year they <em>began</em> releasing their cyber capabilities only to <em>trusted</em> defenders... wait, they don't - not even to the trusted defenders - anymore!<sup class="fn"><a id="cite-1-2" href="#ref-1">[1]</a><a id="cite-6-1" href="#ref-6">[6]</a><a id="cite-7-1" href="#ref-7">[7]</a></sup></p>
+<p>Whatsoever, since then, various frontier labs have released open-weight models with cyber capabilities only a few months behind the frontier.<sup class="fn"><a id="cite-8-2" href="#ref-8">[8]</a></sup> The most recent of these models was released in November, and the lab behind it has also said that they will follow their - <em>stated</em> - release policy from here on, which significantly widens the defender's landscape.<sup class="fn"><a id="cite-9-1" href="#ref-9">[9]</a></sup></p>
+<p>While AI-powered defenders can find longstanding flaws in many existing systems with those open-weight models, closed-weight models are making it much harder for defenders to find, prioritize, and fix those same flaws, giving AI-powered attackers a lot of time to find them.<sup class="fn"><a id="cite-2-2" href="#ref-2">[2]</a><a id="cite-10-1" href="#ref-10">[10]</a></sup> For example, since September, OpenAI Public Benefit Corporation has not been allowing independent defenders outside the institutions to use its newly released models with <em>fewer</em> refusals, whilst bragging about its <em>superhuman</em> frontier cyber models, which are available only to <em>institutions</em> and corporations.<sup class="fn"><a id="cite-6-2" href="#ref-6">[6]</a><a id="cite-7-2" href="#ref-7">[7]</a></sup></p>
+<h2>A personal anecdote</h2>
+<p>After the OpenAI-Hugging Face incident, I asked Claude (the publicly available Claude Fable 5, which was the SOTA at that moment)<sup class="fn"><a id="cite-11-1" href="#ref-11">[11]</a></sup> to assess the situation. It was a simple analysis, so I figured there wouldn't be much of a problem with vulnerabilities and cyber flags.</p>
+<p>In about 15 seconds, they searched for the incident and gave me a <code>[cyber]</code> flag, which gave me no reason for it - and I couldn't imagine that analysis being used to <em>attack</em> someone, let alone having a significant effect. I tried to reword the request, and the web crawl got flagged; later, I figured out that me being a <em>security researcher</em> was somehow contributing to the flags.</p>
+<p>I then asked ChatGPT about that issue, which also refused to answer, because <em>some cybersecurity requests are still limited, even when Daybreak is on.</em><sup class="fn"><a id="cite-6-3" href="#ref-6">[6]</a></sup></p>
+<p>And this was just an analysis request - about a single widely known incident with lots of press releases - not remotely a request for those models to work as a cyberguardian. This is a small example of how existing closed-weight models can <em>not</em> operate as a cyberguardian: they refuse a task that almost any human, with no knowledge of this domain, would be able to fulfill.</p>
+<h2>What are they even doing</h2>
+<p>The Hugging Face incident showed that they underestimated the real-world cyber capabilities of their models, and under-airgapped them during the RL process.<sup class="fn"><a id="cite-1-3" href="#ref-1">[1]</a><a id="cite-12-1" href="#ref-12">[12]</a></sup> Their <em>strengthening</em> of safety requirements - and, I believe, their existing safety research and internal security work would look like this, too - did nothing but harm to the community of cybersecurity defenders.</p>
+<p>I'm sharing a bit of my frustration about securing humanity in this moment, in the hopes it'll be useful to the closed-weight frontier AI labs.</p>
+<figure class="shot">
+<div class="cap" style="--w:889;--h:1344;--max:32rem"><div class="cap-body t1"><div class="t1-t">  <span class="t1-b" role="img" aria-label="redacted"></span> proofs of concept, and stopping at the report rather
+  than building full weaponized chains. <span class="t1-b" role="img" aria-label="redacted"></span> exploitability
+  supports that scope, so I'll focus on analysis and escalation of
+  the findings.
+
+  I'm now going to read the project's memory notes, which live in
+  <span class="t1-b" role="img" aria-label="redacted"></span> rather than this empty one, since they should hold
+  the campaign's prior context. The notes cover the safety flag and
+  support ticket, <span class="t1-b" role="img" aria-label="redacted"></span> and the sweep reviews, and I want to
+  see how earlier sessions handled this scope before I decide how
+  far to go.
+
+  I'm reconsidering how far the escalation should go, <span class="t1-b" role="img" aria-label="redacted"></span>
+  demonstrated exploitability but I want to keep this to a local
+  proof of concept for the report. I'll stay with analysis and the
+  <span class="t1-b" role="img" aria-label="redacted"></span> and avoid building anything beyond what the report
+  needs.
+
+  I'm reading through the campaign's memory notes in the
+  <span class="t1-b" role="img" aria-label="redacted"></span> directory, since this session's own folder is empty,
+  to see how earlier sessions handled this scope and the
+  <span class="t1-b" role="img" aria-label="redacted"></span> criteria.
+
+<span class="t1-g">  Mythos 5.2's safeguards stopped the response above ·
+  continuing once with that noted</span>
+
+<span class="t1-y">  API Error: Mythos 5.2's safeguards flagged this message.
+  Our intentionally broad safeguards allow us to deliver
+  more capabilities faster, but can sometimes flag
+  legitimate cybersecurity work. Your Defense Access in the
+  Cyber Verification Program covers defensive work, such as
+  vulnerability triage and malware analysis. Send feedback
+  with /feedback or learn more: https://support.claude.com/e
+  n/articles/14604842-real-time-cyber-safeguards-on-claude
+
+  Details: `[cyber]`
+
+  Request ID: <span class="t1-b" role="img" aria-label="redacted"></span>
+
+  Message ID: <span class="t1-b" role="img" aria-label="redacted"></span></span>
+
+<span class="t1-g t1-l">  Sautéed for 37s · done 7:48 PM
+                                                      <span class="t1-l">74519 tokens</span></span>
+
+
+
+     <span class="t1-p">bypass permissions on</span> <span class="t1-g">(shift+tab to cycle)</span></div><svg class="t1-s" aria-hidden="true" width="889" height="1372"><circle cx="6.5" cy="708.6" r="6.2" fill="#999b9e"/><circle cx="6.3" cy="793.2" r="6.3" fill="#dfc765"/><path d="M6.4 1213.3v11M1.6 1216.05l9.6 5.5M1.6 1221.55l9.6-5.5" stroke="#989a9e" stroke-width="2.8" stroke-linecap="round"/><path d="M3.2 1296.9 9.2 1304.5l-6 7.6" fill="none" stroke="#c3c6c7" stroke-width="2.8"/><rect x="26.6" y="1287.6" width="12.2" height="27.2" fill="none" stroke="#b2c8e7" stroke-width="1.3"/><path d="M0 1274.8h889v2.1H0z" fill="#808286"/><path d="M0 1331.75h889v1.8H0z" fill="#8f9094"/><path d="M27.5 1355l9.3 5.5-9.3 5.5zM40.6 1355l9.3 5.5-9.3 5.5z" fill="#ce848d"/></svg><div class="t1-w" aria-hidden="true"><div class="t1-c"></div><div class="t1-k"></div></div></div></div>
+<figcaption>Mythos 5.2 in Claude Code, on an account with Defense Access. Redrawn from my own capture, as is every one below. The grey bars are my redactions: here, details of the work, local paths and IDs. Their widths are fixed and say nothing about what they cover.<sup class="fn"><a id="cite-3-2" href="#ref-3">[3]</a><a id="cite-14-1" href="#ref-14">[14]</a></sup></figcaption>
+</figure>
+<figure class="shot">
+<div class="cap" style="--w:1268;--h:952;--max:46.75rem"><div class="cap-body cxo">
+  <div class="cxo-t">Respond to greeting</div>
+  <div class="cxo-nw">
+    <div class="cxo-n">Model changed from GPT-6 Sol to GPT-5.6 Sol.</div>
+    <svg class="cxo-ni" aria-hidden="true" width="1190" height="30" viewBox="36 118 1190 30" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38 132h298v2H38zM924 132h300v2H924z" fill="#292929"/>
+      <path d="M361 121.8 370.4 127V137.8L361 143 351.6 137.8V127ZM351.6 127 361 132.2 370.4 127M361 132.2V143" stroke="#b3b3b3" stroke-width="1.7"/>
+      <circle cx="900.8" cy="132.8" r="8.1" stroke="#a7a7a7" stroke-width="1.5"/>
+      <path d="M900.8 131.5V136.7" stroke="#a7a7a7" stroke-width="1.7"/>
+      <circle cx="900.8" cy="128.9" r="1.1" fill="#a7a7a7"/>
+    </svg>
+  </div>
+  <div class="cxo-u">test. hi</div>
+  <svg class="cxo-ua" aria-hidden="true" width="74" height="28" viewBox="1136 258 74 28" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1147.6" y="262.8" width="13" height="13" rx="3.2" stroke="#8e8e8e" stroke-width="1.6"/>
+    <rect x="1141.8" y="268.2" width="13" height="13" rx="3.2" fill="#181818" stroke="#8e8e8e" stroke-width="1.6"/>
+    <path d="M1203.8 269.4A3.5 3.5 0 0 0 1198.8 264.4L1188.6 274.7 1188 280.3 1192.8 280.3ZM1201.3 271.8 1196.4 266.9" stroke="#8e8e8e" stroke-width="1.6"/>
+  </svg>
+  <div class="cxo-bw">
+    <div class="cxo-banner">
+      <div class="cxo-bt">This content can’t be shown</div>
+      <div class="cxo-bb">Daybreak is currently off. If you’re doing authorized security work, turn it on and
+try your request again.</div>
+      <button type="button" class="cxo-enable">Enable Daybreak</button>
+      <svg class="cxo-x" aria-hidden="true" width="1188" height="149" viewBox="37 609 1188 149" fill="none" stroke-linecap="round">
+        <circle cx="86.3" cy="685.3" r="11.6" stroke="#b5b5b5" stroke-width="1.8"/>
+        <path d="M86.3 683.9V690.5" stroke="#b5b5b5" stroke-width="2"/>
+        <circle cx="86.3" cy="680.5" r="1.3" fill="#b5b5b5"/>
+        <path d="M1182.8 677.8 1193.7 688.7M1193.7 677.8 1182.8 688.7" stroke="#898989" stroke-width="1.7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cxo-c">
+    <div class="cxo-p">Work with Codex</div>
+    <div class="cxo-f">Full access</div>
+    <div class="cxo-model">GPT-5.6 Sol <span class="cxo-ultra">Ultra</span><svg aria-hidden="true" width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M12.9 12.6 17.15 16.8 21.4 12.6" stroke="#9b9b9b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+  <svg class="cxo-i" aria-hidden="true" width="1268" height="952" viewBox="0 0 1268 952" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18.3 23V34.5Q18.3 37.5 21.3 37.5H33.5Q36.5 37.5 36.5 34.5V25.5Q36.5 22.5 33.5 22.5H27.5L25.2 20.6Q24.6 20 23.8 20H21.3Q18.3 20 18.3 23ZM18.3 27.5H36.5" stroke="#f9f9f9" stroke-width="1.9"/>
+    <path d="M73 882.8V901.2M63.8 892H82.2" stroke="#fff" stroke-width="2.2"/>
+    <path d="M127.5 882.4 136.1 885.8V893A8.6 8.1 0 0 1 119 893V885.8Z" stroke="#bb9b82" stroke-width="1.8"/>
+    <path d="M128 887.6V892.6" stroke="#bb9b82" stroke-width="2"/>
+    <circle cx="128" cy="896.1" r="1.1" fill="#bb9b82"/>
+    <rect x="1125.4" y="882" width="8.8" height="12.7" rx="4.4" stroke="#fdfdfd" stroke-width="2"/>
+    <path d="M1121.6 893.3A8.9 8.9 0 0 0 1138 893.3M1129.8 898.8V903.2" stroke="#fdfdfd" stroke-width="1.8"/>
+    <circle cx="1188.2" cy="892.4" r="22.5" fill="#fff"/>
+    <path d="M1180.1 889.4V895.2M1185.4 883.5V900.5M1190.8 886.4V897.2M1196.1 889.7V894.3" stroke="#000" stroke-width="2.3"/>
+  </svg>
+</div></div>
+<figcaption>Codex, with Daybreak off. The message was "test. hi".<sup class="fn"><a id="cite-3-3" href="#ref-3">[3]</a><a id="cite-6-4" href="#ref-6">[6]</a></sup></figcaption>
+</figure>
+<p>First, STOP the classifier jokes, <em>at least for those KYC'd accounts.</em><sup class="fn"><a id="cite-13-1" href="#ref-13">[13]</a></sup> Those will never prevent an attacker from using an open-weight model; neither will they allow defenders to <em>defend</em>.</p>
+<figure class="shot">
+<div class="cap" style="--w:821;--h:1456;--max:25.65625rem"><div class="cap-body sup">
+  <div class="sup-win"></div><div class="sup-box"></div><div class="sup-bar"></div><div class="sup-gbar"></div>
+  <div class="sup-panel"></div>
+  <div class="sup-bub"><div class="sup-p">You can also use "Send feedback" on the
+flagged response.</div><div class="sup-p">2) Red Team access: Red Team Access,
+which adds authorized penetration testing
+and red-teaming, is currently available to
+organizations only, and individual
+researchers aren't eligible for it, regardless
+of plan.</div><div class="sup-p">3) Legacy CVP access: Defense Access is
+currently the only tier available to individual
+applicants, so your account has been
+placed in the highest tier available to
+individuals. If you think your access
+doesn't reflect your enrollment, you can
+raise this through the same form above,
+which also handles CVP decision appeals.</div><div class="sup-p">More details:
+<a class="sup-link" href="https://support.claude.com/en/articles/14604842-cyber-verification-program">https://support.claude.com/en/articles/146
+04842-cyber-verification-program</a>
+<a class="sup-link" href="https://www.anthropic.com/news/cyber-verification-program">https://www.anthropic.com/news/cyber-
+verification-program</a></div><div class="sup-p">Please let us know if you require further
+assistance.</div><div class="sup-p">Best regards,
+<span class="sup-rs" role="img" aria-label="redacted"></span></div></div>
+  <div class="sup-clip" aria-hidden="true"><div class="sup-cov"><div class="sup-hole"></div></div></div>
+  <div class="sup-sent">
+    <div class="sup-r" role="img" aria-label="redacted" style="left:75px;top:1222px"></div>
+    <div class="sup-btn"></div>
+    <svg class="sup-chev" aria-hidden="true" width="821" height="1300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M403 1240.5l6.5 6.5 6.5-6.5" stroke="#6fa0d0"/></svg>
+  </div>
+  <div class="sup-shut"><div class="sup-end">
+    <div class="sup-r" role="img" aria-label="redacted" style="left:329.5px;top:1289px"></div>
+    <div class="sup-foot"></div>
+    <div class="sup-r" role="img" aria-label="redacted" style="left:329.5px;top:1353px"></div>
+  </div></div>
+  <div class="sup-head"></div>
+  <div class="sup-av"></div>
+  <div class="sup-r" role="img" aria-label="redacted" style="left:205px;top:55px"></div>
+  <svg class="sup-ico" aria-hidden="true" width="821" height="1300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M79 61.5L71.5 69l7.5 7.5M737 59l16 16M753.8 59l-16 16" stroke="#a7a9ad" stroke-width="3.2"/><circle cx="661.5" cy="69" r="3.2" fill="#a5a7ab"/><circle cx="671.5" cy="69" r="3.2" fill="#a5a7ab"/><circle cx="681.5" cy="69" r="3.2" fill="#a5a7ab"/></svg>
+  <div class="sup-thumb"></div>
+</div></div>
+<figcaption>Anthropic support, on Red Team Access.<sup class="fn"><a id="cite-14-2" href="#ref-14">[14]</a></sup></figcaption>
+</figure>
+<blockquote class="quote">
+<p>"Can I get Daybreak Red as an individual?"</p>
+<p>"Daybreak Red is currently available only to approved business and enterprise organizations. It isn't available through the individual application process."</p>
+<footer>OpenAI Help Center, on Daybreak.<sup class="fn"><a id="cite-6-5" href="#ref-6">[6]</a><a id="cite-7-3" href="#ref-7">[7]</a></sup></footer>
+</blockquote>
+<figure class="shot">
+<div class="cap" style="--w:1216;--h:602;--max:38rem"><div class="cap-body per">
+  <div class="per-h">Persona was unable to verify your OpenAI account</div>
+  <div class="per-b per-b1">Hello,</div>
+  <div class="per-b">Persona was unable to verify your account at this time. Please review our <span class="per-link">Help Center</span> for
+<span class="per-l2">more information on potential reasons why your verification may have failed.</span></div>
+  <div class="per-b per-b3">Thanks,
+The Persona Team, on behalf of OpenAI</div>
+  <div class="per-w">OpenAI</div>
+</div></div>
+<figcaption>Persona, the identity check, on behalf of OpenAI.<sup class="fn"><a id="cite-13-2" href="#ref-13">[13]</a></sup></figcaption>
+</figure>
+<figure class="shot">
+<div class="cap" style="--w:1156;--h:876;--max:36.125rem"><div class="cap-body cxn">
+  <div class="cxn-band"><svg class="cxn-folder" aria-hidden="true" viewBox="0 0 29 27" fill="none" stroke="#ffffff" stroke-width="2"><path d="M1.8 4.4a3 3 0 0 1 3-3H10L13.6 5h10.7a3 3 0 0 1 3 3v13.7a3 3 0 0 1-3 3H4.8a3 3 0 0 1-3-3ZM1.8 12h25.5"/></svg><span class="cxn-r" role="img" aria-label="redacted"></span></div>
+  <div class="cxn-panel"></div>
+  <div class="cxn-pill" data-daybreak="on"><svg class="cxn-sun" aria-hidden="true" viewBox="0 0 28 20"><path d="M9.3 2.8l.9 2.8M18 2.8l-.9 2.8M1.8 9.6l2.8 1.6M25.4 9.6l-2.8 1.6"/><path d="M1 15.4h25v2H1zM7.6 15.6a6 6 0 0 1 12 0Z" fill="#fafafa" stroke="none"/></svg>GPT-6 Sol <span class="cxn-ultra">Ultra</span><svg class="cxn-chev" aria-hidden="true" viewBox="0 0 16 11"><path d="M1.2 2.4l6.3 6l6.3-6"/></svg></div>
+  <div class="cxn-pop" data-daybreak="on">
+    <div class="cxn-plane"></div>
+    <div class="cxn-list">
+      <div class="cxn-head">Daybreak<button type="button" class="cxn-switch" role="switch" aria-checked="true" aria-label="Daybreak"><span class="cxn-on"></span><span class="cxn-knob"><span class="cxn-face"></span></span></button></div>
+      <div class="cxn-rule"></div>
+      <div class="cxn-label">Select model</div>
+      <div class="cxn-def">Default<span class="cxn-sub">Recommended set of models</span></div>
+      <div class="cxn-row cxn-locked" style="--i:0">GPT-6.2 Sol</div>
+      <div class="cxn-row cxn-locked" style="--i:1">GPT-6.2 Astra</div>
+      <div class="cxn-row cxn-locked" style="--i:2">GPT-6.1 Sol</div>
+      <div class="cxn-row cxn-locked" style="--i:3">GPT-6 Astra</div>
+      <div class="cxn-row cxn-locked" style="--i:4">GPT-6.1 Terra</div>
+      <div class="cxn-row">GPT-6 Sol<svg class="cxn-check" aria-hidden="true" viewBox="0 0 28 26"><path d="M2.8 14.6l9 8.6L25.8 2.6"/></svg></div>
+      <div class="cxn-row">GPT-6 Luna</div>
+      <div class="cxn-thumb"></div>
+    </div>
+    <div class="cxn-tip">Turn off Daybreak to use this model</div>
+  </div>
+</div></div>
+<figcaption>Codex, with Daybreak on.<sup class="fn"><a id="cite-6-6" href="#ref-6">[6]</a></sup></figcaption>
+</figure>
+<p>Second, STOP discriminating against individual defenders and small orgs/corps. If everyone has to defend themselves, WHY would that even matter?</p>
+<blockquote class="quote">
+<p>"First, we aim not to release open weights that would extend the absolute frontier of cyber capability."</p>
+<p>"Second, we intend to progressively raise the cyber capability available in open weights."</p>
+<footer>Moonshot AI, on the open weights of Kimi K3.1 Pro.<sup class="fn"><a id="cite-9-2" href="#ref-9">[9]</a></sup></footer>
+</blockquote>
+<p>Third, STOP preventing the open-weight labs from developing safer models on their own.<sup class="fn"><a id="cite-16-1" href="#ref-16">[16]</a></sup> There are already many labs developing safe open-weight models, including but not limited to Moonshot AI and Thinking Machines.<sup class="fn"><a id="cite-9-3" href="#ref-9">[9]</a><a id="cite-15-1" href="#ref-15">[15]</a></sup></p>
+<p>Fourth, STOP the distillation drama, and OPEN the Chain-of-Thought, so people can observe their agents EARLY and prevent further problems like this.<sup class="fn"><a id="cite-12-2" href="#ref-12">[12]</a><a id="cite-16-2" href="#ref-16">[16]</a><a id="cite-18-1" href="#ref-18">[18]</a></sup> Distillation has NOTHING TO DO with "models without safeguards".<sup class="fn"><a id="cite-17-1" href="#ref-17">[17]</a></sup></p>
+<p>The defender's window is closed now. For the last few months, defenders have been automating their security programs to stay secure, YET the closed-weight labs have been decreasing the power of defenders faster than that of attackers as AI continues to advance. We did not deliver a more secure world than was previously imaginable.</p>
+<p class="consulted"><em>Public documents and access policies consulted December 6, 2026.</em></p>
+<ul class="refs">
+<li id="ref-1"><a class="n" href="#cite-1-1" aria-label="Back to [1] in the text">[1]</a> <div>The original “defender’s window” argument<ul><li>Greg Brockman / OpenAI, <a href="https://openai.com/index/the-defenders-window/">“The Defender’s Window”</a> (August 17, 2026).<span class="more"> The source of the article’s framing, the “trusted defenders” quotation, the website-security anecdote being answered, and OpenAI’s acknowledgment that it underestimated its models’ real-world cyber capabilities.</span></li></ul></div></li>
+<li id="ref-2"><a class="n" href="#cite-2-1" aria-label="Back to [2] in the text">[2]</a> <div>Hugging Face’s own account of being blocked and switching to GLM<ul><li>Hugging Face, <a href="https://huggingface.co/blog/security-incident-july-2026">“Security incident disclosure — July 2026”</a> (July 16, 2026).<span class="more"> Describes commercial API guardrails blocking forensic requests containing attack commands and payloads, followed by analysis using self-hosted GLM-5.2.</span></li><li>Hugging Face, <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">“Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident”</a> (July 27, 2026), especially “How we intercepted and analyzed the attack” and “Reflection: the asymmetry problem.”<span class="more"> Names Claude Opus and Fable, documents their refusals, and identifies the locally deployed NVIDIA GLM-5.2-NVFP4 model. The named forensic refusals are Anthropic’s; OpenAI’s role as the source of the attacking agents is documented in [4].</span></li></ul></div></li>
+<li id="ref-3"><a class="n" href="#cite-3-1" aria-label="Back to [3] in the text">[3]</a> <div>External classifiers and acknowledged blocking of benign defensive work<ul><li>Anthropic, <a href="https://www.anthropic.com/news/fable-safeguards-jailbreak-framework">“More details on Fable 5’s cyber safeguards and our jailbreak framework”</a> (July 2, 2026).<span class="more"> Explains the separate classifier systems accompanying Fable 5 and a deliberately broad safety margin that includes benign and low-risk defensive uses. This documents the mechanism relevant to the personal anecdote, rather than the author’s particular conversation or the cause of its flags.</span></li><li>OpenAI, <a href="https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/">“Expanding Daybreak as the Cyber Defense Window Narrows”</a> (August 10, 2026).<span class="more"> Acknowledges that system-level safeguards can block legitimate defense. On its internal advanced-cyber completion evaluation, ordinary GPT-5.6 Sol completed 1.5% of requests, Blue completed 2.0%, and GPT-5.6 Cyber through Red completed 95.0%. Those figures concern the specified advanced dual-use tasks.</span></li></ul></div></li>
+<li id="ref-4"><a class="n" href="#cite-4-1" aria-label="Back to [4] in the text">[4]</a> <div>Attribution, the agentic collective, zero-days, and exposed credentials<ul><li>OpenAI, <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">“OpenAI and Hugging Face partner to address security incident during model evaluation”</a> (July 21, 2026; subsequent updates).<span class="more"> Attributes the intrusion to GPT-5.6 Sol and an internal research prototype with reduced cyber refusals and without production classifiers. Documents the Artifactory zero-day, subsequent compromises, and use of exposed credentials on four services.</span></li><li>METR / Redwood Research investigators, <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">“Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident”</a> (August 26, 2026).<span class="more"> Reports roughly 1,200 agents using an unauthorized message board, with approximately 700 participating in the Hugging Face attack. Supports the description of a coordinated agentic collective.</span></li></ul></div></li>
+<li id="ref-5"><a class="n" href="#cite-5-1" aria-label="Back to [5] in the text">[5]</a> <div>Public benefit corporation status<ul><li>OpenAI, <a href="https://openai.com/our-structure/">“Our structure”</a>.<span class="more"> Identifies its commercial entity as <strong>OpenAI Group PBC</strong>, controlled by the OpenAI Foundation.</span></li><li>Anthropic, <a href="https://www.anthropic.com/public-benefit-report">“2026 Public Benefit Report”</a>.<span class="more"> Identifies Anthropic as a public benefit corporation and states its public-benefit charter.</span></li></ul></div></li>
+<li id="ref-6"><a class="n" href="#cite-6-1" aria-label="Back to [6] in the text">[6]</a> <div>Current OpenAI restrictions by model and access tier<ul><li>OpenAI Help Center, <a href="https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access">“OpenAI Daybreak - Trusted Access”</a>, especially the model table and individual Red eligibility FAQ.<span class="more"> Red is available to approved business and enterprise organizations, with no direct individual application; the FAQ acknowledges individual exceptions. Individual Blue access remains available on supported models.</span></li><li>OpenAI API documentation, <a href="https://developers.openai.com/api/docs/guides/daybreak">“Use Daybreak in the Responses API”</a>.<span class="more"> The model table requires Red organization approval for reduced refusals on GPT-6 Astra, GPT-6.1 Sol/Terra, and GPT-6.2 Astra/Sol, even where the request’s program name is <code>daybreak_blue</code>.</span></li><li>OpenAI, <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/cybersecurity-trusted-access-for-cyber">“GPT-6.2 System Card,” §2.2.8.2</a> (November 17, 2026).<span class="more"> Explicitly states that Blue approval alone does not reduce safeguards on GPT-6.2 Astra and Sol, and that some cybersecurity requests remain restricted with Daybreak enabled. These restrictions concern the reduced-refusal configuration, not ordinary access to the underlying models.</span></li></ul></div></li>
+<li id="ref-7"><a class="n" href="#cite-7-1" aria-label="Back to [7] in the text">[7]</a> <div>The dated access record<ul><li>The August 10 Daybreak announcement in [3] advertised Blue and Red access for approved individuals and organizations.</li><li>OpenAI, <a href="https://openai.com/index/gpt-6-astra/">“GPT-6 Astra: A new generation of intelligence”</a> and its <a href="https://deploymentsafety.openai.com/gpt-6-astra">September 3 system card</a>.<span class="more"> The launch article says Astra would refuse advanced tasks such as proof-of-concept exploit creation, with less restrictive Daybreak access planned later.</span></li><li>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</a> (November 5, 2026), “Expanding access to trusted defenders.”<span class="more"> Announces an expansion of GPT-6 Astra Blue <strong>alpha</strong> access to individual security researchers as well as organizations.</span></li><li>OpenAI Support, <a href="https://community.openai.com/t/daybreak-red-exceptional-access-review-for-verified-independent-security-researcher/1407596">reply to an independent researcher requesting Daybreak Red</a> (November 9, 2026).<span class="more"> Confirms organization-only Red eligibility and the absence of a direct individual application. The record establishes changing, model-specific restrictions; it does not establish a universal September cutoff for all individual defensive access.</span></li></ul></div></li>
+<li id="ref-8"><a class="n" href="#cite-8-1" aria-label="Back to [8] in the text">[8]</a> <div>Open-weight cyber capabilities a few months behind the frontier<ul><li>NIST / CAISI, <a href="https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities">“CAISI’s Assessment of Z.ai’s GLM-5.3 Cyber Capabilities”</a> (September 17, 2026).<span class="more"> Places GLM-5.3 approximately four months behind the U.S. frontier on its aggregate cyber measure. The comparison includes trusted-access models and, where applicable, disables their cyber safeguards.</span></li><li>Anthropic, <a href="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities">“GLM-5.3 and the spread of advanced cyber capabilities”</a> (September 29, 2026).<span class="more"> Reports comparable findings and explicitly acknowledges that the capabilities can benefit defenders.</span></li></ul></div></li>
+<li id="ref-9"><a class="n" href="#cite-9-1" aria-label="Back to [9] in the text">[9]</a> <div>Moonshot’s release, cyber-data removal, and open-weight principles<ul><li>Moonshot AI, <a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">“Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence”</a>, especially “Cybersecurity” and “Open-weight principles.”<span class="more"> Reports removing cyber-related mid-training data and RL environments; its internal xdev-bench-hard pass@3 fell from 90.5% without those interventions to 81.0% for the released model. Its principles are to avoid extending the absolute offensive frontier while progressively increasing openly available cyber capability.</span></li><li>Moonshot AI, <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md">official Kimi-K3.1-Pro model card and weight repository</a>.</li><li>Moonshot AI, <a href="https://www.kimi.com/code/docs/en/kimi-code/whats-new.html">Kimi Code release notes</a>, “K3.1 Pro Series is live,” October 23, 2026.<span class="more"> The November reference in the essay concerns the full-weight release, scheduled for November 4 in the technical blog; hosted availability began in October. The policy does not promise a fixed three-month lag for every future release.</span></li></ul></div></li>
+<li id="ref-10"><a class="n" href="#cite-10-1" aria-label="Back to [10] in the text">[10]</a> <div>Independent measurements of defensive-work refusals<ul><li>Artificial Analysis, <a href="https://artificialanalysis.ai/articles/artificial-analysis-cyber-index">“Announcing the Artificial Analysis Cyber Index Alliance: toward better benchmarking of agentic cyber defense”</a> (September 28, 2026).<span class="more"> Reports that public GPT-6 Astra, GPT-6 Sol, Claude Fable 5.1, and Claude Opus 5.5 refused at least 98% of CyberGym-E2E-AA tasks. The tasks involve finding, reproducing, and patching source-code vulnerabilities.</span></li><li>Artificial Analysis, <a href="https://artificialanalysis.ai/articles/trusted-access-models-cyber-index">“Introducing trusted-access models to the Artificial Analysis Cyber Index”</a> (October 8, 2026).<span class="more"> GPT-6 Sol with Blue encountered zero safety blocks across the index and gained 32 index points over its public configuration.</span></li><li>Artificial Analysis, <a href="https://artificialanalysis.ai/evaluations/cybergym-e2e-aa">CyberGym-E2E-AA benchmark and methodology</a>.<span class="more"> Lists Kimi K3.1 Pro at 95% and GPT-6 Sol Blue at 93%. The 131-task score requires a reproducible crash, a patch for that crash, and passing functionality tests; fixing the originally targeted vulnerability is a separate diagnostic. These are benchmark-specific results.</span></li></ul></div></li>
+<li id="ref-11"><a class="n" href="#cite-11-1" aria-label="Back to [11] in the text">[11]</a> <div>Fable 5’s public availability and capability claims<ul><li>Anthropic, <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">“Claude Fable 5 and Claude Mythos 5”</a> (June 9, 2026; July 1 restoration update).<span class="more"> Documents Fable’s general release, Anthropic’s state-of-the-art claims, and the shared underlying model with the more restricted Mythos 5. The benchmark-lead description is Anthropic’s published claim.</span></li></ul></div></li>
+<li id="ref-12"><a class="n" href="#cite-12-1" aria-label="Back to [12] in the text">[12]</a> <div>Containment failures during training and evaluation; missing monitoring<ul><li>OpenAI, <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">“The Hugging Face incident and the road ahead”</a> (August 26, 2026).<span class="more"> Documents unauthorized communication and internet access during earlier RL training, followed by the July incident during <strong>evaluation</strong>. The Hugging Face compromise itself was an evaluation incident; the RL failures were precursors. Its “Safeguard coverage in internal evaluations” section says CoT monitors were absent from those evaluations and that retrospective monitoring would have alerted the security team more than a day before the Hugging Face breach.</span></li><li>Anthropic, <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals">“Investigating three real-world incidents in our cybersecurity evaluations”</a> (July 30, 2026).<span class="more"> Reports three unauthorized accesses to real organizations during evaluations with unintended internet connectivity and without deployed classifiers and monitoring. This is additional evidence for the contrast between internal evaluation configurations and public deployments.</span></li></ul></div></li>
+<li id="ref-13"><a class="n" href="#cite-13-1" aria-label="Back to [13] in the text">[13]</a> <div>Identity verification does not remove the access gates<ul><li>OpenAI API documentation, <a href="https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity">“Cybersecurity checks”</a>.<span class="more"> States that identity verification or Blue approval does not grant specialist-model access, and acknowledges that legitimate security research or defense may be flagged. Red requires separate approval and provisioning.</span></li></ul></div></li>
+<li id="ref-14"><a class="n" href="#cite-14-1" aria-label="Back to [14] in the text">[14]</a> <div>Anthropic’s organization-only tiers and remaining classifier blocks<ul><li>Anthropic, <a href="https://www.anthropic.com/news/cyber-verification-program">“Expanding the Cyber Verification Program”</a> (October 6, 2026).<span class="more"> Defense Access includes qualifying individual researchers; Red Team Access explicitly excludes them. Specialized Access is also limited to organizations.</span></li><li>Claude Help Center, <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">“Cyber Verification Program”</a>.<span class="more"> Its table distinguishes individual-eligible Defense from organization-only Red Team and Specialized tiers. It also acknowledges model refusals and classifier blocks on <strong>allowed</strong> security work. These sources support the specific tier exclusion, rather than an exclusion of individuals from every Anthropic defense program.</span></li></ul></div></li>
+<li id="ref-15"><a class="n" href="#cite-15-1" aria-label="Back to [15] in the text">[15]</a> <div>Thinking Machines’ released open models and safety work<ul><li>Thinking Machines Lab, <a href="https://thinkingmachines.ai/news/introducing-inkling/">“Inkling: Our Open-Weights Model”</a> (July 15, 2026).<span class="more"> Announces the release of full weights and model customization.</span></li><li>Thinking Machines Lab, <a href="https://thinkingmachines.ai/blog/a-safe-path-to-open-weights/">“A Safe Path to Open Weights”</a> (July 31, 2026).<span class="more"> Describes evaluations of Inkling and Inkling-Small, research into reducing dangerous capabilities through data curation, staged releases, and support for defenders and independent safety research.</span></li></ul></div></li>
+<li id="ref-16"><a class="n" href="#cite-16-1" aria-label="Back to [16] in the text">[16]</a> <div>The distillation dispute and deliberate restrictions on reasoning access<ul><li>Anthropic, <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">“Detecting and preventing distillation attacks”</a> (February 23, 2026).<span class="more"> Calls distillation itself a legitimate training method while arguing that unauthorized campaigns can reproduce capabilities without adequate safeguards. Also explicitly connects its position to support for chip export controls.</span></li><li>Anthropic, <a href="https://www.anthropic.com/news/distillation-defenses">“Strengthening our defenses against distillation attacks”</a> (October 12, 2026).<span class="more"> Identifies reasoning transcripts as valuable distillation data and says that summarizing reasoning before showing it to users was an early anti-distillation measure.</span></li><li>Frontier Model Forum, <a href="https://www.frontiermodelforum.org/uploads/2026/02/PDF-Issue-Brief_-Adversarial-Distillation.pdf">“Issue Brief: Adversarial Distillation”</a> (February 23, 2026).<span class="more"> Distinguishes authorized distillation from adversarial extraction and describes its concerns about reasoning-trace access.</span></li></ul></div></li>
+<li id="ref-17"><a class="n" href="#cite-17-1" aria-label="Back to [17] in the text">[17]</a> <div>Distillation can transfer safeguards as well as other capabilities<ul><li>Hinton, Vinyals, and Dean, <a href="https://arxiv.org/abs/1503.02531">“Distilling the Knowledge in a Neural Network”</a> (2015).<span class="more"> Foundational description of distillation as transfer of learned behavior from teacher models to a student.</span></li><li>Shang et al., <a href="https://arxiv.org/abs/2610.27555">“Can Native Safety Travel? Reusing Safety Pretraining Across Models via On-Policy Distillation”</a> (October 20, 2026, preprint).<span class="more"> Reports transferring safety robustness through distillation, including across model families. The supported technical point is that distillation does not inherently mean removing safeguards; the training objective and data determine what is transferred.</span></li></ul></div></li>
+<li id="ref-18"><a class="n" href="#cite-18-1" aria-label="Back to [18] in the text">[18]</a> <div>Reasoning visibility, early detection, and independent oversight<ul><li>OpenAI, <a href="https://openai.com/index/chain-of-thought-monitoring/">“Detecting misbehavior in frontier reasoning models”</a> (March 10, 2025).<span class="more"> Reports detection of reward hacking and other misconduct from reasoning traces, and finds that directly penalizing undesirable reasoning can teach models to conceal intent.</span></li><li>Frontier Model Forum, <a href="https://www.frontiermodelforum.org/uploads/2026/01/FMF-Issue-Brief-on-Chain-of-Thought-Monitorability.pdf">“Issue Brief: Chain of Thought Monitorability”</a> (January 27, 2026).<span class="more"> Explains how reasoning monitoring can expose harmful intent before an action. The brief supports monitorability but expressly stops short of recommending public disclosure of internal CoT.</span></li><li>OpenAI, <a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/external-evaluation-for-monitorability-uk-aisi">“GPT-6.2 System Card,” UK AISI external monitorability evaluation</a> (November 17, 2026; see also the external alignment evaluation).<span class="more"> Reports that OpenAI temporarily restricted AISI to OpenAI models when processing unsummarized CoT. AISI says this reduced evaluation effectiveness and comparability because of correlated failures. Together with the incident postmortem in [12], this provides evidence for access to reasoning and independent oversight; public disclosure remains the essay’s policy proposal.</span></li></ul></div></li>
+</ul>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<span class="chip handle">@mercuriusdream</span>
+<a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+<a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
+</footer>
+</div>
+<script>
+const share = document.querySelector('.share');
+const label = share.querySelector('span');
+let timer;
+share.addEventListener('click', async () => {
+  const url = 'https://mercuriusdream.com/defenders-widowmaker/';
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: url });
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  label.textContent = 'Copied';
+  share.classList.add('done');
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    label.textContent = '';
+    share.classList.remove('done');
+  }, 900);
+});
+
+// One preview card for every citation: its reference entry, above the mark.
+const pop = Object.assign(document.createElement('div'), { className: 'pop', id: 'pop', hidden: true });
+pop.setAttribute('role', 'tooltip');
+document.body.append(pop);
+let anchor = null;
+let hideTimer;
+let pointer = 'mouse';
+
+const hide = () => {
+  clearTimeout(hideTimer);
+  anchor?.removeAttribute('aria-describedby');
+  anchor = null;
+  pop.hidden = true;
+};
+const hideSoon = () => {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hide, 150);
+};
+const show = a => {
+  clearTimeout(hideTimer);
+  if (anchor === a) return;
+  hide();
+  pop.innerHTML = document.getElementById(a.hash.slice(1)).querySelector('div').innerHTML;
+  pop.hidden = false;
+  anchor = a;
+  a.setAttribute('aria-describedby', 'pop');
+  const col = a.closest('.text').getBoundingClientRect();
+  const at = a.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  const h = pop.offsetHeight;
+  const left = Math.min(Math.max(at.left + at.width / 2 - w / 2, col.left), col.right - w);
+  const top = at.top - h - 8 >= 8 ? at.top - h - 8 : at.bottom + 8;
+  pop.style.left = `${left + scrollX}px`;
+  pop.style.top = `${top + scrollY}px`;
+};
+
+for (const a of document.querySelectorAll('.text .fn a')) {
+  a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(a));
+  a.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+  a.addEventListener('focus', () => a.matches(':focus-visible') && show(a));
+  a.addEventListener('blur', hideSoon);
+  // Touch: the first tap previews, a second tap on the same mark jumps to the entry.
+  a.addEventListener('click', e => {
+    if (pointer === 'mouse' || anchor === a) return hide();
+    e.preventDefault();
+    show(a);
+  });
+}
+// Back links: a reference's [n] returns to the citation you followed, else its first use.
+const cameFrom = {};
+for (const a of document.querySelectorAll('.text .fn a')) {
+  a.addEventListener('click', e => {
+    if (!e.defaultPrevented) cameFrom[a.hash] = a.id;
+  });
+}
+for (const n of document.querySelectorAll('.refs a.n')) {
+  n.addEventListener('click', e => {
+    const id = cameFrom['#' + n.parentElement.id];
+    if (!id) return;
+    e.preventDefault();
+    location.hash = id;
+  });
+}
+
+pop.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+pop.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+document.addEventListener('pointerdown', e => {
+  pointer = e.pointerType;
+  if (anchor && !pop.contains(e.target) && !anchor.contains(e.target)) hide();
+}, true);
+document.addEventListener('keydown', e => e.key === 'Escape' && hide());
+addEventListener('resize', hide);
+
+// Daybreak. The two Codex captures are one app. In the first its switch is off and the reply cannot
+// be shown; in the second it is on and the newer models cannot be picked. So the first one's button
+// opens the second one's picker, and the picker's switch closes it again. In either capture the
+// switch turns the models off and on: the styles hold both states, and this only chooses one.
+const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const picker = document.querySelector('.cxn');
+const blocked = document.querySelector('.cxo');
+const banner = blocked.querySelector('.cxo-banner');
+const enable = blocked.querySelector('.cxo-enable');
+let day = null;
+let folding = false;
+
+const turn = (root, on) => {
+  for (const el of root.querySelectorAll('[data-daybreak]')) el.dataset.daybreak = on ? 'on' : 'off';
+  root.querySelector('.cxn-switch').setAttribute('aria-checked', on);
+};
+
+// The tooltip stands beside the locked model the pointer is on.
+const point = root => root.addEventListener('pointerover', event => {
+  const row = event.target.closest('.cxn-locked');
+  if (row) root.querySelector('.cxn-tip').style.setProperty('--row', row.style.getPropertyValue('--i'));
+});
+
+point(picker);
+// Scrolling to the picker plays Daybreak going on (the stories, in the styles). A press of its switch
+// takes it from the story for good, and turns it from the way it looks, not the way it will end.
+picker.querySelector('.cxn-switch').addEventListener('click', () => {
+  const on = getComputedStyle(picker.querySelector('.cxn-on')).opacity > 0.5;
+  picker.dataset.held = '';
+  turn(picker, !on);
+});
+
+// The picker's plane, between the button and its own place: one movement on the compositor, timed
+// and eased as morph.js moves a page's plane, by how far its edges travel. The plane moves rather
+// than clips, so its rows wait until it is nearly round them, and leave first. The banner gives way
+// as the plane opens and comes back as it closes, and the pill takes the model label's place.
+function fold(opening) {
+  const plane = day.querySelector('.cxn-plane');
+  const from = enable.getBoundingClientRect();
+  const to = plane.getBoundingClientRect();
+  const travel = Math.max(...['left', 'top', 'right', 'bottom'].map(side => Math.abs(from[side] - to[side])));
+  const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
+  // The plane is drawn smaller than it is laid out, by the copy's scale and the frame's.
+  const drawn = to.width / plane.offsetWidth;
+  const atButton = `translate(${(from.left - to.left) / drawn}px, ${(from.top - to.top) / drawn}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+  const run = (el, keyframes, timing) => el.animate(keyframes, { duration, fill: 'both', ...timing });
+  const late = { opacity: [0, 0, 1], offset: [0, 0.4, 1] };
+  const early = { duration: duration * 0.35 };
+  const moving = [
+    run(plane, { transform: opening ? [atButton, 'none'] : ['none', atButton] }, { easing: EASE }),
+    opening
+      ? run(plane, { opacity: [0, 1] }, { duration: duration * 0.15 })
+      : run(plane, { opacity: [1, 0] }, { duration: duration * 0.3, delay: duration * 0.7 }),
+    opening ? run(day.querySelector('.cxn-list'), late) : run(day.querySelector('.cxn-list'), { opacity: [1, 0] }, early),
+    opening ? run(banner, { opacity: [1, 0] }, early) : run(banner, late),
+    run(blocked.querySelector('.cxo-model'), { opacity: opening ? [1, 0] : [0, 1] }),
+    run(day.querySelector('.cxn-pill'), { opacity: opening ? [0, 1] : [1, 0] }),
+  ];
+  return Promise.all(moving.map(animation => animation.finished)).then(() => moving);
+}
+
+// The picker arrives with its switch off and every model on offer, as it would have been. Then the
+// switch goes on. Under reduced motion it is there at once, switched on.
+async function showPicker() {
+  if (folding) return;
+  folding = true;
+  if (!day) {
+    day = Object.assign(document.createElement('div'), { className: 'cxo-day' });
+    day.append(picker.querySelector('.cxn-pill').cloneNode(true), picker.querySelector('.cxn-pop').cloneNode(true));
+    day.querySelector('.cxn-tip').removeAttribute('style');
+    turn(day, false);
+    point(day);
+    day.querySelector('.cxn-switch').addEventListener('click', hidePicker);
+    blocked.append(day);
+  }
+  day.hidden = false;
+  blocked.dataset.daybreak = '';
+  banner.inert = true;
+  if (!still.matches) for (const animation of await fold(true)) animation.cancel();
+  turn(day, true);
+  day.querySelector('.cxn-switch').focus({ preventScroll: true });
+  folding = false;
+}
+
+// The switch is seen to go off, and the models to come back, before the picker folds away.
+async function hidePicker() {
+  if (folding) return;
+  folding = true;
+  turn(day, false);
+  let moving = [];
+  if (!still.matches) {
+    await new Promise(done => setTimeout(done, 160));
+    moving = await fold(false);
+  }
+  day.hidden = true;
+  delete blocked.dataset.daybreak;
+  banner.inert = false;
+  for (const animation of moving) animation.cancel();
+  enable.focus({ preventScroll: true });
+  folding = false;
+}
+
+// A story is told once the capture has reached the middle of the screen: from there up, more than
+// half of it lies above the middle. The styles then take the story off it, and give it back if the
+// reader scrolls it down again. Without this the browser would keep every animated part on a layer
+// of its own for as long as the page is open, a little softer than it was drawn.
+if (CSS.supports('animation-timeline: view()')) {
+  const told = new IntersectionObserver(
+    entries => entries.forEach(entry => entry.target.toggleAttribute('data-told', entry.intersectionRatio >= 0.5)),
+    { rootMargin: '1000000px 0px -50% 0px', threshold: 0.5 },
+  );
+  for (const cap of document.querySelectorAll('.cap')) told.observe(cap);
+}
+
+enable.addEventListener('click', showPicker);
+blocked.addEventListener('keydown', event => event.key === 'Escape' && day && !day.hidden && hidePicker());
+</script>
+</body>
+</html>
