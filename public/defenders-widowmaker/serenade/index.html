@@ -44,18 +44,22 @@
   --plane-raised: light-dark(oklch(0.995 0.002 250), oklch(0.245 0.005 250));
   --plane-control: light-dark(oklch(0.9 0.005 250), oklch(0.3 0.006 250));
   --plane-control-hover: light-dark(oklch(0.865 0.006 250), oklch(0.355 0.006 250));
+  --plane-control-active: light-dark(oklch(0.85 0.006 250), oklch(0.395 0.007 250));
   --ink-1: light-dark(oklch(0.24 0.01 250), oklch(0.95 0.004 250));
   --ink-2: light-dark(oklch(0.42 0.01 250), oklch(0.78 0.006 250));
-  --ink-rule: light-dark(oklch(0.62 0.01 250), oklch(0.5 0.01 250));
   --link: light-dark(oklch(0.5 0.17 255), oklch(0.79 0.11 255));
   --focus: light-dark(oklch(0.55 0.18 255), oklch(0.74 0.13 255));
   --font: 'Zalando Sans', system-ui, -apple-system, sans-serif;
   --serif: 'Iowan Old Style', Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-  --edge: clamp(2rem, 11vw, 12rem);
-  --gutter: 2rem;
   --control: 2.75rem;
   --inset: 1rem;
   --radius: 0.1875rem;
+  /* The player's measures: the column of cards, the margin round the screen, the gap between planes
+     (the home page's, between its buttons), and the seam that joins two planes into one control. */
+  --side: clamp(min(20rem, 45vw), 26vw, 26rem);
+  --pad: 1rem;
+  --gap: 0.5rem;
+  --seam: 2px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -72,7 +76,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.page { max-width: 100rem; margin: 0 auto; }
+/* The page is the player. The film fills the screen beside the film in words, a column of cards that
+   scrolls by itself: on the left, or under the film where the screen is taller than it is wide.
+   Nothing on it is drawn with a line. Its parts are planes, told apart by their colour, as the home
+   page's are. */
+.page {
+  display: grid;
+  grid-template: 'top film' auto 'notes film' 1fr / var(--side) minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  min-width: 320px;
+  /* No wider than the column and the largest film the height allows, so on a very wide screen the
+     film stays by its cards and the spare width falls outside both. */
+  width: min(100%, var(--side) + (100svh - 2 * var(--pad) - var(--control) - var(--gap)) * 16 / 9 + var(--pad));
+  margin-inline: auto;
+}
 
 ::selection { background: color-mix(in oklch, var(--link) 24%, transparent); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -98,25 +116,32 @@ body {
 .icon { justify-content: center; width: var(--control); padding: 0; }
 .chip.icon svg { width: 1.25rem; height: 1.25rem; }
 
-.top { display: flex; justify-content: space-between; padding: 1.5rem calc(var(--edge) - var(--inset)) 0; }
-.top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+/* The way back and the film's other form, over its cards: their planes hang outside the cards' ink,
+   as the cards' own do. */
+.top { grid-area: top; display: flex; justify-content: space-between; padding: 1.5rem var(--pad) var(--pad); }
 /* The film's other form, the essay: a raised plane, as the home page's buttons are, at the far end
    from the way back. Its page opens out of this plane. */
 .form { background: var(--plane-raised); }
 
-main { padding-inline: var(--gutter); }
-
 /* The film: a 1920 by 1080 stage, authored in its own pixels and scaled to the frame, as the essay's
-   captures are. It is as wide as the page lets it be while its whole height stays on the screen. */
-.film { margin-top: 1.25rem; }
+   captures are. The frame is as large as its pane lets it be, with its controls under it. */
+.film {
+  --frame-w: min(100cqw, (100cqh - var(--control) - var(--gap)) * 16 / 9);
+  grid-area: film;
+  container-type: size;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--gap);
+  min-height: 0;
+  padding: var(--pad) var(--pad) var(--pad) 0;
+}
 
 .frame {
   position: relative;
   container-type: inline-size;
-  width: min(100%, calc((100svh - 8.5rem) * 16 / 9));
-  min-width: min(100%, 20rem);
+  width: var(--frame-w);
   aspect-ratio: 16 / 9;
-  margin: 0 auto;
   overflow: hidden;
   border-radius: var(--radius);
   background: #0d0e11;
@@ -140,7 +165,7 @@ main { padding-inline: var(--gutter); }
 }
 .press:focus-visible { outline-offset: -4px; }
 
-.poster { display: grid; justify-items: center; gap: 0.9em; padding: 1em; font-size: clamp(0.8rem, 2.4cqw, 2.1rem); line-height: 1.15; }
+.poster { display: grid; justify-items: center; gap: 0.9em; padding: 1em; font-size: clamp(min(0.8rem, 3.5cqw), 2.4cqw, 2.1rem); line-height: 1.15; }
 .poster b { font-weight: 400; font-size: 2.4em; letter-spacing: -0.02em; text-wrap: balance; }
 .poster span { color: #a4a8b0; }
 .mark { display: grid; place-items: center; width: 3.2em; height: 3.2em; border-radius: 50%; background: #f2f3f5; }
@@ -152,15 +177,82 @@ main { padding-inline: var(--gutter); }
 .frame:not([data-state='new']) .poster > span:last-child,
 .frame:is([data-state='playing'], [data-state='loading'], [data-state='ended']) .poster { display: none; }
 
-.controls { display: flex; align-items: center; gap: 0.5rem; width: min(100%, calc((100svh - 8.5rem) * 16 / 9)); margin: 0.5rem auto 0; }
-.controls input { flex: 1; min-width: 0; height: var(--control); margin: 0; accent-color: var(--ink-1); }
-.controls output { min-width: 6.2em; color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; text-align: end; }
+/* Its controls: the button and the position, two planes joined by a seam, as the home page joins a
+   work's two forms. The position is a plane that fills with the film, on the film's own clock, with
+   the time on it; the slider over it is there to be pressed and dragged, and draws nothing. */
+.controls { display: flex; gap: var(--seam); width: var(--frame-w); }
+.toggle { flex: none; background: var(--plane-raised); }
 .controls .i-pause, .frame[data-state='playing'] ~ .controls .i-play { display: none; }
 .frame[data-state='playing'] ~ .controls .i-pause { display: block; }
 .controls svg { fill: currentColor; stroke: none; }
 
-article { max-width: 46.75rem; margin: 0 auto; }
+.scrub {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+  transition: background-color 50ms linear;
+}
+.scrub:hover { background: var(--plane-control); }
+.scrub:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.scrub input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+/* The thumb is a pixel wide, so a press lands on the time under it. */
+.scrub input::-webkit-slider-thumb { width: 1px; height: var(--control); -webkit-appearance: none; appearance: none; }
+.scrub input::-moz-range-thumb { width: 1px; height: var(--control); border: 0; }
+.scrub output {
+  position: absolute;
+  inset: 0 var(--inset) 0 auto;
+  display: flex;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
 
+/* The position's plane fills from the left over the whole film. It moves on the compositor, held to
+   the music with the stage, and a whole pixel of the screen at a time (--px, set by the script to
+   its width in those pixels), so between moves there is nothing to draw. */
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--plane-control-hover);
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  animation: run steps(var(--px, 1200)) 77s both;
+}
+@keyframes run { to { transform: none; } }
+
+/* The film in words: its title, what it is, then a card for each line as it appears, in order, and a
+   card for the music. The cards are raised planes on the page's, as the home page's buttons are, and
+   hang outside the ink line. A card plays the film from its line, and while the line is on, the card
+   is a step darker: it changes once, when the line comes on, and is not drawn again until it goes. */
+.notes {
+  grid-area: notes;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--pad);
+  padding: 0 calc(var(--pad) + var(--inset)) 0;
+  scrollbar-color: var(--plane-control) transparent;
+  scrollbar-width: thin;
+  /* The cards pass under the edges of the column, and thin out there rather than stopping on a line. */
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent);
+}
+
+/* Headings: these two rules reach the stage's too, which set their own sizes over them. */
 h1 {
   margin: clamp(2rem, 7vh, 4rem) 0 0;
   font-size: clamp(1.8rem, 3.4vw, 3.1rem);
@@ -172,27 +264,78 @@ h1 {
 
 h2 { margin: 2.75rem 0 0.9rem; font-size: 1.5rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; }
 
-.byline { display: flex; align-items: center; gap: 0.75rem; margin: 0.9rem 0 1.7rem; }
+.notes h1 {
+  margin: var(--pad) 0 0;
+  font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+}
+
+.notes h2 {
+  margin: 2rem 0 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.byline { display: flex; align-items: center; gap: 0.75rem; margin: 0.8rem 0 1.4rem; }
 .byline a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-1);
   font: 400 0.875rem/1 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif; text-decoration: none; }
 .byline img { width: 1.5rem; height: 1.5rem; }
 
-.text { font-size: 1rem; line-height: 1.65; }
+.text { font-size: 0.9375rem; line-height: 1.6; }
 p { margin: 0 0 1.15em; text-wrap: pretty; }
 .text a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent); }
 .text a:hover { text-decoration-color: currentColor; }
+.intro { margin: 0; }
 
-/* The film, in words: every line as it appears, when, and where it was said. */
-.lines { margin: 0; padding: 0; list-style: none; }
-.lines li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0 0.75rem; padding: 0.7rem 0; border-top: 1px solid color-mix(in oklch, var(--ink-rule) 35%, transparent); }
-.lines time { color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; line-height: 1.89; }
+.lines { display: grid; gap: var(--gap); margin: 0 calc(var(--inset) * -1); padding: 0; list-style: none; }
+
+.cue,
+.music {
+  padding: 0.7rem var(--inset) 0.85rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+  line-height: 1.55;
+}
+.cue { cursor: pointer; transition: background-color 50ms linear; }
+.cue:hover { background: var(--plane-control); }
+.cue[aria-current] { background: var(--plane-control-active); }
+.music { margin: 0 calc(var(--inset) * -1); }
+.music p { margin: 0; }
+
+/* The time a card's line comes on. It is the card's button, for the keyboard; the card takes its
+   focus ring. */
+.seek {
+  display: block;
+  margin: 0 0 0.2rem;
+  padding: 0;
+  border: 0;
+  color: var(--ink-2);
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.seek:focus-visible { outline: none; }
+.cue:has(.seek:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cue[aria-current] .seek { color: var(--ink-1); }
 .lines q { quotes: none; }
-.lines small { display: block; color: var(--ink-2); font-size: 0.875rem; }
+.lines small { display: block; margin-top: 0.35rem; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; }
 
-.site-footer { display: flex; flex-wrap: wrap; align-items: center; margin-top: clamp(5rem, 12vw, 9rem); padding: 0 calc(var(--edge) - var(--inset)) 1.5rem; }
+.site-footer { display: flex; margin: 2rem calc(var(--inset) * -1) 0; padding-bottom: var(--pad); }
 .handle { color: var(--ink-2); cursor: default; }
 .handle:hover { background: none; }
+
+/* Taller than it is wide: the film runs across the screen, edge to edge, and its cards scroll under
+   it. */
+@media (max-aspect-ratio: 1/1) {
+  .page { grid-template: 'top' auto 'film' auto 'notes' 1fr / minmax(0, 1fr); width: auto; }
+  .top { padding-block: var(--pad) var(--gap); }
+  .film { --frame-w: 100%; container-type: normal; padding: 0 0 var(--gap); }
+  .frame { border-radius: 0; }
+  .controls { padding-inline: var(--pad); }
+}
 
 /* Stage. Everything on it is placed in time by one clock, in seconds from the first note: a scene is
    on between --in and --out, a line arrives at --t, and a capture plays its story (the one it plays
@@ -687,8 +830,9 @@ mark { margin: 0 -2px; padding: 0 2px; color: inherit; background: linear-gradie
 
 /* For the render: the frame alone, at the film's own size. */
 [data-render] body { overflow: hidden; background: #0d0e11; }
-[data-render] .top, [data-render] article, [data-render] .site-footer, [data-render] .controls, [data-render] .press { display: none; }
-[data-render] main, [data-render] .film { margin: 0; padding: 0; }
+[data-render] .top, [data-render] .notes, [data-render] .controls, [data-render] .press { display: none; }
+/* Its pane is no container here, so the frame is placed on the screen, not in the pane. */
+[data-render] .film { container-type: normal; padding: 0; }
 [data-render] .frame { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 0; }
 </style>
 </head>
@@ -698,8 +842,7 @@ mark { margin: 0 -2px; padding: 0 2px; color: inherit; background: linear-gradie
 <a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
 <a class="chip form" href="/defenders-widowmaker/" data-morph-row aria-label="The Defender's Widowmaker, Essay">Essay</a>
 </header>
-<main>
-<div class="film">
+<main class="film">
 <div class="frame" data-state="new">
 <div class="stage" aria-hidden="true" inert>
 <section class="scene card" style="--in:0;--out:2.29">
@@ -1046,48 +1189,48 @@ The Persona Team, on behalf of OpenAI</div>
 </div>
 <div class="controls">
 <button class="chip icon toggle" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
-<input type="range" min="0" max="77" step="0.01" value="0" aria-label="Position in the film">
-<output>0:00 / 1:17</output>
+<div class="scrub"><span class="fill"></span><input type="range" min="0" max="77" step="0.01" value="0" aria-label="Position in the film"><output>0:00 / 1:17</output></div>
 </div>
 <audio preload="metadata" src="serenade.m4a"></audio>
-</div>
+</main>
+<aside class="notes" aria-label="The film, in words">
 <article>
 <h1>Eine kleine Defendermusik</h1>
 <p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a></p>
 <div class="text">
-<p><a href="/defenders-widowmaker/">The Defender’s Widowmaker</a>, in 77 seconds, to the last minute of the first movement of Mozart’s Serenade No. 13. Every line in it is quoted from where it was published, and is listed below with its source. The screens are the essay’s: redrawn from my own captures, with my redactions. The three launch posts are redrawn from their pages as published, and the yellow marker is mine.</p>
+<p class="intro"><a href="/defenders-widowmaker/">The Defender’s Widowmaker</a>, in 77 seconds, to the last minute of the first movement of Mozart’s Serenade No. 13. Every line in it is quoted from where it was published, and is listed below with its source. The screens are the essay’s: redrawn from my own captures, with my redactions. The three launch posts are redrawn from their pages as published, and the yellow marker is mine.</p>
 <h2>The lines, in order</h2>
 <ol class="lines">
-<li><time>0:00</time><div><q>“The defender’s window is open now.”</q><small>Greg Brockman, OpenAI, <a href="https://openai.com/index/the-defenders-window/">“The Defender’s Window”</a>, August 17, 2026.</small></div></li>
-<li><time>0:02</time><div><q>“Give your security team an agent.”</q><small>The same.</small></div></li>
-<li><time>0:04</time><div>The top of OpenAI’s post <q>“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</q>, then its third paragraph, with this marked: <q>“948 privilege escalation exploits in Linux and identify 81 previously unknown high-severity vulnerabilities in Firefox”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">the post of that name</a>, November 5, 2026.</small></div></li>
-<li><time>0:08</time><div>The top of Anthropic’s post <q>“Claude Fable 5.2 and Mythos 5.2”</q>, then its paragraph under “Cybersecurity”, with this marked: <q>“Claude Mythos 5.2 is our most capable model for cybersecurity engineering.”</q> Then, in the same paragraph: <q>“(note that Claude Fable 5.2’s safeguards will block most cybersecurity-related tasks)”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
-<li><time>0:14</time><div>Mythos 5.2 in Claude Code, on an account with Defense Access, with Anthropic’s line pinned over it. An answer about the scope of a report streams, and is stopped: <q>“API Error: Mythos 5.2's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work.”</q><small>My capture, as in <a href="/defenders-widowmaker/">the essay</a>.</small></div></li>
-<li><time>0:24</time><div><q>“Guardrails on Opus tripped every time we tried to analyze the attack logs.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">“Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident”</a>, July 27, 2026. A caption in “How we intercepted and analyzed the attack”.</small></div></li>
-<li><time>0:27</time><div>The top of OpenAI’s post introducing GPT-6.2 Astra and Sol, then two places in it. Under “Cybersecurity capabilities”, marked: <q>“mark another significant jump in cyber capabilities”</q> Then a heading: <q>“Giving cyber defenders an edge”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, November 17, 2026.</small></div></li>
-<li><time>0:31</time><div>Codex, with Daybreak off, with that heading pinned over it. I send “test. hi”. The answer: <q>“This content can’t be shown. Daybreak is currently off. If you’re doing authorized security work, turn it on and try your request again.”</q><small>My capture.</small></div></li>
-<li><time>0:37</time><div>Anthropic support: <q>“Red Team Access, which adds authorized penetration testing and red-teaming, is currently available to organizations only, and individual researchers aren't eligible for it, regardless of plan.”</q><small>My capture.</small></div></li>
-<li><time>0:40</time><div>Persona, the identity check, on behalf of OpenAI: <q>“Persona was unable to verify your OpenAI account”</q><small>My capture.</small></div></li>
-<li><time>0:42</time><div>Codex. Daybreak goes on, and the five newest models in the menu grey out. On GPT-6.2 Sol: <q>“Turn off Daybreak to use this model”</q> Pinned over it, from the GPT-6.2 post: <q>“We will work to bring GPT-6.2 models to Daybreak.”</q><small>My capture. The pinned line is from <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, under “Cybersecurity capabilities”.</small></div></li>
-<li><time>0:47</time><div><q>“We ran the forensic analysis instead on zai-org/GLM-5.2, an open-weight model, on our own infrastructure.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/security-incident-july-2026">“Security incident disclosure — July 2026”</a>, July 16, 2026.</small></div></li>
-<li><time>0:51</time><div><q>“Kimi K3.1 Pro scores the highest on CyberGym-E2E-AA pass@1 with a score of 95%”</q>, then GPT-6 Sol (Daybreak Blue, max) at 93% and Mistral Large 4 Preview at 82%.<small>Artificial Analysis, <a href="https://artificialanalysis.ai/evaluations/cybergym-e2e-aa">CyberGym-E2E-AA</a>, as read on December 6, 2026.</small></div></li>
-<li><time>0:55</time><div><q>“Detecting and preventing distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">the post of that name</a>, February 23, 2026.</small></div></li>
-<li><time>0:56</time><div><q>“Moonshot (Kimi models) employed hundreds of fraudulent accounts spanning multiple access pathways.”</q><small>The same post.</small></div></li>
-<li><time>0:59</time><div><q>“Illicitly distilled models lack necessary safeguards, creating significant national security risks.”</q><small>The same post.</small></div></li>
-<li><time>1:02</time><div>OpenAI’s GPT-6 Cyber post again, under “Detecting misuse and blocking high-risk activity”, marked: <q>“adversarial groups seeking to distill our models”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</a>, November 5, 2026.</small></div></li>
-<li><time>1:03</time><div>Anthropic’s 5.2 post again, in its paragraph on safety and alignment, marked: <q>“our strongest-ever protections against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
-<li><time>1:04</time><div><q>“Strengthening our defenses against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/distillation-defenses">the post of that name</a>, October 12, 2026.</small></div></li>
-<li><time>1:08</time><div><q>“Distillation is a widely used and legitimate training method.”</q><small>Anthropic, “Detecting and preventing distillation attacks”, February 23, 2026: the same post, in its second paragraph.</small></div></li>
-<li><time>1:10</time><div><q>“Our view is that cyber defenders should use the best available tools that meet their needs.”</q><small>Anthropic, <a href="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities">“GLM-5.3 and the spread of advanced cyber capabilities”</a>, September 29, 2026.</small></div></li>
+<li class="cue" style="--in:0;--out:2.29"><button class="seek" type="button" aria-label="Play from 0:00"><time>0:00</time></button><div><q>“The defender’s window is open now.”</q><small>Greg Brockman, OpenAI, <a href="https://openai.com/index/the-defenders-window/">“The Defender’s Window”</a>, August 17, 2026.</small></div></li>
+<li class="cue" style="--in:2.29;--out:4.24"><button class="seek" type="button" aria-label="Play from 0:02"><time>0:02</time></button><div><q>“Give your security team an agent.”</q><small>The same.</small></div></li>
+<li class="cue" style="--in:4.24;--out:7.88"><button class="seek" type="button" aria-label="Play from 0:04"><time>0:04</time></button><div>The top of OpenAI’s post <q>“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</q>, then its third paragraph, with this marked: <q>“948 privilege escalation exploits in Linux and identify 81 previously unknown high-severity vulnerabilities in Firefox”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">the post of that name</a>, November 5, 2026.</small></div></li>
+<li class="cue" style="--in:7.88;--out:13.51"><button class="seek" type="button" aria-label="Play from 0:08"><time>0:08</time></button><div>The top of Anthropic’s post <q>“Claude Fable 5.2 and Mythos 5.2”</q>, then its paragraph under “Cybersecurity”, with this marked: <q>“Claude Mythos 5.2 is our most capable model for cybersecurity engineering.”</q> Then, in the same paragraph: <q>“(note that Claude Fable 5.2’s safeguards will block most cybersecurity-related tasks)”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
+<li class="cue" style="--in:13.51;--out:23.61"><button class="seek" type="button" aria-label="Play from 0:14"><time>0:14</time></button><div>Mythos 5.2 in Claude Code, on an account with Defense Access, with Anthropic’s line pinned over it. An answer about the scope of a report streams, and is stopped: <q>“API Error: Mythos 5.2's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work.”</q><small>My capture, as in <a href="/defenders-widowmaker/">the essay</a>.</small></div></li>
+<li class="cue" style="--in:23.61;--out:26.9"><button class="seek" type="button" aria-label="Play from 0:24"><time>0:24</time></button><div><q>“Guardrails on Opus tripped every time we tried to analyze the attack logs.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">“Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident”</a>, July 27, 2026. A caption in “How we intercepted and analyzed the attack”.</small></div></li>
+<li class="cue" style="--in:26.9;--out:30.54"><button class="seek" type="button" aria-label="Play from 0:27"><time>0:27</time></button><div>The top of OpenAI’s post introducing GPT-6.2 Astra and Sol, then two places in it. Under “Cybersecurity capabilities”, marked: <q>“mark another significant jump in cyber capabilities”</q> Then a heading: <q>“Giving cyber defenders an edge”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, November 17, 2026.</small></div></li>
+<li class="cue" style="--in:30.54;--out:36.6"><button class="seek" type="button" aria-label="Play from 0:31"><time>0:31</time></button><div>Codex, with Daybreak off, with that heading pinned over it. I send “test. hi”. The answer: <q>“This content can’t be shown. Daybreak is currently off. If you’re doing authorized security work, turn it on and try your request again.”</q><small>My capture.</small></div></li>
+<li class="cue" style="--in:36.6;--out:40.04"><button class="seek" type="button" aria-label="Play from 0:37"><time>0:37</time></button><div>Anthropic support: <q>“Red Team Access, which adds authorized penetration testing and red-teaming, is currently available to organizations only, and individual researchers aren't eligible for it, regardless of plan.”</q><small>My capture.</small></div></li>
+<li class="cue" style="--in:40.04;--out:41.97"><button class="seek" type="button" aria-label="Play from 0:40"><time>0:40</time></button><div>Persona, the identity check, on behalf of OpenAI: <q>“Persona was unable to verify your OpenAI account”</q><small>My capture.</small></div></li>
+<li class="cue" style="--in:41.97;--out:47.3"><button class="seek" type="button" aria-label="Play from 0:42"><time>0:42</time></button><div>Codex. Daybreak goes on, and the five newest models in the menu grey out. On GPT-6.2 Sol: <q>“Turn off Daybreak to use this model”</q> Pinned over it, from the GPT-6.2 post: <q>“We will work to bring GPT-6.2 models to Daybreak.”</q><small>My capture. The pinned line is from <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">“Introducing GPT-6.2 Astra and Sol”</a>, under “Cybersecurity capabilities”.</small></div></li>
+<li class="cue" style="--in:47.3;--out:50.9"><button class="seek" type="button" aria-label="Play from 0:47"><time>0:47</time></button><div><q>“We ran the forensic analysis instead on zai-org/GLM-5.2, an open-weight model, on our own infrastructure.”</q><small>Hugging Face, <a href="https://huggingface.co/blog/security-incident-july-2026">“Security incident disclosure — July 2026”</a>, July 16, 2026.</small></div></li>
+<li class="cue" style="--in:50.9;--out:54.56"><button class="seek" type="button" aria-label="Play from 0:51"><time>0:51</time></button><div><q>“Kimi K3.1 Pro scores the highest on CyberGym-E2E-AA pass@1 with a score of 95%”</q>, then GPT-6 Sol (Daybreak Blue, max) at 93% and Mistral Large 4 Preview at 82%.<small>Artificial Analysis, <a href="https://artificialanalysis.ai/evaluations/cybergym-e2e-aa">CyberGym-E2E-AA</a>, as read on December 6, 2026.</small></div></li>
+<li class="cue" style="--in:54.56;--out:56.39"><button class="seek" type="button" aria-label="Play from 0:55"><time>0:55</time></button><div><q>“Detecting and preventing distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">the post of that name</a>, February 23, 2026.</small></div></li>
+<li class="cue" style="--in:56.39;--out:58.99"><button class="seek" type="button" aria-label="Play from 0:56"><time>0:56</time></button><div><q>“Moonshot (Kimi models) employed hundreds of fraudulent accounts spanning multiple access pathways.”</q><small>The same post.</small></div></li>
+<li class="cue" style="--in:58.99;--out:61.55"><button class="seek" type="button" aria-label="Play from 0:59"><time>0:59</time></button><div><q>“Illicitly distilled models lack necessary safeguards, creating significant national security risks.”</q><small>The same post.</small></div></li>
+<li class="cue" style="--in:61.55;--out:62.89"><button class="seek" type="button" aria-label="Play from 1:02"><time>1:02</time></button><div>OpenAI’s GPT-6 Cyber post again, under “Detecting misuse and blocking high-risk activity”, marked: <q>“adversarial groups seeking to distill our models”</q><small>OpenAI, <a href="https://openai.com/index/introducing-gpt-6-cyber/">“GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents”</a>, November 5, 2026.</small></div></li>
+<li class="cue" style="--in:62.89;--out:64.24"><button class="seek" type="button" aria-label="Play from 1:03"><time>1:03</time></button><div>Anthropic’s 5.2 post again, in its paragraph on safety and alignment, marked: <q>“our strongest-ever protections against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">“Introducing Claude Fable 5.2 and Claude Mythos 5.2”</a>, November 9, 2026.</small></div></li>
+<li class="cue" style="--in:64.24;--out:68"><button class="seek" type="button" aria-label="Play from 1:04"><time>1:04</time></button><div><q>“Strengthening our defenses against distillation attacks”</q><small>Anthropic, <a href="https://www.anthropic.com/news/distillation-defenses">the post of that name</a>, October 12, 2026.</small></div></li>
+<li class="cue" style="--in:68;--out:70.5"><button class="seek" type="button" aria-label="Play from 1:08"><time>1:08</time></button><div><q>“Distillation is a widely used and legitimate training method.”</q><small>Anthropic, “Detecting and preventing distillation attacks”, February 23, 2026: the same post, in its second paragraph.</small></div></li>
+<li class="cue" style="--in:70.5;--out:73.5"><button class="seek" type="button" aria-label="Play from 1:10"><time>1:10</time></button><div><q>“Our view is that cyber defenders should use the best available tools that meet their needs.”</q><small>Anthropic, <a href="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities">“GLM-5.3 and the spread of advanced cyber capabilities”</a>, September 29, 2026.</small></div></li>
 </ol>
 <h2>The music</h2>
-<p>Wolfgang Amadeus Mozart, Serenade No. 13 in G major, K. 525, “Eine kleine Nachtmusik”: the first movement, Allegro, from the second subject of the recapitulation to the end. Played by the Advent Chamber Orchestra, from <a href="https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg">its recording on Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. I cut it and faded its ends. The film is set to that recording, so the film is under the same licence.</p>
+<div class="music"><p>Wolfgang Amadeus Mozart, Serenade No. 13 in G major, K. 525, “Eine kleine Nachtmusik”: the first movement, Allegro, from the second subject of the recapitulation to the end. Played by the Advent Chamber Orchestra, from <a href="https://commons.wikimedia.org/wiki/File:Mozart_-_Eine_kleine_Nachtmusik_-_1._Allegro.ogg">its recording on Wikimedia Commons</a>, under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. I cut it and faded its ends. The film is set to that recording, so the film is under the same licence.</p></div>
 </div>
 </article>
-</main>
 <footer class="site-footer">
 <span class="chip handle">@mercuriusdream</span>
 </footer>
+</aside>
 </div>
 <script>
 // One clock. Every animation on the stage keeps the music's time. While the music plays they run by
@@ -1095,36 +1238,69 @@ The Persona Team, on behalf of OpenAI</div>
 // thread; each frame the position follows them, and they are set back on the music whenever the two
 // are more than a frame or so apart. Stopped, they are held, and their time is set from the music:
 // when the reader drags the position, and, for the render, by the script that photographs each
-// frame. Only the stage's: the page may itself be arriving in a morph (morph.js), and that movement
-// runs on its own time.
+// frame. Only the stage's, and the position's plane, which fills with it: the page may itself be
+// arriving in a morph (morph.js), and that movement runs on its own time.
 const frame = document.querySelector('.frame');
 const audio = document.querySelector('audio');
 const range = document.querySelector('.controls input');
 const readout = document.querySelector('.controls output');
 const toggle = document.querySelector('.toggle');
 const press = document.querySelector('.press');
+const notes = document.querySelector('.notes');
 const LENGTH = 77;
 const stage = document.querySelector('.stage');
-const held = document.getAnimations().filter(animation => stage.contains(animation.effect?.target));
+const scrub = document.querySelector('.scrub');
+const held = document.getAnimations().filter(animation => [stage, scrub].some(part => part.contains(animation.effect?.target)));
+// The position's plane steps once per pixel of the screen across it. Watching the box in the
+// screen's pixels hears of a move to a screen of another density too, where the browser can.
+const measure = new ResizeObserver(([{ contentRect, devicePixelContentBoxSize }]) => {
+  const pixels = devicePixelContentBoxSize?.[0].inlineSize ?? contentRect.width * devicePixelRatio;
+  scrub.style.setProperty('--px', Math.max(1, Math.round(pixels)));
+});
+try {
+  measure.observe(scrub, { box: 'device-pixel-content-box' });
+} catch {
+  measure.observe(scrub);
+}
 // The film's own time: an animation that moves nothing, on the same clock as the stage's.
 const time = new Animation(new KeyframeEffect(null, null, LENGTH * 1000));
 held.push(time);
 for (const animation of held) animation.pause();
 
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-// The position, and the readout. Each change to them has the page drawn again, so while the film
-// plays the thumb moves only when it would move by a pixel of the screen, and the readout's words
-// are set only when they change, once a second.
-let at = -1;
+// The card whose line is on, once the film has been played or moved. The cards scroll to keep it in
+// sight, a little under the top of their column, unless the reader has just moved them by hand.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const cues = [...notes.querySelectorAll('.cue')];
+const spans = cues.map(cue => ['--in', '--out'].map(name => Number(cue.style.getPropertyValue(name))));
+let on = -1;
+let moved = false;
+let touched = -Infinity;
+for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  notes.addEventListener(type, () => { touched = performance.now(); }, { passive: true });
+}
+function bring(cue) {
+  const top = notes.scrollTop + cue.getBoundingClientRect().top - notes.getBoundingClientRect().top - notes.clientHeight * 0.2;
+  notes.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' });
+}
+function mark(s) {
+  const now = moved ? spans.findIndex(([from, to]) => s >= from && s < to) : -1;
+  if (now === on) return;
+  cues[on]?.removeAttribute('aria-current');
+  on = now;
+  if (now < 0) return;
+  cues[now].setAttribute('aria-current', 'time');
+  if (moved && performance.now() - touched > 4000) bring(cues[now]);
+}
+// The readout, and the slider's value. Each change to them has the page drawn again, and the
+// position is drawn by its plane, which fills by itself; so while the film plays they are set only
+// when the readout's words change, once a second.
 let said = '';
-let pixels = 0;
-new ResizeObserver(([{ contentRect, devicePixelContentBoxSize }]) => {
-  pixels = devicePixelContentBoxSize?.[0].inlineSize ?? contentRect.width * devicePixelRatio;
-}).observe(range);
 function follow(s, exactly) {
-  if (exactly || Math.abs(s - at) * pixels >= LENGTH) range.value = at = s;
   const words = `${clock(s)} / ${clock(LENGTH)}`;
+  if (exactly || words !== said) range.value = s;
   if (words !== said) readout.textContent = said = words;
+  mark(s);
 }
 function show(seconds) {
   const s = Math.min(LENGTH, Math.max(0, seconds));
@@ -1154,6 +1330,7 @@ if (new URLSearchParams(location.search).has('render')) {
     requestAnimationFrame(tick);
   };
   const run = () => {
+    moved = true;
     for (const animation of held) animation.play();
     show(audio.currentTime);
     if (ticking) return;
@@ -1176,13 +1353,37 @@ if (new URLSearchParams(location.search).has('render')) {
   press.addEventListener('click', turn);
   toggle.addEventListener('click', turn);
   range.addEventListener('input', () => {
+    moved = true;
     audio.currentTime = range.valueAsNumber;
     show(range.valueAsNumber);
     if (audio.paused && frame.dataset.state !== 'paused') state('paused');
   });
+  // A card plays the film from its line. Its links still lead where they lead, and a press that
+  // ends a selection of its words leaves the film alone.
+  notes.addEventListener('click', event => {
+    const cue = event.target.closest('.cue');
+    if (!cue || event.target.closest('a')) return;
+    const selection = getSelection();
+    if (!event.target.closest('.seek') && selection.type === 'Range' && cue.contains(selection.anchorNode)) return;
+    const [from] = spans[cues.indexOf(cue)];
+    moved = true;
+    audio.currentTime = from;
+    show(from);
+    if (audio.paused) turn();
+  });
+  // The slider's own keys move it from where the film is, not from where it was last set.
+  range.addEventListener('keydown', () => { range.value = audio.currentTime; });
+  // A card reached by the keyboard comes into view whole, not only its time.
+  notes.addEventListener('focusin', event => {
+    if (event.target.matches('.seek:focus-visible')) event.target.closest('.cue').scrollIntoView({ block: 'nearest' });
+  });
+  // Space plays and stops where it presses nothing else; k does anywhere. Held down, each does it once.
   document.addEventListener('keydown', event => {
-    if (event.target.closest('button, input, a') || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === ' ' || event.key === 'k') { event.preventDefault(); turn(); }
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === 'k' || (event.key === ' ' && !event.target.closest('button, input, a'))) {
+      event.preventDefault();
+      if (!event.repeat) turn();
+    }
   });
 }
 </script>
