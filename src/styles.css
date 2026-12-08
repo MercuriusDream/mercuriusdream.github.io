@@ -303,19 +303,26 @@ h1 rt {
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-/* What I did and what I wrote: one line, each half a work button holding a group of them. Their
-   planes hang outside the ink line as the others do, so the line starts on the title's edge, and each
-   half's first words are quieter than its last. Pressing one grows the group's plane out of it, under
+/* What I did and what I wrote: one line, centred under the name (its ink runs 1.911em of the
+   title's size from the title's edge; the planes hang outside it as the others do), each half a work
+   button holding a group of them, its first words quieter than its last. Pressing one grows the group's plane out of it, under
    the line, and it folds back in (App.jsx). Open, the button rests pressed,
    and the group's buttons stand one step up from its plane, as the leave dialog's do; their labels
    keep to the ink line. */
 .folds {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
+  width: calc(var(--title-size) * 1.911 + 2 * var(--inset-control-compact));
+  min-width: max-content;
   margin-inline: calc(var(--inset-control-compact) * -1);
+}
+
+/* An open group hangs from the whole width of the links, not only from the line. */
+.link-group:has(> .folds) {
+  position: relative;
 }
 
 .fold-lead,
@@ -340,8 +347,8 @@ h1 rt {
 .fold-panel {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: calc(var(--space-2) * -1);
-  right: calc(var(--space-2) * -1);
+  left: calc((var(--space-2) + var(--inset-control-compact)) * -1);
+  right: calc((var(--space-2) + var(--inset-control-compact)) * -1);
   z-index: 1;
   isolation: isolate;
   padding: var(--space-2);
