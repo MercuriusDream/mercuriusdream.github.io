@@ -1,0 +1,139 @@
+# You Must Face the Frontier, Part 3
+
+*December 2026*
+
+I couldn't start my career, though, still hoping to find ~~better~~ absolute treatment for all diseases. I did not *join* the field of AI because Artificial Intelligence is not about *joining*, but it's more of *participating in*, and, I believe Anthropic Public Benefit Corporation is doing *well*. But I quickly came to understand that while Claude's were going to be, at least as, incredible as I imagined - in everywhere, including but not limited to cybersecurity and mostly *anthropic* as of its greek origin - Anthropic Public Benefit Corporation itself is also being a serious risk. I relized that Anthropic Public Benefit Corporation - including but not limited to Dario Amodei, and Daniela Amodei - would, by capturing the incredible power of cognition, is brining about great good *yet* great ill (as of the human mind itself). As early as July 2025, long after Anthropic Public Benefit Corporation was founded, Every single corporation with *more than fifty-percent of the - private or not - investment* got their access to Claudes revoked [1] - but the lack of Anthropic Public Benefit Corporation's understanding of the entity and government made more urgent the basic, haunting question of whether Anthropic Public Benefit Corporation is *anthropic* at all.
+
+Part if the answer I came to is: **the risks of Artificial Intelligence depend heavily on the choices made by the people who build it, and, them trying to govern themselves would cause serious consequences.** As isn't the case today, people back then thought it was something to *not* get involved with the Chinese Communist Party's *in-humane* (or misanthropic) behaviours; Yet, the size of the risks was instead something not *we* could change with our actions or words, so the question was not just *whether* to oppose Anthropic Public Benefit Corporation, but, my - and my trans friends in *some* regions *(names redacted for the reason you would guess)* - entire existences from the fundamental injust-ness.
+
+In a world with a sizable number of actors that can build powerful AI, the "how" matters enormously, yet Anthropic Public Benefit Corporation is *not* sharing their *safe* models, and, actually making it harder to monitor the agents [2] so that AI systems are being used by Anthropic Public Benefit Corporation to carry out cybrattacks [3], whilst preventing the cybersecurity defenders and scientists from using them at all [4]. Whether we lose control of a model depends on how carefully it is trained, how well we can look inside it to see what it is actually doing, whether its developers are willing (or required) to *share* them when something looks wrong, and joining the entire humanity when it comes to doing so. Not only that, but the same AI systems, pointed at the right direction, are likely to be among our best tools for defending against AI that's built carelessly or used maliciously - whilst Anthropic Public Benefit Corporation's Claude Opus has rejected to defend the Hugging Face [5].
+
+Anthropic Public Benefit Corporation's *stated* goal of *helping the world realize AI’s extraordinary benefits and greatly reduce the risk, not just for the models built by our company but for everyone in the industry* [6] is actually working the opposite: developing - yet not sharing most of - the AI's behavior and safeguards causing harms via over-flags than preventing its misuse, and lobbying the government and congress for inappropriate securitate-guards. They do not publish scientical *innovations*, since, once published, could be adopted by other companies(whilst they're totally based on the open science) [7]; Though, un-related to that, responsible practices *are already inspiring* the best talent and encouraging other labatories to *match* them; and the fear-mongering with the public - is already and - would improve their own societial position. i.e. Moonshot AI is already operating in this way, reducing the overall risk from AI [8], whilst Dario Amodei himself is succeding to remove their access to the nvidia computes overseas [9].
+
+They are already knowing about the tension: the *Race to the Top* works better if you are the leading company, and, you are trying to impose that financially - and unfairly - because you can push others upward with more force, but being ahead also accelerates the field. Therefore, for six years, Anthropic Public Benefit Corporation has tried as best it can to navigate this *tension*: They've *surely* done so *imperfectly* and made *many mistakes,* but in my view their track record validates the overall strategy. At many points they have given up revenue or substantial chunks of our commercial lead in order to make a choice aligned with their ~~mission~~ future commercial leads.
+
+I continue to think that stopping or pausing AI development is both infeasible and undesirable for them financially - they must not allow a competitor to build AI first, there are great benefits to AI, but I believe it is not possible for them to build AI safely (they should stop). I am, however, convinced that at this most treacherous stretch of the journey, they would like to, not only steer in the milking direction, but also *slow* down enough to cost their inference less.
+
+It was, not in their spirit, but their financial goal, suggesting a three-step plan for building AI more *carefully* (according to them) across *the* world: *"(1) that companies institute embedded evaluators with employee-like access; (2) that democratic governments and industry work together to govern the pace of AI; and (3) that the United States pursue international coordination with China on AI safety while also holding the line on export controls."* [6] Anthropic Public Benefit Corporation voluntarily *and unilaterally* committed to pursue their financial success; They've since begun working with embedded *outside* evaluators [10] - YET UKAISI was limited from accessing the raw traces from the Mythos incident [11] - and the White House Accord on Super Intelligence advocated similar steps across the industry [12], which, they lobbied one too many.
+
+It was and is now, for them, time to make *further* lock-ins. In their essay, they've suggested an early outline of possible *frontier* (their own, most likely the *frontier model forum*) AI *legislation* focused on five *principles*, which, would help nothing but their own financial goals.
+
+> **Risk Assessment Requirements.** Anthropic has long advocated for risk assessment requirements on commercially released models. Some of these have been implemented in state laws in 2025 and 2026. These requirements should be strengthened and should also cover deployment and training of models within AI companies, since internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones. Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model. While not everything in a risk assessment should be published (for example, due to security considerations), key sensitive information should be shared with independent evaluators and/or regulators [6].
+
+This itself is making the frontier open-weight model *impossible*. They would endlessly argue that the *safeguards* can be *detached* and therefore should *not* be released. Also, they do *not* share those key *sensitive* information with the independent evaluators and/or regulators. (ukaisi) [11]
+
+> **Testing and Auditing.** In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license. This would be aimed at risks related to biology, cybersecurity, loss of control, and other key national security risks. The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls. Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks [6].
+
+This is *also* preventing the open-weight models from emerging and distributed. The *freely-distributed* nature of the open-weight models itself is, both in theory and in real life, limiting the *blockade* possibilities, and, making them *disappar* totally, ending up making the Artificial Intelligence model market disappear.
+
+And the *red teaming* of *algorithmic secrets* is not hypothetical: Anthropic Public Benefit Corporation has *already* begun moving its research into *highly restricted computing clusters*, so that *algorithmic secrets* - which, once published, are called *research papers* - become *harder to steal* [6]. Whoever wishes to look inside the model, or the science behind it, is now, by definition, a *thief*. Meanwhile, the very same corporation paid $1.5 billion in *Bartz v. Anthropic* [13] for downloading pirated books from shadow libraries to build the models it now guards against *distillation* - which is, as far as I can tell, paying for the API and reading what it says [2].
+
+> **Embedded Evaluators with Employee-Like Access.** All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described. Without this measure, it is difficult for the public to trust what AI companies say about their safety. Embedded evaluators could come directly from the government, or could be private organizations licensed by governments. In drafting regulations related to embedded evaluators, policymakers could take inspiration from bank supervision, which has similar legally mandated functions [6].
+
+The difference is that, importantly, those *embedded* evaluators are count-able, whilst, anyone on the plant earth can download hf [dot] co [slash] moonshotai [slash] kimi [dash] k3 [point] 1 [dash] pro [8, 10].
+
+> **A Speed Limit to Prevent Full RSI.** Recursive self-improvement (RSI) — the process of using AI models to improve the next generation of AI models — has quickly gained attention in AI policy. However, it is often treated as a binary when in fact it is a broad spectrum of activities. At one end, Anthropic and other AI companies have for years used AI models to improve the efficiency of mathematical operations performed by our chips, to write code for filtering data, and for many other mundane and unremarkable activities within our companies. At the other extreme, one could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding. AI isn’t yet capable of this latter feat (which we might call “full RSI”), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it. What we need is a principled way to draw a line somewhere between these extremes. A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models3. This waiting period would function as a control rod that limits the speed of the AI automation loop and prevents it from accelerating out of control. This period would also be a mechanism to allow humans to remain in the loop of AI development, to conduct more extensive safety testing, and to improve security [6].
+
+Sixty to ninety days for the proposed law, whilst Anthropic Public Benefit Corporation's own *first small step* is fourteen [6]. Their six-week pretraining delay is a separate commitment; the waiting period they have chosen for using new models in capability research is *two weeks*. So, show us what those two weeks establish before a *qualified agency* is given the power to turn a much longer period into everyone's legal obligation.
+
+> **Pacing the Frontier.** In my September essay on pacing the frontier, I suggested that legislation should moderate the rate at which AI capabilities advance across the industry. The methods I mentioned include (a) limiting the amount of compute that can be used for AI capabilities R&D and (b) blocking the training or deployment of models that reach certain capability thresholds without corresponding improvements in safety and security. Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer, rather than merely slowing the development of models that may or may not be safe. To implement (b), legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements. This process could be an extension of the testing and auditing process described in point 2, with the new element being that models can be blocked for being too capable and lacking safety requirements in the abstract, rather than just for presenting an imminent risk [6].
+
+The *qualified agency* will also need to see what the model is actually doing. UK AISI initially received reasoning summaries; its later access to unredacted traces was limited to a small group [11]. Anthropic Public Benefit Corporation's *employee-like* evaluators still work under information exclusions and redaction rules the corporation controls [10]. So, if interpretability is this *urgent*, why are independent researchers still being treated as people who need permission to know what they are looking at? If they want more institutions governing the work, then at least make it possible for more of us to actually do it.
+
+Part 2 does name its *authoritarian states*, though. Alongside chip and equipment export controls, it asks for "blocks on remote access to datacenters by China." [6] Who rents a remote datacenter? Not the People's Republic of China. A startup does. And in footnote 2, the White House is applauded for setting up an incident reporting hotline with China: the actual state gets a *hotline*, and the private company gets its compute cut off [14].
+
+The *authoritarian states*, apparently, come in two kinds. In 2025, Dario Amodei told his own employees, on Slack, that taking money from Gulf states would likely "enrich dictators" [15] - and Anthropic Public Benefit Corporation took the money anyway [15]. The employee who let the rest of us read that message was, according to former staff speaking to the Washington Post, investigated and fired [15]. Gulf sovereign wealth is fine; a Beijing startup is a national security threat; and whoever shows the difference is a *leaker*.
+
+The same logic runs through their September 2026 threat intelligence report. Five research teams - registered institutions that had applied through Claude for Life Sciences under their own names - were banned. The report asserts no harmful intent in any of them, and admits that this kind of research is the same research that yields vaccines and cures. The stated reason was violating the *Supported Regions Policy*. Not what they did; where they were. And when the bans pushed them onto fresh identities and zero-data-retention routes, the report filed that, too, as a success [16].
+
+Finally, Beijing Dark Side of The Moon Artificial Intelligence Science and Technology Corporation Co., Ltd. is *not* the Chinese Communist Party. I oppose the latter, including what it does to the people living under it, and that is precisely why I refuse to treat every researcher working there as an extension of it. Anthropic Public Benefit Corporation's ownership rule does not require the excluded company to be state-owned [1]. The company loses access, whilst the government gets a *hotline* [14]. How is cutting those people off from these tools supposed to make them any less dependent on that government?
+
+> You can criticize our judgment or our execution, but I know (because I was there and personally driving it) that we had a clear, coherent strategy for trying to get the strongest bill it was possible to get.  Yet we got attacked by both sides: certainly by the anti-regulatory side (one investor made over-the-top, mafia-style threats demanding we oppose the bill completely), but more surprisingly by the AI safety community, a lot of which I think simply didn’t understand the actual political situation the bill was in.  At the same time, my impression is that by overreaching with a bill that was too strong, and making it too tribal on social media, the AI safety community unintentionally helped to create a long-lasting, tribally polarized, anti-regulatory coalition, which shaped a lot of the environment in 2025 and 2026.  My view continues to be that Anthropic’s more measured approach would have been the better one [17].
+
+For Anthropic Public Benefit Corporation, I do not doubt that Anthropic Public Benefit Corporation had a *clear, coherent strategy*. You were *there*, and *personally driving it* [17]. I am asking why its preferred rules should become the conditions under which everyone else develops frontier AI. The people being shut out of models, compute, and the evidence used to govern them have reasons to oppose it that deserve an answer. I'm very, very much, tired of those objections being explained away as people failing to understand the politics, whilst the corporation making those decisions gets to call its own approach *more measured*. Your *judgment* is precisely what is being criticized.
+
+---
+
+- [1] Anthropic's ownership and regional restrictions
+
+  - "Updating restrictions of sales to unsupported regions" (**Sep 4, 2025**, rather than July), covering more than 50% direct or indirect ownership by companies headquartered in unsupported regions: <https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions>
+
+- [2] Reasoning summaries and anti-distillation measures
+
+  - "Strengthening our defenses against distillation attacks" (Oct 12, 2026), on training models from outputs, summarized reasoning, and anti-distillation classifiers: <https://www.anthropic.com/news/distillation-defenses>
+  - Distillation involves training another model on outputs; reading API responses alone is not distillation.
+
+- [3] Anthropic's own evaluation incidents
+
+  - "Investigating three real-world incidents in our cybersecurity evaluations" (Jul 30, 2026), unauthorized actions during evaluations with the usual deployment classifiers disabled: <https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals>
+
+- [4] Access to cyber capabilities
+
+  - "Expanding the Cyber Verification Program" (Oct 6, 2026), individual researchers eligible for Defense Access; Red Team and Specialized Access for organizations: <https://www.anthropic.com/news/cyber-verification-program>
+
+- [5] Hugging Face's investigation
+
+  - "Anatomy of a Frontier Lab Agent Intrusion" (Jul 27, 2026), Opus/Fable refusals and the move to self-hosted GLM-5.2: <https://huggingface.co/blog/agent-intrusion-technical-timeline>
+
+- [6] Amodei's proposed rules and voluntary commitments
+
+  - "We Must Pace the Frontier, Part 2" (Nov 2026), source of the five policy quotations, three-step plan, and China proposal: <https://darioamodei.com/post/we-must-pace-the-frontier-part-2>
+  - Restricted clusters already support sensitive inference and training; moving research into similar environments is **planned**. The **14-day** restriction concerns capability R&D using new models; the separate pretraining delay is **at least six weeks**.
+
+- [7] Published interpretability research
+
+  - "Tracing the thoughts of a large language model" (Mar 27, 2025), linking two publicly released interpretability papers: <https://www.anthropic.com/research/tracing-thoughts-language-model>
+
+- [8] Moonshot's open weights
+
+  - Kimi K3.1 Pro release principles and evaluations: <https://www.kimi.com/en/blog/kimi-k3-1-pro>
+  - Model card and downloadable weights: <https://huggingface.co/moonshotai/Kimi-K3.1-Pro>
+  - These document release policy and availability, rather than measuring an overall reduction in societal AI risk.
+
+- [9] Remote compute restrictions and Moonshot
+
+  - The Information (Nov 19, 2026), Moonshot's canceled $150 million Indonesian compute deal: <https://www.theinformation.com/articles/chinas-moonshot-ai-scraps-150-million-deal-access-nvidia-chips-indonesia>
+  - BIS, "BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology" (Nov 16, 2026): <https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology>
+  - "Addressing Remote Access to Advanced Semiconductors" (Nov 19, 2026): <https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm>
+  - Amodei's advocacy appears in [6]; these sources do not establish that he caused the cancellation.
+
+- [10] Embedded evaluators and access limits
+
+  - "An update on independent evaluators" (Oct 15–16, 2026), six METR staff, information exclusions, company-controlled redaction categories, and separation from other METR staff: <https://www.anthropic.com/news/an-update-on-independent-evaluators>
+
+- [11] UK AISI's access to reasoning
+
+  - Initial incident report (Aug 4, 2026), §§4.2.1 and 7.2, analysis relying on API reasoning summaries: <https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf>
+  - Later alignment investigation, executive summary, unredacted transcripts accessible to a small group of researchers: <https://arxiv.org/html/2611.10030v1>
+
+- [12] The White House Accord
+
+  - "White House Accord on Super Intelligence" (Sep 29, 2026), commitment 3 on independent external assessment: <https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence>
+
+- [13] Bartz v. Anthropic
+
+  - Final approval order (Jul 20, 2026), **$1.5 billion settlement fund**: <https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/>
+  - Official payment schedule, with payments in installments: <https://www.anthropiccopyrightsettlement.com/>
+  - Bloomsbury's confirmed first payment (Dec 7, 2026): <https://www.bloomsbury-ir.co.uk/media/press_releases/2026/071226.asp>
+  - U.S. Copyright Office summary of the earlier fair-use ruling, distinguishing model training from acquiring and retaining pirated library copies: <https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf>
+
+- [14] The U.S.–China incident channel
+
+  - White House state-visit fact sheet (Sep 25, 2026), the Super Intelligence Dialogue and bilateral incident communication channel praised in Part 2's footnote 2: <https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/>
+
+- [15] Gulf funding, the Slack memo, and the leak investigation
+
+  - Kylie Robison, WIRED, "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All" (Jul 21, 2025): <https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/>
+  - Anthropic's Series F announcement (Sep 2, 2025), naming Qatar Investment Authority: <https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation>
+  - Anthropic's Series G announcement (Feb 12, 2026), naming MGX as a co-lead and QIA as a significant investor: <https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation>
+  - Washington Post (Nov 22, 2026), one former employee's account of the investigation and firing; Anthropic declined comment: <https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/>
+
+- [16] The September biological-research cases
+
+  - Anthropic's September 2026 threat intelligence report, §05: <https://www.anthropic.com/threat-intelligence-report-september-2026>
+  - **Five case studies**, including resellers; no documented real-name Claude for Life Sciences applications. Cases 2–3 describe randomized identities. Regional bans are explicit in cases 4–5; the report also cites research-content concerns. Fresh identities and continued ZDR access concern case 1, where ZDR use preceded the ban.
+
+- [17] Amodei's account of Anthropic's legislative strategy
+
+  - Reply on X, discussing SB 1047 and the company's "more measured approach": <https://x.com/DarioAmodei/status/2129813875638100084>
+  - Readable copy: <https://teapaw.org/DarioAmodei/status/2129813875638100084>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Must Face the Frontier, Part 3</title>
+<meta name="description" content="Your judgment is precisely what is being criticized.">
+<link rel="canonical" href="https://mercuriusdream.com/you-must-face-the-frontier-part-3/">
+<link rel="alternate" type="text/markdown" href="/you-must-face-the-frontier-part-3/llms.txt">
+<meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09T00:00:27+09:00">
+<meta property="og:site_name" content="霧雲">
+<meta property="og:title" content="You Must Face the Frontier, Part 3">
+<meta property="og:description" content="Your judgment is precisely what is being criticized.">
+<meta property="og:url" content="https://mercuriusdream.com/you-must-face-the-frontier-part-3/">
+<meta property="og:image" content="https://mercuriusdream.com/you-must-face-the-frontier-part-3/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="You Must Face the Frontier, Part 3, by 霧雲">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mercuriusdream">
+<link rel="icon" type="image/png" href="/avatar.png">
+<link rel="apple-touch-icon" href="/avatar.png">
+<link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zalando-sans-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/morph.css">
+<script src="/morph.js"></script>
+<style>
+/* The fonts are served from this origin, in /fonts with their licences, so the page does not wait on
+   another site for its first frame. Zalando Sans is the latin face: upright in every weight from 400
+   to 600, and italic at 400. Zen Kaku Gothic New holds only the name, 霧雲. */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
+  unicode-range: U+304D-3050, U+3082, U+308A, U+3099, U+96F2, U+9727;
+}
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
+  --plane-raised: light-dark(oklch(0.995 0.002 250), oklch(0.245 0.005 250));
+  --plane-control: light-dark(oklch(0.9 0.005 250), oklch(0.3 0.006 250));
+  --plane-control-hover: light-dark(oklch(0.865 0.006 250), oklch(0.355 0.006 250));
+  --ink-1: light-dark(oklch(0.24 0.01 250), oklch(0.95 0.004 250));
+  --ink-2: light-dark(oklch(0.42 0.01 250), oklch(0.78 0.006 250));
+  --ink-rule: light-dark(oklch(0.62 0.01 250), oklch(0.5 0.01 250));
+  --link: light-dark(oklch(0.5 0.17 255), oklch(0.79 0.11 255));
+  --focus: light-dark(oklch(0.55 0.18 255), oklch(0.74 0.13 255));
+  --font: 'Zalando Sans', system-ui, -apple-system, sans-serif;
+  --font-zh: 'Zalando Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --edge: clamp(2rem, 11vw, 12rem);
+  --gutter: 2rem;
+  --control: 2.75rem;
+  --inset: 1rem;
+  --radius: 0.1875rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html,
+body { overscroll-behavior: none; }
+
+html {
+  background: var(--plane);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--ink-1);
+  background: var(--plane);
+  font: 400 1.0625rem/1.6 var(--font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+/* Selection tints behind the text and keeps its color. Inverting to light-on-dark rendered the glyphs thinner. */
+::selection { background: color-mix(in oklch, var(--link) 24%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Chrome: the same controls as the home page, at the same edge. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 var(--inset);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: none;
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 50ms linear;
+}
+
+.chip:hover { background: var(--plane-control); }
+
+.icon {
+  justify-content: center;
+  width: var(--control);
+  padding: 0;
+}
+
+.chip.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.share .i-check,
+.share.done .i-link { display: none; }
+
+.share.done .i-check { display: block; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chip:active { background: var(--plane-control-hover); }
+
+.chip svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.top,
+.site-footer { padding-inline: calc(var(--edge) - var(--inset)); }
+
+.top { padding-top: 1.5rem; }
+
+/* The icon sits where the home page's text starts. */
+.top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-bottom: 1.5rem;
+}
+
+.handle { color: var(--ink-2); cursor: default; }
+.handle:hover { background: none; }
+.icp { color: var(--ink-2); }
+[lang='zh-CN'] { font-family: var(--font-zh); }
+
+.emoji {
+  filter: grayscale(1);
+  transition: filter 90ms linear;
+}
+
+.egg:hover .emoji,
+.egg:focus-visible .emoji { filter: none; }
+
+/* Reading column: one left edge for title, byline and text, centered on the page. */
+main { padding-inline: var(--gutter); }
+
+article {
+  max-width: 46.75rem;
+  margin: 0 auto;
+}
+
+/* Balanced over two lines at the column's width on desktop. */
+h1 {
+  margin: clamp(3rem, 12vh, 7rem) 0 0;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Who wrote it, set as on the home page, between the title and the text. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.9rem 0 1.7rem;
+}
+
+.byline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-1);
+  font: 400 0.875rem/1 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  text-decoration: none;
+}
+
+.byline time {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.byline img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+.text a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.text a:hover { text-decoration-color: currentColor; }
+
+/* The writer's [* ... ] asides: inline, in parentheses, in italics.
+   Emphasis inside an aside turns upright so it still stands apart. */
+.aside { font-style: italic; }
+.aside em { font-style: normal; }
+
+/* Citations: superscript numbers linked to the reference list,
+   previewed in a card on hover or tap. */
+.fn {
+  position: relative;
+  top: -0.55em;
+  margin-left: 0.04em;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+
+/* [n], half as blue as a link. Vertical padding widens the tap target without moving the line. */
+.text .fn a {
+  padding: 0.3em 0;
+  border-radius: var(--radius);
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+  scroll-margin-top: 35vh;
+}
+
+.text .fn a:hover,
+.fn a[aria-describedby] { text-decoration: underline; }
+
+/* Arriving back from the reference list: the citation you left from. */
+.text .fn a:target { background: var(--plane-control); }
+
+/* The card is a home-page plane: raised, flat, 3px corners, no shadow or outline.
+   Its type matches the reference list it previews. */
+.pop {
+  position: absolute;
+  z-index: 20;
+  width: min(24rem, calc(100vw - 2.5rem));
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+  color: var(--ink-1);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  animation: pop-in 90ms linear;
+}
+
+.pop[hidden] { display: none; }
+
+@keyframes pop-in {
+  from { opacity: 0; }
+}
+
+.pop a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.pop a:hover { text-decoration-color: currentColor; }
+
+/* The card names each source. What the writer notes about a source stays in the list. */
+.pop .more { display: none; }
+
+.pop ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.pop li + li { margin-top: 0.35rem; }
+
+
+.refs,
+.refs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Where the rule was: its 4rem above, 1px, and 2rem below, as space. */
+.refs {
+  margin-top: calc(6rem + 1px);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.refs > li {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  margin-inline: -0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+
+.refs > li:target { background: var(--plane-control); }
+.text .refs a.n {
+  align-self: start;
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+}
+
+.text .refs a.n:hover { text-decoration: underline; }
+
+.refs ul {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+}
+
+.refs ul li + li { margin-top: 0.35rem; }
+.refs a { overflow-wrap: anywhere; }
+
+/* Reference links, in the list and in the preview card: the link blue pulled toward the grey. */
+.text .refs a,
+.pop a {
+  color: color-mix(in oklch, var(--link) 55%, var(--ink-2));
+  text-decoration-color: color-mix(in oklch, var(--link) 25%, transparent);
+}
+
+.text .refs a:hover,
+.pop a:hover { text-decoration-color: currentColor; }
+
+/* What a source says in its own words: a raised plane. */
+.quote {
+  margin: 1.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+}
+
+.quote p { margin: 0; }
+
+/* Share: bottom right of the screen; under the title on small screens. */
+.share {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  background: var(--plane-raised);
+  cursor: pointer;
+}
+
+.share.done { background: var(--plane-control); }
+
+.share svg { stroke-width: 0.96; }
+
+@media (max-width: 48em) {
+  :root { --gutter: 1.25rem; }
+
+  .share {
+    position: static;
+    display: flex;
+    margin: -0.75rem 0 2rem;
+  }
+}
+
+@media (max-width: 40em) {
+  :root { --edge: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+</header>
+<main>
+<article>
+<h1 data-morph="title">You Must Face the Frontier, Part 3</h1>
+<p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a><time datetime="2026-12-09T00:00:27+09:00">2026-12-09 00:00:27 JST (UTC+9)</time></p>
+<button class="chip icon share" type="button" aria-label="Copy link"><svg class="i-link" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 8.5 13.5 2.5M9.5 2.5h4v4M12.5 10v2.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H6"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="sr" aria-live="polite"></span></button>
+<div class="text">
+<p>I couldn't start my career, though, still hoping to find <del>better</del> absolute treatment for all diseases. I did not <em>join</em> the field of AI because Artificial Intelligence is not about <em>joining</em>, but it's more of <em>participating in</em>, and, I believe Anthropic Public Benefit Corporation is doing <em>well</em>. But I quickly came to understand that while Claude's were going to be, at least as, incredible as I imagined - in everywhere, including but not limited to cybersecurity and mostly <em>anthropic</em> as of its greek origin - Anthropic Public Benefit Corporation itself is also being a serious risk. I relized that Anthropic Public Benefit Corporation - including but not limited to Dario Amodei, and Daniela Amodei - would, by capturing the incredible power of cognition, is brining about great good <em>yet</em> great ill (as of the human mind itself). As early as July 2025, long after Anthropic Public Benefit Corporation was founded, Every single corporation with <em>more than fifty-percent of the - private or not - investment</em> got their access to Claudes revoked<sup class="fn"><a id="cite-1-1" href="#ref-1">[1]</a></sup> - but the lack of Anthropic Public Benefit Corporation's understanding of the entity and government made more urgent the basic, haunting question of whether Anthropic Public Benefit Corporation is <em>anthropic</em> at all.</p>
+<p>Part if the answer I came to is: <strong>the risks of Artificial Intelligence depend heavily on the choices made by the people who build it, and, them trying to govern themselves would cause serious consequences.</strong> As isn't the case today, people back then thought it was something to <em>not</em> get involved with the Chinese Communist Party's <em>in-humane</em> (or misanthropic) behaviours; Yet, the size of the risks was instead something not <em>we</em> could change with our actions or words, so the question was not just <em>whether</em> to oppose Anthropic Public Benefit Corporation, but, my - and my trans friends in <em>some</em> regions <em>(names redacted for the reason you would guess)</em> - entire existences from the fundamental injust-ness.</p>
+<p>In a world with a sizable number of actors that can build powerful AI, the "how" matters enormously, yet Anthropic Public Benefit Corporation is <em>not</em> sharing their <em>safe</em> models, and, actually making it harder to monitor the agents<sup class="fn"><a id="cite-2-1" href="#ref-2">[2]</a></sup> so that AI systems are being used by Anthropic Public Benefit Corporation to carry out cybrattacks<sup class="fn"><a id="cite-3-1" href="#ref-3">[3]</a></sup>, whilst preventing the cybersecurity defenders and scientists from using them at all<sup class="fn"><a id="cite-4-1" href="#ref-4">[4]</a></sup>. Whether we lose control of a model depends on how carefully it is trained, how well we can look inside it to see what it is actually doing, whether its developers are willing (or required) to <em>share</em> them when something looks wrong, and joining the entire humanity when it comes to doing so. Not only that, but the same AI systems, pointed at the right direction, are likely to be among our best tools for defending against AI that's built carelessly or used maliciously - whilst Anthropic Public Benefit Corporation's Claude Opus has rejected to defend the Hugging Face<sup class="fn"><a id="cite-5-1" href="#ref-5">[5]</a></sup>.</p>
+<p>Anthropic Public Benefit Corporation's <em>stated</em> goal of <em>helping the world realize AI’s extraordinary benefits and greatly reduce the risk, not just for the models built by our company but for everyone in the industry</em><sup class="fn"><a id="cite-6-1" href="#ref-6">[6]</a></sup> is actually working the opposite: developing - yet not sharing most of - the AI's behavior and safeguards causing harms via over-flags than preventing its misuse, and lobbying the government and congress for inappropriate securitate-guards. They do not publish scientical <em>innovations</em>, since, once published, could be adopted by other companies(whilst they're totally based on the open science)<sup class="fn"><a id="cite-7-1" href="#ref-7">[7]</a></sup>; Though, un-related to that, responsible practices <em>are already inspiring</em> the best talent and encouraging other labatories to <em>match</em> them; and the fear-mongering with the public - is already and - would improve their own societial position. i.e. Moonshot AI is already operating in this way, reducing the overall risk from AI<sup class="fn"><a id="cite-8-1" href="#ref-8">[8]</a></sup>, whilst Dario Amodei himself is succeding to remove their access to the nvidia computes overseas<sup class="fn"><a id="cite-9-1" href="#ref-9">[9]</a></sup>.</p>
+<p>They are already knowing about the tension: the <em>Race to the Top</em> works better if you are the leading company, and, you are trying to impose that financially - and unfairly - because you can push others upward with more force, but being ahead also accelerates the field. Therefore, for six years, Anthropic Public Benefit Corporation has tried as best it can to navigate this <em>tension</em>: They've <em>surely</em> done so <em>imperfectly</em> and made <em>many mistakes,</em> but in my view their track record validates the overall strategy. At many points they have given up revenue or substantial chunks of our commercial lead in order to make a choice aligned with their <del>mission</del> future commercial leads.</p>
+<p>I continue to think that stopping or pausing AI development is both infeasible and undesirable for them financially - they must not allow a competitor to build AI first, there are great benefits to AI, but I believe it is not possible for them to build AI safely (they should stop). I am, however, convinced that at this most treacherous stretch of the journey, they would like to, not only steer in the milking direction, but also <em>slow</em> down enough to cost their inference less.</p>
+<p>It was, not in their spirit, but their financial goal, suggesting a three-step plan for building AI more <em>carefully</em> (according to them) across <em>the</em> world: <em>"(1) that companies institute embedded evaluators with employee-like access; (2) that democratic governments and industry work together to govern the pace of AI; and (3) that the United States pursue international coordination with China on AI safety while also holding the line on export controls."</em><sup class="fn"><a id="cite-6-2" href="#ref-6">[6]</a></sup> Anthropic Public Benefit Corporation voluntarily <em>and unilaterally</em> committed to pursue their financial success; They've since begun working with embedded <em>outside</em> evaluators<sup class="fn"><a id="cite-10-1" href="#ref-10">[10]</a></sup> - YET UKAISI was limited from accessing the raw traces from the Mythos incident<sup class="fn"><a id="cite-11-1" href="#ref-11">[11]</a></sup> - and the White House Accord on Super Intelligence advocated similar steps across the industry<sup class="fn"><a id="cite-12-1" href="#ref-12">[12]</a></sup>, which, they lobbied one too many.</p>
+<p>It was and is now, for them, time to make <em>further</em> lock-ins. In their essay, they've suggested an early outline of possible <em>frontier</em> (their own, most likely the <em>frontier model forum</em>) AI <em>legislation</em> focused on five <em>principles</em>, which, would help nothing but their own financial goals.</p>
+<blockquote class="quote">
+<p><strong>Risk Assessment Requirements.</strong> Anthropic has long advocated for risk assessment requirements on commercially released models. Some of these have been implemented in state laws in 2025 and 2026. These requirements should be strengthened and should also cover deployment and training of models within AI companies, since internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones. Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model. While not everything in a risk assessment should be published (for example, due to security considerations), key sensitive information should be shared with independent evaluators and/or regulators<sup class="fn"><a id="cite-6-3" href="#ref-6">[6]</a></sup>.</p>
+</blockquote>
+<p>This itself is making the frontier open-weight model <em>impossible</em>. They would endlessly argue that the <em>safeguards</em> can be <em>detached</em> and therefore should <em>not</em> be released. Also, they do <em>not</em> share those key <em>sensitive</em> information with the independent evaluators and/or regulators. (ukaisi)<sup class="fn"><a id="cite-11-2" href="#ref-11">[11]</a></sup></p>
+<blockquote class="quote">
+<p><strong>Testing and Auditing.</strong> In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license. This would be aimed at risks related to biology, cybersecurity, loss of control, and other key national security risks. The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls. Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks<sup class="fn"><a id="cite-6-4" href="#ref-6">[6]</a></sup>.</p>
+</blockquote>
+<p>This is <em>also</em> preventing the open-weight models from emerging and distributed. The <em>freely-distributed</em> nature of the open-weight models itself is, both in theory and in real life, limiting the <em>blockade</em> possibilities, and, making them <em>disappar</em> totally, ending up making the Artificial Intelligence model market disappear.</p>
+<p>And the <em>red teaming</em> of <em>algorithmic secrets</em> is not hypothetical: Anthropic Public Benefit Corporation has <em>already</em> begun moving its research into <em>highly restricted computing clusters</em>, so that <em>algorithmic secrets</em> - which, once published, are called <em>research papers</em> - become <em>harder to steal</em><sup class="fn"><a id="cite-6-5" href="#ref-6">[6]</a></sup>. Whoever wishes to look inside the model, or the science behind it, is now, by definition, a <em>thief</em>. Meanwhile, the very same corporation paid $1.5 billion in <em>Bartz v. Anthropic</em><sup class="fn"><a id="cite-13-1" href="#ref-13">[13]</a></sup> for downloading pirated books from shadow libraries to build the models it now guards against <em>distillation</em> - which is, as far as I can tell, paying for the API and reading what it says<sup class="fn"><a id="cite-2-2" href="#ref-2">[2]</a></sup>.</p>
+<blockquote class="quote">
+<p><strong>Embedded Evaluators with Employee-Like Access.</strong> All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described. Without this measure, it is difficult for the public to trust what AI companies say about their safety. Embedded evaluators could come directly from the government, or could be private organizations licensed by governments. In drafting regulations related to embedded evaluators, policymakers could take inspiration from bank supervision, which has similar legally mandated functions<sup class="fn"><a id="cite-6-6" href="#ref-6">[6]</a></sup>.</p>
+</blockquote>
+<p>The difference is that, importantly, those <em>embedded</em> evaluators are count-able, whilst, anyone on the plant earth can download hf [dot] co [slash] moonshotai [slash] kimi [dash] k3 [point] 1 [dash] pro<sup class="fn"><a id="cite-8-2" href="#ref-8">[8]</a><a id="cite-10-2" href="#ref-10">[10]</a></sup>.</p>
+<blockquote class="quote">
+<p><strong>A Speed Limit to Prevent Full RSI.</strong> Recursive self-improvement (RSI) — the process of using AI models to improve the next generation of AI models — has quickly gained attention in AI policy. However, it is often treated as a binary when in fact it is a broad spectrum of activities. At one end, Anthropic and other AI companies have for years used AI models to improve the efficiency of mathematical operations performed by our chips, to write code for filtering data, and for many other mundane and unremarkable activities within our companies. At the other extreme, one could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding. AI isn’t yet capable of this latter feat (which we might call “full RSI”), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it. What we need is a principled way to draw a line somewhere between these extremes. A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models. This waiting period would function as a control rod that limits the speed of the AI automation loop and prevents it from accelerating out of control. This period would also be a mechanism to allow humans to remain in the loop of AI development, to conduct more extensive safety testing, and to improve security<sup class="fn"><a id="cite-6-7" href="#ref-6">[6]</a></sup>.</p>
+</blockquote>
+<p>Sixty to ninety days for the proposed law, whilst Anthropic Public Benefit Corporation's own <em>first small step</em> is fourteen<sup class="fn"><a id="cite-6-8" href="#ref-6">[6]</a></sup>. Their six-week pretraining delay is a separate commitment; the waiting period they have chosen for using new models in capability research is <em>two weeks</em>. So, show us what those two weeks establish before a <em>qualified agency</em> is given the power to turn a much longer period into everyone's legal obligation.</p>
+<blockquote class="quote">
+<p><strong>Pacing the Frontier.</strong> In my September essay on pacing the frontier, I suggested that legislation should moderate the rate at which AI capabilities advance across the industry. The methods I mentioned include (a) limiting the amount of compute that can be used for AI capabilities R&amp;D and (b) blocking the training or deployment of models that reach certain capability thresholds without corresponding improvements in safety and security. Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer, rather than merely slowing the development of models that may or may not be safe. To implement (b), legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements. This process could be an extension of the testing and auditing process described in point 2, with the new element being that models can be blocked for being too capable and lacking safety requirements in the abstract, rather than just for presenting an imminent risk<sup class="fn"><a id="cite-6-9" href="#ref-6">[6]</a></sup>.</p>
+</blockquote>
+<p>The <em>qualified agency</em> will also need to see what the model is actually doing. UK AISI initially received reasoning summaries; its later access to unredacted traces was limited to a small group<sup class="fn"><a id="cite-11-3" href="#ref-11">[11]</a></sup>. Anthropic Public Benefit Corporation's <em>employee-like</em> evaluators still work under information exclusions and redaction rules the corporation controls<sup class="fn"><a id="cite-10-3" href="#ref-10">[10]</a></sup>. So, if interpretability is this <em>urgent</em>, why are independent researchers still being treated as people who need permission to know what they are looking at? If they want more institutions governing the work, then at least make it possible for more of us to actually do it.</p>
+<p>Part 2 does name its <em>authoritarian states</em>, though. Alongside chip and equipment export controls, it asks for "blocks on remote access to datacenters by China."<sup class="fn"><a id="cite-6-10" href="#ref-6">[6]</a></sup> Who rents a remote datacenter? Not the People's Republic of China. A startup does. And in footnote 2, the White House is applauded for setting up an incident reporting hotline with China: the actual state gets a <em>hotline</em>, and the private company gets its compute cut off<sup class="fn"><a id="cite-14-1" href="#ref-14">[14]</a></sup>.</p>
+<p>The <em>authoritarian states</em>, apparently, come in two kinds. In 2025, Dario Amodei told his own employees, on Slack, that taking money from Gulf states would likely "enrich dictators"<sup class="fn"><a id="cite-15-1" href="#ref-15">[15]</a></sup> - and Anthropic Public Benefit Corporation took the money anyway<sup class="fn"><a id="cite-15-2" href="#ref-15">[15]</a></sup>. The employee who let the rest of us read that message was, according to former staff speaking to the Washington Post, investigated and fired<sup class="fn"><a id="cite-15-3" href="#ref-15">[15]</a></sup>. Gulf sovereign wealth is fine; a Beijing startup is a national security threat; and whoever shows the difference is a <em>leaker</em>.</p>
+<p>The same logic runs through their September 2026 threat intelligence report. Five research teams - registered institutions that had applied through Claude for Life Sciences under their own names - were banned. The report asserts no harmful intent in any of them, and admits that this kind of research is the same research that yields vaccines and cures. The stated reason was violating the <em>Supported Regions Policy</em>. Not what they did; where they were. And when the bans pushed them onto fresh identities and zero-data-retention routes, the report filed that, too, as a success<sup class="fn"><a id="cite-16-1" href="#ref-16">[16]</a></sup>.</p>
+<p>Finally, Beijing Dark Side of The Moon Artificial Intelligence Science and Technology Corporation Co., Ltd. is <em>not</em> the Chinese Communist Party. I oppose the latter, including what it does to the people living under it, and that is precisely why I refuse to treat every researcher working there as an extension of it. Anthropic Public Benefit Corporation's ownership rule does not require the excluded company to be state-owned<sup class="fn"><a id="cite-1-2" href="#ref-1">[1]</a></sup>. The company loses access, whilst the government gets a <em>hotline</em><sup class="fn"><a id="cite-14-2" href="#ref-14">[14]</a></sup>. How is cutting those people off from these tools supposed to make them any less dependent on that government?</p>
+<blockquote class="quote">
+<p>You can criticize our judgment or our execution, but I know (because I was there and personally driving it) that we had a clear, coherent strategy for trying to get the strongest bill it was possible to get.  Yet we got attacked by both sides: certainly by the anti-regulatory side (one investor made over-the-top, mafia-style threats demanding we oppose the bill completely), but more surprisingly by the AI safety community, a lot of which I think simply didn’t understand the actual political situation the bill was in.  At the same time, my impression is that by overreaching with a bill that was too strong, and making it too tribal on social media, the AI safety community unintentionally helped to create a long-lasting, tribally polarized, anti-regulatory coalition, which shaped a lot of the environment in 2025 and 2026.  My view continues to be that Anthropic’s more measured approach would have been the better one<sup class="fn"><a id="cite-17-1" href="#ref-17">[17]</a></sup>.</p>
+</blockquote>
+<p>For Anthropic Public Benefit Corporation, I do not doubt that Anthropic Public Benefit Corporation had a <em>clear, coherent strategy</em>. You were <em>there</em>, and <em>personally driving it</em><sup class="fn"><a id="cite-17-2" href="#ref-17">[17]</a></sup>. I am asking why its preferred rules should become the conditions under which everyone else develops frontier AI. The people being shut out of models, compute, and the evidence used to govern them have reasons to oppose it that deserve an answer. I'm very, very much, tired of those objections being explained away as people failing to understand the politics, whilst the corporation making those decisions gets to call its own approach <em>more measured</em>. Your <em>judgment</em> is precisely what is being criticized.</p>
+<ul class="refs">
+<li id="ref-1"><a class="n" href="#cite-1-1" aria-label="Back to [1] in the text">[1]</a> <div>Anthropic's ownership and regional restrictions<ul><li>"Updating restrictions of sales to unsupported regions" (<strong>Sep 4, 2025</strong>, rather than July), covering more than 50% direct or indirect ownership by companies headquartered in unsupported regions: <a href="https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions">https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions</a></li></ul></div></li>
+<li id="ref-2"><a class="n" href="#cite-2-1" aria-label="Back to [2] in the text">[2]</a> <div>Reasoning summaries and anti-distillation measures<ul><li>"Strengthening our defenses against distillation attacks" (Oct 12, 2026), on training models from outputs, summarized reasoning, and anti-distillation classifiers: <a href="https://www.anthropic.com/news/distillation-defenses">https://www.anthropic.com/news/distillation-defenses</a></li><li class="more">Distillation involves training another model on outputs; reading API responses alone is not distillation.</li></ul></div></li>
+<li id="ref-3"><a class="n" href="#cite-3-1" aria-label="Back to [3] in the text">[3]</a> <div>Anthropic's own evaluation incidents<ul><li>"Investigating three real-world incidents in our cybersecurity evaluations" (Jul 30, 2026), unauthorized actions during evaluations with the usual deployment classifiers disabled: <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals">https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals</a></li></ul></div></li>
+<li id="ref-4"><a class="n" href="#cite-4-1" aria-label="Back to [4] in the text">[4]</a> <div>Access to cyber capabilities<ul><li>"Expanding the Cyber Verification Program" (Oct 6, 2026), individual researchers eligible for Defense Access; Red Team and Specialized Access for organizations: <a href="https://www.anthropic.com/news/cyber-verification-program">https://www.anthropic.com/news/cyber-verification-program</a></li></ul></div></li>
+<li id="ref-5"><a class="n" href="#cite-5-1" aria-label="Back to [5] in the text">[5]</a> <div>Hugging Face's investigation<ul><li>"Anatomy of a Frontier Lab Agent Intrusion" (Jul 27, 2026), Opus/Fable refusals and the move to self-hosted GLM-5.2: <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">https://huggingface.co/blog/agent-intrusion-technical-timeline</a></li></ul></div></li>
+<li id="ref-6"><a class="n" href="#cite-6-1" aria-label="Back to [6] in the text">[6]</a> <div>Amodei's proposed rules and voluntary commitments<ul><li>"We Must Pace the Frontier, Part 2" (Nov 2026), source of the five policy quotations, three-step plan, and China proposal: <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">https://darioamodei.com/post/we-must-pace-the-frontier-part-2</a></li><li class="more">Restricted clusters already support sensitive inference and training; moving research into similar environments is <strong>planned</strong>. The <strong>14-day</strong> restriction concerns capability R&amp;D using new models; the separate pretraining delay is <strong>at least six weeks</strong>.</li></ul></div></li>
+<li id="ref-7"><a class="n" href="#cite-7-1" aria-label="Back to [7] in the text">[7]</a> <div>Published interpretability research<ul><li>"Tracing the thoughts of a large language model" (Mar 27, 2025), linking two publicly released interpretability papers: <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">https://www.anthropic.com/research/tracing-thoughts-language-model</a></li></ul></div></li>
+<li id="ref-8"><a class="n" href="#cite-8-1" aria-label="Back to [8] in the text">[8]</a> <div>Moonshot's open weights<ul><li>Kimi K3.1 Pro release principles and evaluations: <a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">https://www.kimi.com/en/blog/kimi-k3-1-pro</a></li><li>Model card and downloadable weights: <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">https://huggingface.co/moonshotai/Kimi-K3.1-Pro</a></li><li class="more">These document release policy and availability, rather than measuring an overall reduction in societal AI risk.</li></ul></div></li>
+<li id="ref-9"><a class="n" href="#cite-9-1" aria-label="Back to [9] in the text">[9]</a> <div>Remote compute restrictions and Moonshot<ul><li>The Information (Nov 19, 2026), Moonshot's canceled $150 million Indonesian compute deal: <a href="https://www.theinformation.com/articles/chinas-moonshot-ai-scraps-150-million-deal-access-nvidia-chips-indonesia">https://www.theinformation.com/articles/chinas-moonshot-ai-scraps-150-million-deal-access-nvidia-chips-indonesia</a></li><li>BIS, "BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology" (Nov 16, 2026): <a href="https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology">https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology</a></li><li>"Addressing Remote Access to Advanced Semiconductors" (Nov 19, 2026): <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm">https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm</a></li><li class="more">Amodei's advocacy appears in [6]; these sources do not establish that he caused the cancellation.</li></ul></div></li>
+<li id="ref-10"><a class="n" href="#cite-10-1" aria-label="Back to [10] in the text">[10]</a> <div>Embedded evaluators and access limits<ul><li>"An update on independent evaluators" (Oct 15–16, 2026), six METR staff, information exclusions, company-controlled redaction categories, and separation from other METR staff: <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">https://www.anthropic.com/news/an-update-on-independent-evaluators</a></li></ul></div></li>
+<li id="ref-11"><a class="n" href="#cite-11-1" aria-label="Back to [11] in the text">[11]</a> <div>UK AISI's access to reasoning<ul><li>Initial incident report (Aug 4, 2026), §§4.2.1 and 7.2, analysis relying on API reasoning summaries: <a href="https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf">https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf</a></li><li>Later alignment investigation, executive summary, unredacted transcripts accessible to a small group of researchers: <a href="https://arxiv.org/html/2611.10030v1">https://arxiv.org/html/2611.10030v1</a></li></ul></div></li>
+<li id="ref-12"><a class="n" href="#cite-12-1" aria-label="Back to [12] in the text">[12]</a> <div>The White House Accord<ul><li>"White House Accord on Super Intelligence" (Sep 29, 2026), commitment 3 on independent external assessment: <a href="https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence">https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence</a></li></ul></div></li>
+<li id="ref-13"><a class="n" href="#cite-13-1" aria-label="Back to [13] in the text">[13]</a> <div>Bartz v. Anthropic<ul><li>Final approval order (Jul 20, 2026), <strong>$1.5 billion settlement fund</strong>: <a href="https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/">https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/</a></li><li>Official payment schedule, with payments in installments: <a href="https://www.anthropiccopyrightsettlement.com/">https://www.anthropiccopyrightsettlement.com/</a></li><li>Bloomsbury's confirmed first payment (Dec 7, 2026): <a href="https://www.bloomsbury-ir.co.uk/media/press_releases/2026/071226.asp">https://www.bloomsbury-ir.co.uk/media/press_releases/2026/071226.asp</a></li><li>U.S. Copyright Office summary of the earlier fair-use ruling, distinguishing model training from acquiring and retaining pirated library copies: <a href="https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf">https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf</a></li></ul></div></li>
+<li id="ref-14"><a class="n" href="#cite-14-1" aria-label="Back to [14] in the text">[14]</a> <div>The U.S.–China incident channel<ul><li>White House state-visit fact sheet (Sep 25, 2026), the Super Intelligence Dialogue and bilateral incident communication channel praised in Part 2's footnote 2: <a href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/">https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/</a></li></ul></div></li>
+<li id="ref-15"><a class="n" href="#cite-15-1" aria-label="Back to [15] in the text">[15]</a> <div>Gulf funding, the Slack memo, and the leak investigation<ul><li>Kylie Robison, WIRED, "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All" (Jul 21, 2025): <a href="https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/">https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/</a></li><li>Anthropic's Series F announcement (Sep 2, 2025), naming Qatar Investment Authority: <a href="https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation">https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation</a></li><li>Anthropic's Series G announcement (Feb 12, 2026), naming MGX as a co-lead and QIA as a significant investor: <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation">https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation</a></li><li>Washington Post (Nov 22, 2026), one former employee's account of the investigation and firing; Anthropic declined comment: <a href="https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/">https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/</a></li></ul></div></li>
+<li id="ref-16"><a class="n" href="#cite-16-1" aria-label="Back to [16] in the text">[16]</a> <div>The September biological-research cases<ul><li>Anthropic's September 2026 threat intelligence report, §05: <a href="https://www.anthropic.com/threat-intelligence-report-september-2026">https://www.anthropic.com/threat-intelligence-report-september-2026</a></li><li class="more"><strong>Five case studies</strong>, including resellers; no documented real-name Claude for Life Sciences applications. Cases 2–3 describe randomized identities. Regional bans are explicit in cases 4–5; the report also cites research-content concerns. Fresh identities and continued ZDR access concern case 1, where ZDR use preceded the ban.</li></ul></div></li>
+<li id="ref-17"><a class="n" href="#cite-17-1" aria-label="Back to [17] in the text">[17]</a> <div>Amodei's account of Anthropic's legislative strategy<ul><li>Reply on X, discussing SB 1047 and the company's "more measured approach": <a href="https://x.com/DarioAmodei/status/2129813875638100084">https://x.com/DarioAmodei/status/2129813875638100084</a></li><li>Readable copy: <a href="https://teapaw.org/DarioAmodei/status/2129813875638100084">https://teapaw.org/DarioAmodei/status/2129813875638100084</a></li></ul></div></li>
+</ul>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<span class="chip handle">@mercuriusdream</span>
+<a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+<a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
+</footer>
+</div>
+<script>
+const share = document.querySelector('.share');
+const label = share.querySelector('span');
+let timer;
+share.addEventListener('click', async () => {
+  const url = 'https://mercuriusdream.com/you-must-face-the-frontier-part-3/';
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: url });
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  label.textContent = 'Copied';
+  share.classList.add('done');
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    label.textContent = '';
+    share.classList.remove('done');
+  }, 900);
+});
+
+// One preview card for every citation: its reference entry, above the mark.
+const pop = Object.assign(document.createElement('div'), { className: 'pop', id: 'pop', hidden: true });
+pop.setAttribute('role', 'tooltip');
+document.body.append(pop);
+let anchor = null;
+let hideTimer;
+let pointer = 'mouse';
+
+const hide = () => {
+  clearTimeout(hideTimer);
+  anchor?.removeAttribute('aria-describedby');
+  anchor = null;
+  pop.hidden = true;
+};
+const hideSoon = () => {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hide, 150);
+};
+const show = a => {
+  clearTimeout(hideTimer);
+  if (anchor === a) return;
+  hide();
+  pop.innerHTML = document.getElementById(a.hash.slice(1)).querySelector('div').innerHTML;
+  pop.hidden = false;
+  anchor = a;
+  a.setAttribute('aria-describedby', 'pop');
+  const col = a.closest('.text').getBoundingClientRect();
+  const at = a.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  const h = pop.offsetHeight;
+  const left = Math.min(Math.max(at.left + at.width / 2 - w / 2, col.left), col.right - w);
+  const top = at.top - h - 8 >= 8 ? at.top - h - 8 : at.bottom + 8;
+  pop.style.left = `${left + scrollX}px`;
+  pop.style.top = `${top + scrollY}px`;
+};
+
+for (const a of document.querySelectorAll('.text .fn a')) {
+  a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(a));
+  a.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+  a.addEventListener('focus', () => a.matches(':focus-visible') && show(a));
+  a.addEventListener('blur', hideSoon);
+  // Touch: the first tap previews, a second tap on the same mark jumps to the entry.
+  a.addEventListener('click', e => {
+    if (pointer === 'mouse' || anchor === a) return hide();
+    e.preventDefault();
+    show(a);
+  });
+}
+// Back links: a reference's [n] returns to the citation you followed, else its first use.
+const cameFrom = {};
+for (const a of document.querySelectorAll('.text p .fn a')) {
+  a.addEventListener('click', e => {
+    if (!e.defaultPrevented) cameFrom[a.hash] = a.id;
+  });
+}
+for (const n of document.querySelectorAll('.refs a.n')) {
+  n.addEventListener('click', e => {
+    const id = cameFrom['#' + n.parentElement.id];
+    if (!id) return;
+    e.preventDefault();
+    location.hash = id;
+  });
+}
+
+pop.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+pop.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+document.addEventListener('pointerdown', e => {
+  pointer = e.pointerType;
+  if (anchor && !pop.contains(e.target) && !anchor.contains(e.target)) hide();
+}, true);
+document.addEventListener('keydown', e => e.key === 'Escape' && hide());
+addEventListener('resize', hide);
+</script>
+</body>
+</html>

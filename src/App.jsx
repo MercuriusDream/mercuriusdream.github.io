@@ -17,6 +17,7 @@ const WORK = [
 // the essay's; under a pointer it waits beneath it until the pointer or the focus reaches the essay
 // (styles.css).
 const ESSAYS = [
+  { name: 'You Must Face the Frontier, Part 3', href: '/you-must-face-the-frontier-part-3/' },
   {
     name: "The Defender's Widowmaker",
     href: '/defenders-widowmaker/',
