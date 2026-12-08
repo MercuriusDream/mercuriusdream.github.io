@@ -2,6 +2,8 @@
 
 *December 2026*
 
+*Original ctx shall refer to the ["We Must Pace the Frontier, Part 2"](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)*
+
 Arena Safety Leaderboard, open-weight models. Harmful compliance rate. Lower is safer.
 
 | Rank | Model | Lab | Harmful compliance rate |
