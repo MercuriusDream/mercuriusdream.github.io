@@ -185,9 +185,10 @@ html[data-veil='csat']::before {
 }
 
 /* Leaving for another site. The page fogs over, and the dialog's plane grows out of the link that
-   was pressed and folds back into it (morph.js). Its buttons stand one step up from its plane, as
-   the home page's work buttons do from the base; Open is the one to press, and Cancel is a plane
-   only under the pointer or the focus, as the social links are.
+   was pressed and folds back into it (morph.js). Everything in it keeps to one column: the question,
+   the address when it says more than the host, and the two buttons side by side, filling the column
+   edge to edge. Open stands one step up from the dialog's plane, as the home page's work buttons do
+   from the base; Cancel is a plane only under the pointer or the focus, as the social links are.
 
    Every page here shows it, and they name their colours two ways: the home page's (src/styles.css)
    come first, and an essay's after them. */
@@ -204,6 +205,11 @@ html[data-veil='csat']::before {
   background: none;
   font: 400 1.0625rem / 1.6 var(--font);
   overflow-wrap: anywhere;
+}
+
+/* Focused itself when a pointer opened it (morph.js): no ring, it is the whole dialog. */
+.leave:focus {
+  outline: none;
 }
 
 .leave::before {
@@ -228,11 +234,10 @@ html[data-veil='csat']::before {
   animation-name: morph-vanish;
 }
 
-/* The planes of the buttons sit as far from the dialog's edge below as from its side. */
 .leave-body {
   display: grid;
   gap: 0.25rem;
-  padding: 1.5rem 1.5rem 0.75rem;
+  padding: 1.5rem;
 }
 
 .leave p {
@@ -246,12 +251,11 @@ html[data-veil='csat']::before {
   line-break: anywhere;
 }
 
-/* The planes hang outside the ink line. */
 .leave-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
-  margin: 1rem -0.75rem 0;
+  margin-top: 1.25rem;
 }
 
 .leave-button {
@@ -259,6 +263,7 @@ html[data-veil='csat']::before {
   isolation: isolate;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: var(--work-height, 2.5rem);
   padding: 0.5rem 0.75rem;
   border: 0;

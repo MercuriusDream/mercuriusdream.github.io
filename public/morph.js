@@ -651,10 +651,10 @@
       opening
         ? el.animate({ opacity: [0, 1] }, { ...plane, duration: duration * 0.15 })
         : el.animate({ opacity: [1, 0] }, { ...plane, duration: duration * 0.3, delay: duration * 0.7 }),
-      // In as a page's contents arrive (morph-arrive in morph.css); out within the first frames,
-      // before the plane has left them.
+      // In once the plane is nearly round them, so they never stand outside it; out within the
+      // first frames, before the plane has left them.
       opening
-        ? el.firstElementChild.animate({ opacity: [0, 0, 1], offset: [0, 0.25, 1] }, { duration, fill: 'both' })
+        ? el.firstElementChild.animate({ opacity: [0, 0, 1, 1], offset: [0, 0.55, 0.85, 1] }, { duration, fill: 'both' })
         : el.firstElementChild.animate({ opacity: [1, 0] }, { duration: duration * 0.1, fill: 'both' }),
     ];
   }
@@ -666,8 +666,10 @@
     return /^https?:$/.test(a.protocol) && a.origin !== location.origin;
   }
 
-  // What the dialog shows of an address: without https://, and with escapes like %20 read back.
+  // What the dialog shows of an address below its host: nothing, when the address is only the host;
+  // else the address without https://, and with escapes like %20 read back.
   function shown(url) {
+    if (url.pathname === '/' && !url.search && !url.hash) return '';
     const text = url.href.replace(/^https:\/\//, '');
     try {
       return decodeURI(text);
@@ -682,6 +684,7 @@
     if (asking) return asking;
     const el = document.createElement('dialog');
     el.className = 'leave';
+    el.tabIndex = -1;
     el.setAttribute('aria-labelledby', 'leave-title');
     el.setAttribute('aria-describedby', 'leave-url');
     el.innerHTML =
@@ -732,13 +735,21 @@
     if (el.open) return;
     const url = new URL(link.href);
     el.querySelector('.leave-title').textContent = `Open ${url.host.replace(/^www\./, '')}?`;
-    el.querySelector('.leave-url').textContent = shown(url);
+    const below = el.querySelector('.leave-url');
+    below.textContent = shown(url);
+    below.hidden = !below.textContent;
     go.href = url.href;
     asking.link = link;
     // The page holds still under it; a page that scrolls keeps its scrollbar's room.
     root.dataset.leaving = root.scrollHeight > root.clientHeight ? 'gutter' : '';
+    // Opened from the keyboard (a click with no presses behind it), Open takes the focus, ready for
+    // Enter. Opened by a pointer, the dialog itself does, so no ring is drawn round Open for a press
+    // that never came from the keys; Tab reaches Open from there.
+    const keys = event.detail === 0;
+    el.toggleAttribute('autofocus', !keys);
+    go.toggleAttribute('autofocus', keys);
     el.showModal();
-    go.focus();
+    (keys ? go : el).focus();
     asking.moving = fold(el, link, true);
   });
 })();
