@@ -306,10 +306,11 @@ h1 rt {
 /* What I did and what I wrote: one line, each half a work button holding a group of them. Their
    planes hang outside the ink line as the others do, so the line starts on the title's edge, and each
    half's first words are quieter than its last. Pressing one grows the group's plane out of it, under
-   the line, and it folds back in (App.jsx); what is below makes room. Open, the button rests pressed,
+   the line, and it folds back in (App.jsx). Open, the button rests pressed,
    and the group's buttons stand one step up from its plane, as the leave dialog's do; their labels
    keep to the ink line. */
 .folds {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -334,14 +335,21 @@ h1 rt {
   background: var(--plane-control-hover);
 }
 
+/* An open group lies over what is below the line, so nothing moves: the social links, and on a short
+   screen the footer. */
 .fold-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: calc(var(--space-2) * -1);
+  right: calc(var(--space-2) * -1);
+  z-index: 1;
   isolation: isolate;
-  position: relative;
-  order: 1;
-  flex-basis: calc(100% + 2 * var(--space-2));
-  margin-inline: calc(var(--space-2) * -1);
   padding: var(--space-2);
   border-radius: var(--radius-floor);
+}
+
+.profile:has(.fold-panel:not([hidden])) {
+  z-index: 4;
 }
 
 .fold-panel .work-list {

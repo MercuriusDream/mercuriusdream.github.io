@@ -105,8 +105,6 @@ function Folds() {
   useEffect(() => {
     const el = folds.current;
     const open = () => el.querySelector('[aria-expanded="true"]');
-    // On narrow screens a press elsewhere is as likely a scroll as a choice, so it leaves the group be.
-    const narrow = matchMedia('(max-width: 56.25em)');
     const key = event => {
       const button = open();
       if (event.key !== 'Escape' || !button || document.querySelector('dialog[open]')) return;
@@ -115,14 +113,15 @@ function Folds() {
     };
     const away = event => {
       const button = open();
-      if (!button || narrow.matches || el.contains(event.target) || event.target.closest?.('dialog')) return;
+      if (!button || el.contains(event.target) || event.target.closest?.('dialog')) return;
       flip(button, false);
     };
     document.addEventListener('keydown', key);
-    document.addEventListener('pointerdown', away);
+    // A click, not a press: a finger that only scrolls the page leaves the group open.
+    document.addEventListener('click', away);
     return () => {
       document.removeEventListener('keydown', key);
-      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('click', away);
     };
   }, []);
 
