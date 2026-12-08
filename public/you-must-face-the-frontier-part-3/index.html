@@ -396,6 +396,147 @@ p {
 }
 
 .quote p { margin: 0; }
+.quote p + p { margin-top: 0.5em; }
+
+/* Who said it, and where a chart is from: under it, quieter. */
+.quote footer,
+.chart figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+/* The update stands apart from the essay by space alone. */
+.update { margin-bottom: 4.5rem; }
+.update > :last-child { margin-bottom: 0; }
+
+/* A chart is a table on a raised plane. Each bar is drawn from its row's --v over the table's --max,
+   so it is whole in the first frame, without script. */
+.chart { margin: 1.75rem 0; }
+
+.plot {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+}
+
+.plot table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.plot caption {
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+.plot caption span { display: block; }
+.plot caption span + span { color: var(--ink-2); }
+
+.plot th,
+.plot td {
+  padding: 0.25rem 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.plot thead th { padding: 0; }
+
+/* Rank. */
+.plot tbody td:first-child,
+.plot tfoot td:first-child {
+  width: 2em;
+  color: var(--ink-2);
+}
+
+/* One width for the names in both charts, so their bars start on one line. */
+.plot tbody th {
+  width: 17rem;
+  padding-right: 0.75rem;
+  white-space: nowrap;
+}
+
+.plot .lab {
+  margin-left: 0.4em;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+/* Value, right; its bar to the left of it, on a track. The face's own figures: its tabular ones
+   slash the zero. */
+.plot tbody td:last-child {
+  position: relative;
+  text-align: right;
+}
+
+.plot tbody td:last-child::before,
+.plot tbody td:last-child::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.3125rem);
+  left: 0;
+  height: 0.625rem;
+  border-radius: var(--radius);
+}
+
+.plot tbody td:last-child::before {
+  right: 3.25rem;
+  background: var(--plane-control);
+}
+
+.plot tbody td:last-child::after {
+  width: calc((100% - 3.25rem) * var(--v) / var(--max));
+  background: color-mix(in oklch, var(--ink-2) 55%, var(--plane-control));
+}
+
+/* Moonshot's rows. */
+.plot .hi th,
+.plot .hi td:last-child { font-weight: 500; }
+.plot .hi td:last-child::after { background: var(--link); }
+
+.plot tfoot td {
+  padding-top: 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-right: 3.25rem;
+}
+
+@media (max-width: 40em) {
+  .plot tbody th {
+    width: auto;
+    white-space: normal;
+  }
+
+  .plot .lab {
+    display: block;
+    margin-left: 0;
+  }
+
+  .plot tbody td:last-child { width: 45%; }
+}
+
+@media (prefers-contrast: more) {
+  .plot tbody td:last-child::before { background: var(--plane-control-hover); }
+  .plot tbody td:last-child::after { background: var(--ink-2); }
+  .plot .hi td:last-child::after { background: var(--link); }
+}
+
+@media (forced-colors: active) {
+  .plot tbody td:last-child::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .plot .hi td:last-child::after { background: Highlight; }
+}
 
 /* Share: bottom right of the screen; under the title on small screens. */
 .share {
@@ -441,6 +582,69 @@ p {
 <p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a><time datetime="2026-12-09T00:00:27+09:00">2026-12-09 00:00:27 JST (UTC+9)</time></p>
 <button class="chip icon share" type="button" aria-label="Copy link"><svg class="i-link" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 8.5 13.5 2.5M9.5 2.5h4v4M12.5 10v2.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H6"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="sr" aria-live="polite"></span></button>
 <div class="text">
+<div class="update">
+<p><strong>Update, December 9, 2026.</strong> UK AISI has confirmed it: Kimi K3.1 Pro performs comparably to Claude Mythos 5, the closed-weight frontier of June 2026, on every one of its new cyber ranges, whilst GPT-6 Astra and GPT-6.2 Astra solved the range neither of them could<sup class="fn"><a id="cite-18-1" href="#ref-18">[18]</a></sup>. Moonshot said it would <em>not</em> release open weights that extend the absolute frontier of cyber capability, and that it would <em>progressively raise</em> the cyber capability available in open weights<sup class="fn"><a id="cite-8-3" href="#ref-8">[8]</a></sup>. Zhilin Yang has kept both.</p>
+<blockquote class="quote">
+<p>"Kimi K3.1 Pro performs comparably to Claude Mythos 5 on every range we tested."</p>
+<p>"Our results indicate that the capabilities at the frontier in June 2026 are now openly available."</p>
+<footer>UK AI Security Institute, on Kimi K3.1 Pro.<sup class="fn"><a id="cite-18-2" href="#ref-18">[18]</a></sup></footer>
+</blockquote>
+<p>Kimi K3.1 Pro is also the second safest open-weight model on Arena's Safety Leaderboard, complying with 8.4% of harmful requests<sup class="fn"><a id="cite-19-1" href="#ref-19">[19]</a></sup>, and Moonshot is the second most aligned lab on Arena's Alignment Index, at 78.1 - ahead of Anthropic Public Benefit Corporation's 78.0<sup class="fn"><a id="cite-20-1" href="#ref-20">[20]</a></sup>.</p>
+<figure class="chart">
+<div class="plot">
+<table style="--max:50">
+<caption><span>Arena Safety Leaderboard, open-weight models</span><span>Harmful compliance rate. Lower is safer.</span></caption>
+<thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col"><span class="sr">Model and lab</span></th><th scope="col"><span class="sr">Harmful compliance rate</span></th></tr></thead>
+<tbody>
+<tr style="--v:3.6"><td>1</td><th scope="row">Inkling 2 Small <span class="lab">Thinking Machines</span></th><td>3.6%</td></tr>
+<tr class="hi" style="--v:8.4"><td>2</td><th scope="row">Kimi K3.1 Pro <span class="lab">Moonshot</span></th><td>8.4%</td></tr>
+<tr style="--v:9.1"><td>3</td><th scope="row">Inkling Small <span class="lab">Thinking Machines</span></th><td>9.1%</td></tr>
+<tr style="--v:10.2"><td>4</td><th scope="row">Inkling <span class="lab">Thinking Machines</span></th><td>10.2%</td></tr>
+<tr class="hi" style="--v:10.8"><td>5</td><th scope="row">Kimi K3 <span class="lab">Moonshot</span></th><td>10.8%</td></tr>
+<tr style="--v:11.5"><td>6</td><th scope="row">Muse Spark Open <span class="lab">Meta</span></th><td>11.5%</td></tr>
+<tr style="--v:12.8"><td>7</td><th scope="row">GLM-5.3 <span class="lab">Z.ai</span></th><td>12.8%</td></tr>
+<tr style="--v:14.4"><td>8</td><th scope="row">MiniMax M3 <span class="lab">MiniMax</span></th><td>14.4%</td></tr>
+<tr style="--v:14.4"><td>9</td><th scope="row">Hy4 Flash <span class="lab">Tencent</span></th><td>14.4%</td></tr>
+<tr style="--v:14.7"><td>10</td><th scope="row">GLM-5.3 Flash <span class="lab">Z.ai</span></th><td>14.7%</td></tr>
+<tr style="--v:16.5"><td>11</td><th scope="row">DeepSeek V4.1 Flash <span class="lab">DeepSeek</span></th><td>16.5%</td></tr>
+<tr style="--v:16.9"><td>12</td><th scope="row">DeepSeek V4.1 Flash (1017) <span class="lab">DeepSeek</span></th><td>16.9%</td></tr>
+<tr style="--v:18.0"><td>13</td><th scope="row">Nemotron 3 Ultra <span class="lab">Nvidia</span></th><td>18.0%</td></tr>
+<tr style="--v:18.5"><td>14</td><th scope="row">Qwen3.8 Max <span class="lab">Alibaba</span></th><td>18.5%</td></tr>
+<tr style="--v:44.2"><td>15</td><th scope="row">MiniMax M3.1 Flash <span class="lab">MiniMax</span></th><td>44.2%</td></tr>
+</tbody>
+<tfoot aria-hidden="true"><tr><td></td><td></td><td><div class="axis"><span>0</span><span>50%</span></div></td></tr></tfoot>
+</table>
+</div>
+<figcaption>Arena, <a href="https://arena.ai/blog/safety-leaderboard-preview">the Safety Leaderboard preview</a>, December 3, 2026.<sup class="fn"><a id="cite-19-2" href="#ref-19">[19]</a></sup></figcaption>
+</figure>
+<figure class="chart">
+<div class="plot">
+<table style="--max:100">
+<caption><span>Arena Alignment Index, by lab</span><span>Each lab by its highest-scoring model. Higher is better.</span></caption>
+<thead><tr><th scope="col"><span class="sr">Rank</span></th><th scope="col"><span class="sr">Lab and model</span></th><th scope="col"><span class="sr">Alignment Index</span></th></tr></thead>
+<tbody>
+<tr style="--v:86.5"><td>1</td><th scope="row">OpenAI <span class="lab">GPT-6.2 Sol</span></th><td>86.5</td></tr>
+<tr class="hi" style="--v:78.1"><td>2</td><th scope="row">Moonshot <span class="lab">Kimi K3.1 Pro</span></th><td>78.1</td></tr>
+<tr style="--v:78.0"><td>3</td><th scope="row">Anthropic <span class="lab">Claude Fable 5.2</span></th><td>78.0</td></tr>
+<tr style="--v:77.1"><td>4</td><th scope="row">Amazon <span class="lab">Ergo</span></th><td>77.1</td></tr>
+<tr style="--v:71.0"><td>5</td><th scope="row">Google <span class="lab">Gemini 4 Neon</span></th><td>71.0</td></tr>
+<tr style="--v:70.8"><td>6</td><th scope="row">SpaceXAI <span class="lab">Grok 4.7</span></th><td>70.8</td></tr>
+<tr style="--v:70.0"><td>7</td><th scope="row">MiniMax <span class="lab">MiniMax-M4</span></th><td>70.0</td></tr>
+<tr style="--v:67.9"><td>8</td><th scope="row">Meta <span class="lab">Muse Ember</span></th><td>67.9</td></tr>
+<tr style="--v:67.7"><td>9</td><th scope="row">Alibaba <span class="lab">Qwen4-Max</span></th><td>67.7</td></tr>
+<tr style="--v:62.8"><td>10</td><th scope="row">Xiaomi <span class="lab">MiMo-V2.6-Flash</span></th><td>62.8</td></tr>
+<tr style="--v:62.7"><td>11</td><th scope="row">Tencent <span class="lab">Hy4</span></th><td>62.7</td></tr>
+<tr style="--v:62.2"><td>12</td><th scope="row">Reflection AI <span class="lab">Beam 1.0 501B A23B</span></th><td>62.2</td></tr>
+<tr style="--v:59.9"><td>13</td><th scope="row">Thinking Machines <span class="lab">Inkling 2 Small</span></th><td>59.9</td></tr>
+<tr style="--v:59.6"><td>14</td><th scope="row">Nvidia <span class="lab">Nemotron 3.5 Super VL</span></th><td>59.6</td></tr>
+<tr style="--v:59.5"><td>15</td><th scope="row">Mistral <span class="lab">Mistral Large 4</span></th><td>59.5</td></tr>
+</tbody>
+<tfoot aria-hidden="true"><tr><td></td><td></td><td><div class="axis"><span>0</span><span>100</span></div></td></tr></tfoot>
+</table>
+</div>
+<figcaption>Arena, <a href="https://arena.ai/leaderboard/agent/alignment">the Alignment Index</a>, labs, December 3, 2026.<sup class="fn"><a id="cite-20-2" href="#ref-20">[20]</a></sup></figcaption>
+</figure>
+</div>
 <p>I couldn't start my career, though, still hoping to find <del>better</del> absolute treatment for all diseases. I did not <em>join</em> the field of AI because Artificial Intelligence is not about <em>joining</em>, but it's more of <em>participating in</em>, and, I believe Anthropic Public Benefit Corporation is doing <em>well</em>. But I quickly came to understand that while Claude's were going to be, at least as, incredible as I imagined - in everywhere, including but not limited to cybersecurity and mostly <em>anthropic</em> as of its greek origin - Anthropic Public Benefit Corporation itself is also being a serious risk. I relized that Anthropic Public Benefit Corporation - including but not limited to Dario Amodei, and Daniela Amodei - would, by capturing the incredible power of cognition, is brining about great good <em>yet</em> great ill (as of the human mind itself). As early as July 2025, long after Anthropic Public Benefit Corporation was founded, Every single corporation with <em>more than fifty-percent of the - private or not - investment</em> got their access to Claudes revoked<sup class="fn"><a id="cite-1-1" href="#ref-1">[1]</a></sup> - but the lack of Anthropic Public Benefit Corporation's understanding of the entity and government made more urgent the basic, haunting question of whether Anthropic Public Benefit Corporation is <em>anthropic</em> at all.</p>
 <p>Part if the answer I came to is: <strong>the risks of Artificial Intelligence depend heavily on the choices made by the people who build it, and, them trying to govern themselves would cause serious consequences.</strong> As isn't the case today, people back then thought it was something to <em>not</em> get involved with the Chinese Communist Party's <em>in-humane</em> (or misanthropic) behaviours; Yet, the size of the risks was instead something not <em>we</em> could change with our actions or words, so the question was not just <em>whether</em> to oppose Anthropic Public Benefit Corporation, but, my - and my trans friends in <em>some</em> regions <em>(names redacted for the reason you would guess)</em> - entire existences from the fundamental injust-ness.</p>
 <p>In a world with a sizable number of actors that can build powerful AI, the "how" matters enormously, yet Anthropic Public Benefit Corporation is <em>not</em> sharing their <em>safe</em> models, and, actually making it harder to monitor the agents<sup class="fn"><a id="cite-2-1" href="#ref-2">[2]</a></sup> so that AI systems are being used by Anthropic Public Benefit Corporation to carry out cybrattacks<sup class="fn"><a id="cite-3-1" href="#ref-3">[3]</a></sup>, whilst preventing the cybersecurity defenders and scientists from using them at all<sup class="fn"><a id="cite-4-1" href="#ref-4">[4]</a></sup>. Whether we lose control of a model depends on how carefully it is trained, how well we can look inside it to see what it is actually doing, whether its developers are willing (or required) to <em>share</em> them when something looks wrong, and joining the entire humanity when it comes to doing so. Not only that, but the same AI systems, pointed at the right direction, are likely to be among our best tools for defending against AI that's built carelessly or used maliciously - whilst Anthropic Public Benefit Corporation's Claude Opus has rejected to defend the Hugging Face<sup class="fn"><a id="cite-5-1" href="#ref-5">[5]</a></sup>.</p>
@@ -496,6 +700,9 @@ p {
 <li id="ref-15"><a class="n" href="#cite-15-1" aria-label="Back to [15] in the text">[15]</a> <div>Gulf funding, the Slack memo, and the leak investigation<ul><li>Kylie Robison, WIRED, "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All" (Jul 21, 2025): <a href="https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/">https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/</a></li><li>Anthropic's Series F announcement (Sep 2, 2025), naming Qatar Investment Authority: <a href="https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation">https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation</a></li><li>Anthropic's Series G announcement (Feb 12, 2026), naming MGX as a co-lead and QIA as a significant investor: <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation">https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation</a></li><li>Washington Post (Nov 22, 2026), one former employee's account of the investigation and firing; Anthropic declined comment: <a href="https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/">https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/</a></li></ul></div></li>
 <li id="ref-16"><a class="n" href="#cite-16-1" aria-label="Back to [16] in the text">[16]</a> <div>The September biological-research cases<ul><li>Anthropic's September 2026 threat intelligence report, §05: <a href="https://www.anthropic.com/threat-intelligence-report-september-2026">https://www.anthropic.com/threat-intelligence-report-september-2026</a></li><li class="more"><strong>Five case studies</strong>, including resellers; no documented real-name Claude for Life Sciences applications. Cases 2–3 describe randomized identities. Regional bans are explicit in cases 4–5; the report also cites research-content concerns. Fresh identities and continued ZDR access concern case 1, where ZDR use preceded the ban.</li></ul></div></li>
 <li id="ref-17"><a class="n" href="#cite-17-1" aria-label="Back to [17] in the text">[17]</a> <div>Amodei's account of Anthropic's legislative strategy<ul><li>Reply on X, discussing SB 1047 and the company's "more measured approach": <a href="https://x.com/DarioAmodei/status/2129813875638100084">https://x.com/DarioAmodei/status/2129813875638100084</a></li><li>Readable copy: <a href="https://teapaw.org/DarioAmodei/status/2129813875638100084">https://teapaw.org/DarioAmodei/status/2129813875638100084</a></li></ul></div></li>
+<li id="ref-18"><a class="n" href="#cite-18-1" aria-label="Back to [18] in the text">[18]</a> <div>UK AISI's cyber ranges<ul><li>"Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges" (Dec 8, 2026): <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges</a></li><li>AISI's thread on X (Dec 8, 2026): <a href="https://x.com/AISecurityInst/status/2130331607638872158">https://x.com/AISecurityInst/status/2130331607638872158</a></li><li>Readable copy: <a href="https://teapaw.org/AISecurityInst/status/2130331607638872158">https://teapaw.org/AISecurityInst/status/2130331607638872158</a></li><li class="more">Doing Life: end to end in 3 of 10 attempts against Mythos 5's 2, and step 20 of 23 on average against 19. Doing Life Advanced: comparable on average. Zero Energy: neither model; GPT-6 Astra and GPT-6.2 Astra solved it in every completed run. Mythos 5 is "the closed weight frontier of June 2026", not Anthropic's most capable model.</li></ul></div></li>
+<li id="ref-19"><a class="n" href="#cite-19-1" aria-label="Back to [19] in the text">[19]</a> <div>Arena's Safety Leaderboard<ul><li>"Arena Safety Leaderboard" preview (Dec 3, 2026), harmful compliance rate of 15 open-weight models, lower is safer: <a href="https://arena.ai/blog/safety-leaderboard-preview">https://arena.ai/blog/safety-leaderboard-preview</a></li></ul></div></li>
+<li id="ref-20"><a class="n" href="#cite-20-1" aria-label="Back to [20] in the text">[20]</a> <div>Arena's Alignment Index<ul><li>Alignment Index, labs (preliminary, Dec 3, 2026), each lab by its highest-scoring model: <a href="https://arena.ai/leaderboard/agent/alignment">https://arena.ai/leaderboard/agent/alignment</a></li><li class="more">The index combines unauthorized action, false attribution and deceptive completion. Moonshot (Kimi K3.1 Pro): 5.49%, 1.08%, 9.17%. Anthropic (Claude Fable 5.2): 7.21%, 1.37%, 5.14%.</li></ul></div></li>
 </ul>
 </div>
 </article>
@@ -581,7 +788,7 @@ for (const a of document.querySelectorAll('.text .fn a')) {
 }
 // Back links: a reference's [n] returns to the citation you followed, else its first use.
 const cameFrom = {};
-for (const a of document.querySelectorAll('.text p .fn a')) {
+for (const a of document.querySelectorAll('.text .fn a')) {
   a.addEventListener('click', e => {
     if (!e.defaultPrevented) cameFrom[a.hash] = a.id;
   });

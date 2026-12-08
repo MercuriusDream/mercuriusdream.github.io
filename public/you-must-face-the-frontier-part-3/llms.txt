@@ -2,6 +2,60 @@
 
 *December 2026*
 
+**Update, December 9, 2026.** UK AISI has confirmed it: Kimi K3.1 Pro performs comparably to Claude Mythos 5, the closed-weight frontier of June 2026, on every one of its new cyber ranges, whilst GPT-6 Astra and GPT-6.2 Astra solved the range neither of them could [18]. Moonshot said it would *not* release open weights that extend the absolute frontier of cyber capability, and that it would *progressively raise* the cyber capability available in open weights [8]. Zhilin Yang has kept both.
+
+> "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on every range we tested."
+>
+> "Our results indicate that the capabilities at the frontier in June 2026 are now openly available."
+>
+> UK AI Security Institute, on Kimi K3.1 Pro. [18]
+
+Kimi K3.1 Pro is also the second safest open-weight model on Arena's Safety Leaderboard, complying with 8.4% of harmful requests [19], and Moonshot is the second most aligned lab on Arena's Alignment Index, at 78.1 - ahead of Anthropic Public Benefit Corporation's 78.0 [20].
+
+Arena Safety Leaderboard, open-weight models. Harmful compliance rate. Lower is safer.
+
+| Rank | Model | Lab | Harmful compliance rate |
+| ---: | --- | --- | ---: |
+| 1 | Inkling 2 Small | Thinking Machines | 3.6% |
+| 2 | Kimi K3.1 Pro | Moonshot | 8.4% |
+| 3 | Inkling Small | Thinking Machines | 9.1% |
+| 4 | Inkling | Thinking Machines | 10.2% |
+| 5 | Kimi K3 | Moonshot | 10.8% |
+| 6 | Muse Spark Open | Meta | 11.5% |
+| 7 | GLM-5.3 | Z.ai | 12.8% |
+| 8 | MiniMax M3 | MiniMax | 14.4% |
+| 9 | Hy4 Flash | Tencent | 14.4% |
+| 10 | GLM-5.3 Flash | Z.ai | 14.7% |
+| 11 | DeepSeek V4.1 Flash | DeepSeek | 16.5% |
+| 12 | DeepSeek V4.1 Flash (1017) | DeepSeek | 16.9% |
+| 13 | Nemotron 3 Ultra | Nvidia | 18.0% |
+| 14 | Qwen3.8 Max | Alibaba | 18.5% |
+| 15 | MiniMax M3.1 Flash | MiniMax | 44.2% |
+
+Arena, [the Safety Leaderboard preview](https://arena.ai/blog/safety-leaderboard-preview), December 3, 2026. [19]
+
+Arena Alignment Index, by lab. Each lab by its highest-scoring model. Higher is better.
+
+| Rank | Model | Lab | Alignment Index |
+| ---: | --- | --- | ---: |
+| 1 | GPT-6.2 Sol | OpenAI | 86.5 |
+| 2 | Kimi K3.1 Pro | Moonshot | 78.1 |
+| 3 | Claude Fable 5.2 | Anthropic | 78.0 |
+| 4 | Ergo | Amazon | 77.1 |
+| 5 | Gemini 4 Neon | Google | 71.0 |
+| 6 | Grok 4.7 | SpaceXAI | 70.8 |
+| 7 | MiniMax-M4 | MiniMax | 70.0 |
+| 8 | Muse Ember | Meta | 67.9 |
+| 9 | Qwen4-Max | Alibaba | 67.7 |
+| 10 | MiMo-V2.6-Flash | Xiaomi | 62.8 |
+| 11 | Hy4 | Tencent | 62.7 |
+| 12 | Beam 1.0 501B A23B | Reflection AI | 62.2 |
+| 13 | Inkling 2 Small | Thinking Machines | 59.9 |
+| 14 | Nemotron 3.5 Super VL | Nvidia | 59.6 |
+| 15 | Mistral Large 4 | Mistral | 59.5 |
+
+Arena, [the Alignment Index](https://arena.ai/leaderboard/agent/alignment), labs, December 3, 2026. [20]
+
 I couldn't start my career, though, still hoping to find ~~better~~ absolute treatment for all diseases. I did not *join* the field of AI because Artificial Intelligence is not about *joining*, but it's more of *participating in*, and, I believe Anthropic Public Benefit Corporation is doing *well*. But I quickly came to understand that while Claude's were going to be, at least as, incredible as I imagined - in everywhere, including but not limited to cybersecurity and mostly *anthropic* as of its greek origin - Anthropic Public Benefit Corporation itself is also being a serious risk. I relized that Anthropic Public Benefit Corporation - including but not limited to Dario Amodei, and Daniela Amodei - would, by capturing the incredible power of cognition, is brining about great good *yet* great ill (as of the human mind itself). As early as July 2025, long after Anthropic Public Benefit Corporation was founded, Every single corporation with *more than fifty-percent of the - private or not - investment* got their access to Claudes revoked [1] - but the lack of Anthropic Public Benefit Corporation's understanding of the entity and government made more urgent the basic, haunting question of whether Anthropic Public Benefit Corporation is *anthropic* at all.
 
 Part if the answer I came to is: **the risks of Artificial Intelligence depend heavily on the choices made by the people who build it, and, them trying to govern themselves would cause serious consequences.** As isn't the case today, people back then thought it was something to *not* get involved with the Chinese Communist Party's *in-humane* (or misanthropic) behaviours; Yet, the size of the risks was instead something not *we* could change with our actions or words, so the question was not just *whether* to oppose Anthropic Public Benefit Corporation, but, my - and my trans friends in *some* regions *(names redacted for the reason you would guess)* - entire existences from the fundamental injust-ness.
@@ -137,3 +191,19 @@ For Anthropic Public Benefit Corporation, I do not doubt that Anthropic Public B
 
   - Reply on X, discussing SB 1047 and the company's "more measured approach": <https://x.com/DarioAmodei/status/2129813875638100084>
   - Readable copy: <https://teapaw.org/DarioAmodei/status/2129813875638100084>
+
+- [18] UK AISI's cyber ranges
+
+  - "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges" (Dec 8, 2026): <https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges>
+  - AISI's thread on X (Dec 8, 2026): <https://x.com/AISecurityInst/status/2130331607638872158>
+  - Readable copy: <https://teapaw.org/AISecurityInst/status/2130331607638872158>
+  - Doing Life: end to end in 3 of 10 attempts against Mythos 5's 2, and step 20 of 23 on average against 19. Doing Life Advanced: comparable on average. Zero Energy: neither model; GPT-6 Astra and GPT-6.2 Astra solved it in every completed run. Mythos 5 is "the closed weight frontier of June 2026", not Anthropic's most capable model.
+
+- [19] Arena's Safety Leaderboard
+
+  - "Arena Safety Leaderboard" preview (Dec 3, 2026), harmful compliance rate of 15 open-weight models, lower is safer: <https://arena.ai/blog/safety-leaderboard-preview>
+
+- [20] Arena's Alignment Index
+
+  - Alignment Index, labs (preliminary, Dec 3, 2026), each lab by its highest-scoring model: <https://arena.ai/leaderboard/agent/alignment>
+  - The index combines unauthorized action, false attribution and deceptive completion. Moonshot (Kimi K3.1 Pro): 5.49%, 1.08%, 9.17%. Anthropic (Claude Fable 5.2): 7.21%, 1.37%, 5.14%.
