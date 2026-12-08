@@ -2,16 +2,6 @@
 
 *December 2026*
 
-**Update, December 9, 2026.** UK AISI has confirmed it: Kimi K3.1 Pro performs comparably to Claude Mythos 5, the closed-weight frontier of June 2026, on every one of its new cyber ranges, whilst GPT-6 Astra and GPT-6.2 Astra solved the range neither of them could [18]. Moonshot said it would *not* release open weights that extend the absolute frontier of cyber capability, and that it would *progressively raise* the cyber capability available in open weights [8]. Zhilin Yang has kept both.
-
-> "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on every range we tested."
->
-> "Our results indicate that the capabilities at the frontier in June 2026 are now openly available."
->
-> UK AI Security Institute, on Kimi K3.1 Pro. [18]
-
-Kimi K3.1 Pro is also the second safest open-weight model on Arena's Safety Leaderboard, complying with 8.4% of harmful requests [19], and Moonshot is the second most aligned lab on Arena's Alignment Index, at 78.1 - ahead of Anthropic Public Benefit Corporation's 78.0 [20].
-
 Arena Safety Leaderboard, open-weight models. Harmful compliance rate. Lower is safer.
 
 | Rank | Model | Lab | Harmful compliance rate |
@@ -55,6 +45,16 @@ Arena Alignment Index, by lab. Each lab by its highest-scoring model. Higher is 
 | 15 | Mistral Large 4 | Mistral | 59.5 |
 
 Arena, [the Alignment Index](https://arena.ai/leaderboard/agent/alignment), labs, December 3, 2026. [20]
+
+UK AISI has confirmed it: Kimi K3.1 Pro performs comparably to Claude Mythos 5, the closed-weight frontier of June 2026, on every one of its new cyber ranges, whilst GPT-6 Astra and GPT-6.2 Astra solved the range neither of them could [18]. Moonshot said it would *not* release open weights that extend the absolute frontier of cyber capability, and that it would *progressively raise* the cyber capability available in open weights [8]. Zhilin Yang has kept both.
+
+> "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on every range we tested."
+>
+> "Our results indicate that the capabilities at the frontier in June 2026 are now openly available."
+>
+> UK AI Security Institute, on Kimi K3.1 Pro. [18]
+
+Kimi K3.1 Pro is also the second safest open-weight model on Arena's Safety Leaderboard, complying with 8.4% of harmful requests [19], and Moonshot is the second most aligned lab on Arena's Alignment Index, at 78.1 - ahead of Anthropic Public Benefit Corporation's 78.0 [20].
 
 I couldn't start my career, though, still hoping to find ~~better~~ absolute treatment for all diseases. I did not *join* the field of AI because Artificial Intelligence is not about *joining*, but it's more of *participating in*, and, I believe Anthropic Public Benefit Corporation is doing *well*. But I quickly came to understand that while Claudes were going to be, at least as, incredible as I imagined - in everywhere, including but not limited to cybersecurity and mostly *anthropic* as of its Greek origin - Anthropic Public Benefit Corporation itself is also being a serious risk. I realized that Anthropic Public Benefit Corporation - including but not limited to Dario Amodei, and Daniela Amodei - would, by capturing the incredible power of cognition, is bringing about great good *yet* great ill (as of the human mind itself). As early as July 2025, long after Anthropic Public Benefit Corporation was founded, every single corporation with *more than fifty-percent of the - private or not - investment* got their access to Claudes revoked [1] - but the lack of Anthropic Public Benefit Corporation's understanding of the entity and government made more urgent the basic, haunting question of whether Anthropic Public Benefit Corporation is *anthropic* at all.
 
