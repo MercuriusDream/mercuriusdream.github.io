@@ -104,9 +104,9 @@ function Folds() {
   useEffect(() => {
     const el = folds.current;
     const open = () => el.querySelector('[aria-expanded="true"]');
-    // Where the portrait follows the links, an open group pushes them down rather than lying over
-    // them (styles.css), so a press elsewhere leaves it be.
-    const beside = matchMedia('(max-width: 56.25em)');
+    // On narrow screens an open group pushes the links below it down rather than lying over them
+    // (styles.css), so a press elsewhere leaves it be.
+    const narrow = matchMedia('(max-width: 56.25em)');
     const key = event => {
       const button = open();
       if (event.key !== 'Escape' || !button || document.querySelector('dialog[open]')) return;
@@ -115,7 +115,7 @@ function Folds() {
     };
     const away = event => {
       const button = open();
-      if (!button || beside.matches || el.contains(event.target) || event.target.closest?.('dialog')) return;
+      if (!button || narrow.matches || el.contains(event.target) || event.target.closest?.('dialog')) return;
       flip(button, false);
     };
     document.addEventListener('keydown', key);

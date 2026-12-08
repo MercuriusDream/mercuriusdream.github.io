@@ -307,7 +307,7 @@ h1 rt {
    out of it, and it folds back in (App.jsx). Open, the button rests pressed, and the group's buttons
    stand one step up from its plane, as the leave dialog's do; their labels keep to the ink line.
    Beside the portrait the group lies over what is below it, so nothing moves, and over the footer
-   on a short screen. Where the portrait follows the links, it pushes them down (below). */
+   on a short screen. On narrow screens it pushes them down (below). */
 .folds {
   position: relative;
   display: flex;
@@ -568,19 +568,16 @@ h1 rt {
   }
 }
 
-/* Narrow screens: the portrait follows the links instead of sharing their place, so no link lies
-   across the face however many rows there are or however they wrap. Her eyes sit a little below the
-   last link, her hair fades up behind it, and the rest of her runs on behind the footer,
-   cropped by the bottom edge. */
+/* Narrow screens: the portrait holds its place on the first screen however many rows there are.
+   Her crown sits at the top of the title and her hair fades in over it; her face sits right of
+   the links' start, behind them, and she fades out at the end of the first screen. */
 @media (max-width: 56.25em) {
   .stage {
     --stage-h: max(100svh, 46rem);
   }
 
   .profile {
-    order: 1;
     padding-top: var(--space-8);
-    padding-bottom: 0;
   }
 
   .identity {
@@ -600,31 +597,30 @@ h1 rt {
     margin-inline: calc(var(--space-2) * -1);
   }
 
-  /* In the flow, from 22% of her height above the links' end to just under her chin.
-     The image keeps its full height and overflows the box downward. */
+  /* Placed from the stage's top and the viewport alone: her crown (7% down the drawing) on the
+     title's top edge, her face centered at 70% across. Fully drawn from 30% of her height. */
   .portrait {
     --portrait-h: min(150vw, calc(var(--stage-h) * 0.9));
-    order: 2;
-    position: relative;
-    top: auto;
-    left: auto;
-    flex: none;
-    height: calc(var(--portrait-h) * 0.487);
-    margin-top: calc(var(--portrait-h) * -0.217);
-    margin-inline-start: calc(58vw - var(--portrait-h) * 0.75 * 0.489 - var(--edge));
-    -webkit-mask-image: none;
-    mask-image: none;
+    --portrait-top: calc(var(--space-8) - var(--portrait-h) * 0.07);
+    left: calc(70% - var(--portrait-h) * 0.75 * 0.489);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--portrait-h) * 0.07),
+      #000 calc(var(--portrait-h) * 0.3),
+      #000 calc(var(--fade-end) - var(--portrait-h) * 0.16),
+      transparent var(--fade-end)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent calc(var(--portrait-h) * 0.07),
+      #000 calc(var(--portrait-h) * 0.3),
+      #000 calc(var(--fade-end) - var(--portrait-h) * 0.16),
+      transparent var(--fade-end)
+    );
   }
 
   .portrait img {
-    height: var(--portrait-h);
     opacity: calc(var(--portrait-opacity) * 0.5);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%);
-  }
-
-  .site-footer {
-    order: 3;
   }
 }
 
