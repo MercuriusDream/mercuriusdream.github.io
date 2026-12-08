@@ -27,14 +27,15 @@ const ESSAYS = [
   { name: 'You are not ensuring', href: '/you-are-not/' },
 ];
 
-// Work and essays stand behind a button each: Did and Wrote. Pressing one grows its group's plane
-// out of the button, as the dialog asking before a link leaves the site grows out of that link, and pressing it again, Escape, or
-// a press elsewhere folds it back in. One is open at a time. Whether a group is open is kept on its
+// Work and essays stand behind a button each, the two halves of one line: What I did and what I wrote.
+// Pressing one grows its group's plane out of the button, under its line, as the dialog asking
+// before a link leaves the site grows out of that link; pressing it again, Escape, or a press
+// elsewhere folds it back in. One is open at a time. Whether a group is open is kept on its
 // markup, not in React: public/morph.js opens the group a page is closing into before the first
 // frame, and a press reads what it finds there.
 const GROUPS = [
-  { id: 'did', label: 'Did', items: WORK },
-  { id: 'wrote', label: 'Wrote', items: ESSAYS },
+  { id: 'did', lead: 'What I', label: 'did', items: WORK },
+  { id: 'wrote', lead: 'what I', label: 'wrote', items: ESSAYS },
 ];
 
 const SOCIALS = [
@@ -104,8 +105,7 @@ function Folds() {
   useEffect(() => {
     const el = folds.current;
     const open = () => el.querySelector('[aria-expanded="true"]');
-    // On narrow screens an open group pushes the links below it down rather than lying over them
-    // (styles.css), so a press elsewhere leaves it be.
+    // On narrow screens a press elsewhere is as likely a scroll as a choice, so it leaves the group be.
     const narrow = matchMedia('(max-width: 56.25em)');
     const key = event => {
       const button = open();
@@ -134,14 +134,18 @@ function Folds() {
 
   return (
     <div className="folds" ref={folds}>
-      {GROUPS.map(group => (
-        <Fragment key={group.id}>
-          <button type="button" className="work-link fold" aria-expanded="false" aria-controls={group.id} onClick={press}>
-            <span className="work-name">{group.label}</span>
+      {GROUPS.map(({ id, lead, label, items }, i) => (
+        <Fragment key={id}>
+          {i > 0 && <span className="fold-and">and</span>}
+          <button type="button" className="work-link fold" aria-expanded="false" aria-controls={id} onClick={press}>
+            <span className="work-name">
+              <span className="fold-lead">{lead} </span>
+              {label}
+            </span>
           </button>
-          <div className="fold-panel" id={group.id} hidden>
+          <div className="fold-panel" id={id} hidden>
             <ul className="work-list">
-              {group.items.map(item => (
+              {items.map(item => (
                 <WorkItem key={item.href} item={item} />
               ))}
             </ul>

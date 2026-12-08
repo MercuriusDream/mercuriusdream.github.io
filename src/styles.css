@@ -185,8 +185,8 @@ img {
   --title-size: clamp(4.5rem, min(var(--stage-h) * 0.16, 10vw), 9rem);
   /* From the top of the title's box, ruby included, to the middle of its glyphs. */
   --title-center: calc(var(--title-size) * 0.69);
-  /* Title, did and wrote, and social links, including their gaps. An open group lies over what is
-     below it, so it does not count. */
+  /* Title, the line of What I did and what I wrote, and social links, including their gaps. An open
+     group comes between them, so it does not count. */
   --profile-h: calc(
     var(--title-size) * 1.17 + var(--space-8) + var(--work-height) + var(--space-6) + var(--control-height)
   );
@@ -303,17 +303,27 @@ h1 rt {
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-/* did and wrote: a work button each, holding a group of them. Pressing one grows the group's plane
-   out of it, and it folds back in (App.jsx). Open, the button rests pressed, and the group's buttons
-   stand one step up from its plane, as the leave dialog's do; their labels keep to the ink line.
-   Beside the portrait the group lies over what is below it, so nothing moves, and over the footer
-   on a short screen. On narrow screens it pushes them down (below). */
+/* What I did and what I wrote: one line, each half a work button holding a group of them. Their
+   planes hang outside the ink line as the others do, so the line starts on the title's edge, and each
+   half's first words are quieter than its last. Pressing one grows the group's plane out of it, under
+   the line, and it folds back in (App.jsx); what is below makes room. Open, the button rests pressed,
+   and the group's buttons stand one step up from its plane, as the leave dialog's do; their labels
+   keep to the ink line. */
 .folds {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   margin-inline: calc(var(--inset-control-compact) * -1);
+}
+
+.fold-lead,
+.fold-and {
+  color: var(--ink-2);
+}
+
+.fold-and {
+  font: var(--text-work);
 }
 
 .fold[aria-expanded='true']::before {
@@ -325,23 +335,17 @@ h1 rt {
 }
 
 .fold-panel {
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  left: calc(var(--space-2) * -1);
-  right: calc(var(--space-2) * -1);
-  z-index: 1;
   isolation: isolate;
+  position: relative;
   order: 1;
+  flex-basis: calc(100% + 2 * var(--space-2));
+  margin-inline: calc(var(--space-2) * -1);
   padding: var(--space-2);
   border-radius: var(--radius-floor);
 }
 
 .fold-panel .work-list {
   margin-inline: 0;
-}
-
-.profile:has(.fold-panel:not([hidden])) {
-  z-index: 4;
 }
 
 /* A work in two forms: an essay, and a film cut from it. The film's button stands against the
@@ -586,15 +590,6 @@ h1 rt {
 
   h1 {
     margin-top: 0;
-  }
-
-  .fold-panel {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    flex-basis: calc(100% + 2 * var(--space-2));
-    margin-inline: calc(var(--space-2) * -1);
   }
 
   /* Placed from the stage's top and the viewport alone: her crown (7% down the drawing) on the
