@@ -185,11 +185,10 @@ img {
   --title-size: clamp(4.5rem, min(var(--stage-h) * 0.16, 10vw), 9rem);
   /* From the top of the title's box, ruby included, to the middle of its glyphs. */
   --title-center: calc(var(--title-size) * 0.69);
-  /* Title; What I did, and, what I wrote, one under another (the "and" a line of work type); and
-     social links, including their gaps. An open group lies over what is below, so it does not count. */
+  /* Title, the line of What I did and what I wrote, and social links, including their gaps. An open
+     group comes between them, so it does not count. */
   --profile-h: calc(
-    var(--title-size) * 1.17 + var(--space-8) + var(--work-height) * 2 + var(--space-1) * 2 + 1.36rem +
-      var(--space-6) + var(--control-height)
+    var(--title-size) * 1.17 + var(--space-8) + var(--work-height) + var(--space-6) + var(--control-height)
   );
   --eye-line: calc(var(--stage-h) * 0.48 - var(--profile-h) / 2 + var(--title-center));
   position: relative;
@@ -304,24 +303,19 @@ h1 rt {
   outline-offset: calc(var(--focus-width) * -1);
 }
 
-/* What I did, and, what I wrote: one under another, centred on each other and under the name (its
-   ink runs 1.911em of the title's size from the title's edge), each a work button holding a group of
-   them, its first words quieter than its last. Pressing one grows the group's plane out of it, under
+/* What I did and what I wrote: one line, each half a work button holding a group of them. Their
+   planes hang outside the ink line as the others do, so the line starts on the title's edge, and each
+   half's first words are quieter than its last. Pressing one grows the group's plane out of it, under
    the line, and it folds back in (App.jsx). Open, the button rests pressed,
    and the group's buttons stand one step up from its plane, as the leave dialog's do; their labels
    keep to the ink line. */
 .folds {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  width: calc(var(--title-size) * 1.911);
-  min-width: max-content;
-}
-
-/* An open group hangs from the whole width of the links, not only from the stack. */
-.link-group:has(> .folds) {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: calc(var(--inset-control-compact) * -1);
 }
 
 .fold-lead,
@@ -346,8 +340,8 @@ h1 rt {
 .fold-panel {
   position: absolute;
   top: calc(100% + var(--space-2));
-  left: calc((var(--space-2) + var(--inset-control-compact)) * -1);
-  right: calc((var(--space-2) + var(--inset-control-compact)) * -1);
+  left: calc(var(--space-2) * -1);
+  right: calc(var(--space-2) * -1);
   z-index: 1;
   isolation: isolate;
   padding: var(--space-2);
