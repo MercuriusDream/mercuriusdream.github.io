@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 
 // Work: projects, benchmarks, and advisories, in the order they are shown.
 // A sibling is another site of mine. It opens in this tab, and its button's plane carries the page
@@ -27,6 +27,16 @@ const ESSAYS = [
   { name: 'You are not ensuring', href: '/you-are-not/' },
 ];
 
+// Work and essays stand behind a button each: Did and Wrote. Pressing one grows its group's plane
+// out of the button, as the dialog asking before a link leaves the site grows out of that link, and pressing it again, Escape, or
+// a press elsewhere folds it back in. One is open at a time. Whether a group is open is kept on its
+// markup, not in React: public/morph.js opens the group a page is closing into before the first
+// frame, and a press reads what it finds there.
+const GROUPS = [
+  { id: 'did', label: 'Did', items: WORK },
+  { id: 'wrote', label: 'Wrote', items: ESSAYS },
+];
+
 const SOCIALS = [
   { name: 'Google VRP', href: 'https://bughunters.google.com/profile/3dfc69d5-8b8a-4754-80ab-ba59a56e7295' },
   { name: 'GitHub', href: 'https://github.com/mercuriusdream' },
@@ -51,107 +61,94 @@ function SiteLink({ href, children, className = '', label, sibling = false, acro
   );
 }
 
-// A link to another site asks first. Its dialog grows out of the plane that was pressed, the way a
-// page here grows out of its button, and folds back into it when dismissed. The dialog's own link
-// opens the site, so the browser sees the press it is. Siblings, pages here and mail open as they
-// always did, and so does a press with a modifier key: that already asks for a new tab.
-const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+// A group's plane between its button and where it rests: public/morph.js's fold(), which also grows
+// the dialog that asks before a link leaves the site. Its button reads expanded from the press on,
+// so a press while it folds back opens it again. Shut, it is hidden.
+const flipping = new WeakMap();
 
-// The dialog's plane, between where it rests and the link's plane: one movement on the compositor,
-// timed as morph.js times a plane by how far its edges travel. The plane moves rather than clips, so
-// its contents wait until it is nearly round them, and leave first. Under reduced motion the dialog
-// fades where it is.
-function fold(dialog, link, opening) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    dialog.style.setProperty('--leave-dur', '160ms');
-    return [dialog.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 160, fill: 'both' })];
-  }
-  const to = dialog.getBoundingClientRect();
-  const from = link.getBoundingClientRect();
-  const travel = Math.max(...['left', 'top', 'right', 'bottom'].map(side => Math.abs(from[side] - to[side])));
-  const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
-  const atLink = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${(from.right - from.left) / to.width}, ${(from.bottom - from.top) / to.height})`;
-  const plane = { pseudoElement: '::before', fill: 'both' };
-  dialog.style.setProperty('--leave-dur', `${duration}ms`);
-  return [
-    dialog.animate({ transform: opening ? [atLink, 'none'] : ['none', atLink] }, { ...plane, duration, easing: EASE }),
-    opening
-      ? dialog.animate({ opacity: [0, 1] }, { ...plane, duration: duration * 0.15 })
-      : dialog.animate({ opacity: [1, 0] }, { ...plane, duration: duration * 0.3, delay: duration * 0.7 }),
-    opening
-      ? dialog.firstElementChild.animate({ opacity: [0, 0, 1], offset: [0, 0.4, 1] }, { duration, fill: 'both' })
-      : dialog.firstElementChild.animate({ opacity: [1, 0] }, { duration: duration * 0.35, fill: 'both' }),
-  ];
+function flip(button, opening) {
+  const panel = document.getElementById(button.getAttribute('aria-controls'));
+  for (const animation of flipping.get(panel) ?? []) animation.cancel();
+  button.setAttribute('aria-expanded', String(opening));
+  if (opening) panel.hidden = false;
+  const moving = window.morph.fold(panel, button, opening);
+  flipping.set(panel, moving);
+  if (opening) return;
+  Promise.all(moving.map(animation => animation.finished)).then(() => {
+    panel.hidden = true;
+    for (const animation of moving) animation.cancel();
+    panel.removeAttribute('style');
+  }, () => {});
 }
 
-function LeaveDialog() {
-  const dialog = useRef(null);
-  const go = useRef(null);
-  const moving = useRef([]);
-  const [leave, setLeave] = useState(null);
+function WorkItem({ item }) {
+  return (
+    <li className={item.also ? 'work-item work-pair' : 'work-item'}>
+      <SiteLink href={item.href} className="work-link" sibling={item.sibling} across={item.across}>
+        <span className="work-name" data-morph-part={item.across || item.href.startsWith('/') ? 'title' : undefined}>
+          {item.name}
+        </span>
+      </SiteLink>
+      {item.also && (
+        <SiteLink href={item.also.href} className="work-link work-also" label={`${item.name}, ${item.also.form}`}>
+          <span className="work-name">{item.also.form}</span>
+        </SiteLink>
+      )}
+    </li>
+  );
+}
+
+function Folds() {
+  const folds = useRef(null);
 
   useEffect(() => {
-    const ask = event => {
-      const link = event.target.closest?.('a[target="_blank"]');
-      if (!link || dialog.current.contains(link) || event.defaultPrevented || event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      setLeave({ url: new URL(link.href), link });
+    const el = folds.current;
+    const open = () => el.querySelector('[aria-expanded="true"]');
+    // Where the portrait follows the links, an open group pushes them down rather than lying over
+    // them (styles.css), so a press elsewhere leaves it be.
+    const beside = matchMedia('(max-width: 56.25em)');
+    const key = event => {
+      const button = open();
+      if (event.key !== 'Escape' || !button || document.querySelector('dialog[open]')) return;
+      if (el.contains(document.activeElement)) button.focus();
+      flip(button, false);
     };
-    document.addEventListener('click', ask);
-    return () => document.removeEventListener('click', ask);
+    const away = event => {
+      const button = open();
+      if (!button || beside.matches || el.contains(event.target) || event.target.closest?.('dialog')) return;
+      flip(button, false);
+    };
+    document.addEventListener('keydown', key);
+    document.addEventListener('pointerdown', away);
+    return () => {
+      document.removeEventListener('keydown', key);
+      document.removeEventListener('pointerdown', away);
+    };
   }, []);
 
-  useEffect(() => {
-    if (!leave) return;
-    dialog.current.showModal();
-    go.current.focus();
-    moving.current = fold(dialog.current, leave.link, true);
-  }, [leave]);
-
-  const shut = () => {
-    const el = dialog.current;
-    if (!el.open || 'shut' in el.dataset) return;
-    el.dataset.shut = '';
-    for (const animation of moving.current) animation.cancel();
-    moving.current = fold(el, leave.link, false);
-    Promise.all(moving.current.map(animation => animation.finished)).then(() => el.close(), () => {});
-  };
-
-  // However it closed, it opens next time from nothing.
-  const closed = () => {
-    const el = dialog.current;
-    for (const animation of moving.current) animation.cancel();
-    moving.current = [];
-    delete el.dataset.shut;
-    el.removeAttribute('style');
+  const press = event => {
+    const button = event.currentTarget;
+    for (const other of folds.current.querySelectorAll('[aria-expanded="true"]')) if (other !== button) flip(other, false);
+    flip(button, button.getAttribute('aria-expanded') !== 'true');
   };
 
   return (
-    <dialog
-      ref={dialog}
-      className="leave"
-      aria-labelledby="leave-title"
-      onCancel={event => {
-        event.preventDefault();
-        shut();
-      }}
-      onClose={closed}
-      onClick={event => event.target === event.currentTarget && shut()}
-    >
-      <div className="leave-body">
-        <p id="leave-title">Open {leave?.url.host}?</p>
-        <p className="leave-url">{leave?.url.href}</p>
-        <div className="leave-actions">
-          <a ref={go} className="work-link" href={leave?.url.href} target="_blank" rel="noopener noreferrer" onClick={shut}>
-            Open
-          </a>
-          <button type="button" className="work-link" onClick={shut}>
-            Cancel
+    <div className="folds" ref={folds}>
+      {GROUPS.map(group => (
+        <Fragment key={group.id}>
+          <button type="button" className="work-link fold" aria-expanded="false" aria-controls={group.id} onClick={press}>
+            <span className="work-name">{group.label}</span>
           </button>
-        </div>
-      </div>
-    </dialog>
+          <div className="fold-panel" id={group.id} hidden>
+            <ul className="work-list">
+              {group.items.map(item => (
+                <WorkItem key={item.href} item={item} />
+              ))}
+            </ul>
+          </div>
+        </Fragment>
+      ))}
+    </div>
   );
 }
 
@@ -160,7 +157,7 @@ export default function App() {
     <div className="app">
       <a className="skip-link" href="#main">Skip to content</a>
 
-      <div className="stage" style={{ '--work-rows': Math.ceil((WORK.length + ESSAYS.length) / 2) }}>
+      <div className="stage">
         <div className="portrait" aria-hidden="true">
           <img src="/portrait.svg" alt="" />
         </div>
@@ -177,34 +174,7 @@ export default function App() {
 
           <nav className="link-groups" aria-label="Personal links">
             <section className="link-group" aria-label="Work and essays">
-              <ul className="work-list">
-                {[...WORK, ...ESSAYS].map(item => (
-                  <li key={item.href} className={item.also ? 'work-item work-pair' : 'work-item'}>
-                    <SiteLink
-                      href={item.href}
-                      className="work-link"
-                      sibling={item.sibling}
-                      across={item.across}
-                    >
-                      <span
-                        className="work-name"
-                        data-morph-part={item.across || item.href.startsWith('/') ? 'title' : undefined}
-                      >
-                        {item.name}
-                      </span>
-                    </SiteLink>
-                    {item.also && (
-                      <SiteLink
-                        href={item.also.href}
-                        className="work-link work-also"
-                        label={`${item.name}, ${item.also.form}`}
-                      >
-                        <span className="work-name">{item.also.form}</span>
-                      </SiteLink>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <Folds />
             </section>
 
             <section className="link-group social-group" aria-label="Social links">
@@ -232,7 +202,6 @@ export default function App() {
         </footer>
       </div>
 
-      <LeaveDialog />
     </div>
   );
 }

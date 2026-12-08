@@ -183,3 +183,135 @@ html[data-veil='csat']::before {
   visibility: hidden;
   pointer-events: none;
 }
+
+/* Leaving for another site. The page fogs over, and the dialog's plane grows out of the link that
+   was pressed and folds back into it (morph.js). Its buttons stand one step up from its plane, as
+   the home page's work buttons do from the base; Open is the one to press, and Cancel is a plane
+   only under the pointer or the focus, as the social links are.
+
+   Every page here shows it, and they name their colours two ways: the home page's (src/styles.css)
+   come first, and an essay's after them. */
+.leave {
+  isolation: isolate;
+  width: min(24rem, 100% - 3rem);
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--morph-radius);
+  color: var(--ink-1);
+  background: none;
+  font: 400 1.0625rem / 1.6 var(--font);
+  overflow-wrap: anywhere;
+}
+
+.leave::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--plane-raised);
+  box-shadow: inset 0 0 0 var(--control-edge-width, 0px) var(--ink-boundary, transparent);
+  transform-origin: 0 0;
+}
+
+/* The fog: the base plane, most of the way over the page. It comes and goes with the dialog's
+   plane, on the fades above. */
+.leave::backdrop {
+  background: color-mix(in oklch, var(--plane-base, var(--plane)) 84%, transparent);
+  animation: morph-appear var(--leave-dur, 240ms) linear both;
+}
+
+.leave[data-shut]::backdrop {
+  animation-name: morph-vanish;
+}
+
+/* The planes of the buttons sit as far from the dialog's edge below as from its side. */
+.leave-body {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.5rem 1.5rem 0.75rem;
+}
+
+.leave p {
+  margin: 0;
+}
+
+/* An address breaks where the line ends, not at its hyphens, so it does not read as words. */
+.leave-url {
+  color: var(--ink-muted, var(--ink-2));
+  font: 400 0.96875rem / 1.4 var(--font);
+  line-break: anywhere;
+}
+
+/* The planes hang outside the ink line. */
+.leave-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem -0.75rem 0;
+}
+
+.leave-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--work-height, 2.5rem);
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--morph-radius);
+  color: var(--ink-1);
+  background: none;
+  font: 400 0.96875rem / 1.4 var(--font);
+  text-decoration: none;
+}
+
+.leave-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--plane-control);
+  transition: background-color 50ms linear;
+}
+
+.leave-button:hover::before,
+.leave-button:focus-visible::before {
+  background: var(--plane-control-hover);
+}
+
+.leave-button:active::before {
+  background: var(--plane-control-active, var(--plane-control-hover));
+}
+
+.leave-button.leave-quiet::before {
+  background: none;
+}
+
+.leave-button.leave-quiet:hover::before,
+.leave-button.leave-quiet:focus-visible::before {
+  background: var(--plane-control);
+}
+
+.leave-button:focus-visible {
+  outline-offset: calc(var(--focus-width, 2px) * -1);
+}
+
+@media (pointer: coarse) {
+  .leave-button {
+    min-height: 2.75rem;
+  }
+}
+
+/* While it asks, the page holds still; one that scrolls keeps its scrollbar's room. */
+html[data-leaving] {
+  overflow: hidden;
+}
+
+html[data-leaving='gutter'] {
+  scrollbar-gutter: stable;
+}

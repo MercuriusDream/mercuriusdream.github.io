@@ -59,6 +59,16 @@
     );
   }
 
+  // A row may sit in a group that is folded shut, as under did and wrote on the home page
+  // (App.jsx). Shut, it is not drawn and measures nothing, and a page closing into it would close
+  // into the corner of the screen. So its group opens first, at once, and says so to its button.
+  function reveal(row) {
+    const group = row?.closest('[hidden]');
+    if (!group) return;
+    group.hidden = false;
+    document.querySelector(`[aria-controls="${group.id}"]`)?.setAttribute('aria-expanded', 'true');
+  }
+
   function adopt(row) {
     for (const el of row.querySelectorAll('[data-morph-part]')) el.dataset.morph = el.dataset.morphPart;
   }
@@ -152,6 +162,7 @@
     const mine = (visit += 1);
     clear();
     const note = take();
+    if (note?.to === location.pathname && !note.row) reveal(rowFor(note.from));
     const transition = event.viewTransition;
     if (!transition) return;
 
@@ -320,6 +331,7 @@
     drop();
     const row = [...document.querySelectorAll('a[data-morph-row]')].find(a => sibling(a.href) === name);
     if (!row) return lift();
+    reveal(row);
     going = 'back';
     try {
       cover(row, false).then(lift, () => {});
@@ -605,5 +617,128 @@
   // The browser's back button restores this page with what it had made ready, however long ago.
   addEventListener('pageshow', event => {
     if (event.persisted) settled().then(readyAll);
+  });
+  // Leaving for another site.
+  //
+  // A link to another site asks first, on every page here: its dialog grows out of the plane that
+  // was pressed, the way a page here grows out of its row, and folds back into it when dismissed.
+  // Its own link opens the site in a new tab, so the browser sees the press it is and this page
+  // stays where it was, a film on it still playing. Rows, pages here and mail open as they always
+  // did, and so does a press with a modifier key or another button: that already asks for a tab.
+  //
+  // fold() is shared with the home page, whose did and wrote groups grow out of their buttons the
+  // same way (App.jsx): it is window.morph.fold.
+
+  // A plane between where it rests and another one's place: one movement on the compositor, timed
+  // as reach() times a page's plane, by how far its edges travel. The plane (the element's
+  // ::before) moves rather than clips, so its contents wait until it is nearly round them, and
+  // leave at once. Under reduced motion it fades where it is. --leave-dur is how long it took,
+  // for whatever comes and goes with it.
+  function fold(el, at, opening) {
+    if (still.matches) {
+      el.style.setProperty('--leave-dur', '160ms');
+      return [el.animate({ opacity: opening ? [0, 1] : [1, 0] }, { duration: 160, fill: 'both' })];
+    }
+    const to = el.getBoundingClientRect();
+    const from = at.getBoundingClientRect();
+    const travel = Math.max(...['left', 'top', 'right', 'bottom'].map(side => Math.abs(from[side] - to[side])));
+    const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
+    const atFrom = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+    const plane = { pseudoElement: '::before', fill: 'both' };
+    el.style.setProperty('--leave-dur', `${duration}ms`);
+    return [
+      el.animate({ transform: opening ? [atFrom, 'none'] : ['none', atFrom] }, { ...plane, duration, easing: EASE }),
+      opening
+        ? el.animate({ opacity: [0, 1] }, { ...plane, duration: duration * 0.15 })
+        : el.animate({ opacity: [1, 0] }, { ...plane, duration: duration * 0.3, delay: duration * 0.7 }),
+      // In as a page's contents arrive (morph-arrive in morph.css); out within the first frames,
+      // before the plane has left them.
+      opening
+        ? el.firstElementChild.animate({ opacity: [0, 0, 1], offset: [0, 0.25, 1] }, { duration, fill: 'both' })
+        : el.firstElementChild.animate({ opacity: [1, 0] }, { duration: duration * 0.1, fill: 'both' }),
+    ];
+  }
+
+  window.morph = { fold };
+
+  function away(a) {
+    if (!(a instanceof HTMLAnchorElement) || a.hasAttribute('download') || a.matches('[data-morph-row]')) return false;
+    return /^https?:$/.test(a.protocol) && a.origin !== location.origin;
+  }
+
+  // What the dialog shows of an address: without https://, and with escapes like %20 read back.
+  function shown(url) {
+    const text = url.href.replace(/^https:\/\//, '');
+    try {
+      return decodeURI(text);
+    } catch {
+      return text;
+    }
+  }
+
+  let asking = null;
+
+  function dialog() {
+    if (asking) return asking;
+    const el = document.createElement('dialog');
+    el.className = 'leave';
+    el.setAttribute('aria-labelledby', 'leave-title');
+    el.setAttribute('aria-describedby', 'leave-url');
+    el.innerHTML =
+      '<div class="leave-body"><p class="leave-title" id="leave-title"></p><p class="leave-url" id="leave-url"></p>' +
+      '<div class="leave-actions"><a class="leave-button" target="_blank" rel="noopener noreferrer">Open</a>' +
+      '<button class="leave-button leave-quiet" type="button">Cancel</button></div></div>';
+    const [go, stay] = el.querySelectorAll('.leave-button');
+    asking = { el, go, link: null, moving: [], pressed: false };
+
+    const shut = () => {
+      if (!el.open || 'shut' in el.dataset) return;
+      el.dataset.shut = '';
+      for (const animation of asking.moving) animation.cancel();
+      asking.moving = fold(el, asking.link, false);
+      Promise.all(asking.moving.map(animation => animation.finished)).then(() => el.close(), () => {});
+    };
+
+    go.addEventListener('click', shut);
+    stay.addEventListener('click', shut);
+    el.addEventListener('cancel', event => {
+      event.preventDefault();
+      shut();
+    });
+    // The fog dismisses it, but only for a press that began and ended there, and not for the second
+    // half of a double click on the link that opened it, nor for a drag out of the address.
+    el.addEventListener('pointerdown', event => (asking.pressed = event.target === el));
+    el.addEventListener('click', event => {
+      if (event.target === el && asking.pressed && event.detail < 2) shut();
+    });
+    // However it closed, it opens next time from nothing.
+    el.addEventListener('close', () => {
+      for (const animation of asking.moving) animation.cancel();
+      asking.moving = [];
+      delete el.dataset.shut;
+      el.removeAttribute('style');
+      delete root.dataset.leaving;
+    });
+    document.body.append(el);
+    return asking;
+  }
+
+  addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!away(link) || asking?.el.contains(link) || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const { el, go } = dialog();
+    if (el.open) return;
+    const url = new URL(link.href);
+    el.querySelector('.leave-title').textContent = `Open ${url.host.replace(/^www\./, '')}?`;
+    el.querySelector('.leave-url').textContent = shown(url);
+    go.href = url.href;
+    asking.link = link;
+    // The page holds still under it; a page that scrolls keeps its scrollbar's room.
+    root.dataset.leaving = root.scrollHeight > root.clientHeight ? 'gutter' : '';
+    el.showModal();
+    go.focus();
+    asking.moving = fold(el, link, true);
   });
 })();
