@@ -28,6 +28,7 @@
 <link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/morph.css">
 <script src="/morph.js"></script>
+<script>document.documentElement.classList.add('live');</script>
 <style>
 /* The fonts are served from this origin, in /fonts with their licences, so the page does not wait on
    another site for its first frame. Zalando Sans is the latin face: upright in every weight from 400
@@ -1228,6 +1229,346 @@ html[data-reading='gutter'] { scrollbar-gutter: stable; }
 
 /* The reference list, after the pile, in the reading column again. */
 .after .refs { margin-top: clamp(4rem, 8vw, 6rem); }
+/* Moving parts. Everything below answers the reader: a press grows a plane out of what was pressed
+   and folds it back (morph.js's fold), a chart's bars run out to their values when it comes into
+   view, and printed pages slide into place as they are scrolled to. Only transform and opacity
+   move. html.live is set in the head, by script, so without script the page is the still essay. */
+
+/* The text's own box, for the pages that lie beside it. */
+.text { position: relative; }
+
+/* The cards beside the text may lean past the page's edge; the page does not scroll sideways for them. */
+main { overflow-x: clip; }
+
+h2,
+h1 { scroll-margin-top: 1.5rem; }
+
+h1:focus,
+h2:focus { outline: none; }
+
+/* A bar is drawn from its left end, so it can run out to its value and back. */
+.plot tbody td:last-child::after,
+.plot .pair tbody td.v::after { transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .live .plot:not([data-shown]) tbody td:last-child::after,
+  .live .plot:not([data-shown]) .pair tbody td.v::after { transform: scaleX(0); }
+
+  .plot[data-shown]:not([data-drawn]) tbody td:last-child::after,
+  .plot[data-shown]:not([data-drawn]) .pair tbody td.v::after {
+    animation: bar-out 640ms cubic-bezier(0.2, 0, 0, 1) backwards;
+    animation-delay: calc(80ms + var(--i, 0) * 55ms);
+  }
+
+  /* Solved first, then what was refused. */
+  .plot[data-shown]:not([data-drawn]) .pair tbody td.v + td.v::after { animation-delay: calc(380ms + var(--i, 0) * 55ms); }
+
+  /* A teacher's plane folds into its student; until it has, the student is not there. */
+  .live .plot[data-distill]:not([data-shown]) tbody td:last-child { opacity: 0; }
+}
+
+@keyframes bar-out {
+  from { transform: scaleX(0); }
+}
+
+/* A figure's own controls, under its table: a control's plane, as the buttons on a page from the
+   pile are. Pressed, it takes the blue the essay gives Moonshot's rows. */
+.plot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.press {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: var(--plane-control);
+  font: 400 0.875rem/1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 50ms linear, color 50ms linear;
+}
+
+.press:hover { background: var(--plane-control-hover); }
+
+.press[aria-pressed='true'] {
+  color: var(--plane-raised);
+  background: var(--link);
+}
+
+@media (pointer: coarse) {
+  .press { min-height: 2.75rem; }
+}
+
+@media (forced-colors: active) {
+  .press { border: 1px solid ButtonText; }
+  .press[aria-pressed='true'] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
+
+/* The plane a teacher's row hands to its student. It lies under the table's words, on the figure's
+   own plane. */
+.plot[data-distill] { position: relative; isolation: isolate; }
+
+.pour {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--radius);
+  background: var(--plane-control);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* The citation's card grows out of its mark and folds back into it: its plane is its ::before. */
+.pop {
+  isolation: isolate;
+  background: none;
+  animation: none;
+}
+
+.pop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--plane-raised);
+  transform-origin: 0 0;
+}
+
+/* A citation whose page lies beside the text, while that page is under the pointer. */
+.text .fn a.calling { background: var(--plane-control); }
+
+/* Beside the text. On a screen wide enough to have margins, the pages a paragraph cites lie beside
+   it, printed as the pile's cards are, overlapped the same way. The pile below still has all of them. */
+.beside {
+  --card-w: min(13.5rem, (min(100vw, 100rem) - 46.75rem) / 2 - 4.5rem);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.beside .slot {
+  position: absolute;
+  top: 0;
+  width: var(--card-w);
+  height: 12.25rem;
+}
+
+.beside .slot.l { right: calc(100% + 2.5rem); }
+.beside .slot.r { left: calc(100% + 2.5rem); }
+.beside .slot[hidden] { display: none; }
+.beside .card { pointer-events: auto; }
+
+@media (hover: hover) {
+  .beside .slot:hover { z-index: 1; }
+  .beside .slot:hover .card { transform: translate(var(--x), calc(var(--y) - 0.375rem)) rotate(0deg); }
+}
+
+.beside .slot:has(.called) { z-index: 1; }
+.beside .card.called { transform: translate(var(--x), calc(var(--y) - 0.375rem)) rotate(0deg); }
+
+@media (max-width: 79.99rem) {
+  .beside { display: none; }
+}
+
+/* Paper moves with the scroll: a page beside the text slides in from its margin as it comes into
+   view, and each page of the pile drops onto it. Scrolled back, they leave the same way. They stay
+   opaque on the way, so one never shows through another. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .beside .slot,
+    .stack > li {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+
+    .beside .slot {
+      animation-name: slide-in;
+      animation-range: entry 0% contain 15%;
+    }
+
+    .beside .slot.l { --from: -4rem; --turn: -5deg; }
+    .beside .slot.r { --from: 4rem; --turn: 5deg; }
+
+    .stack > li {
+      animation-name: drop-in;
+      animation-range: entry 0% contain 25%;
+    }
+  }
+}
+
+@keyframes slide-in {
+  from { translate: var(--from, 0) 1.5rem; rotate: var(--turn, 0deg); }
+}
+
+@keyframes drop-in {
+  from { translate: 0 calc(-1 * var(--fall, 2rem)); rotate: var(--turn, 0deg); }
+}
+
+/* Chapters. Bottom left, on the page's raised plane: the chapter being read, and under it, filling
+   from the left, how much of the page has been read. Pressed, the list grows out of it. */
+.contents {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  isolation: isolate;
+  max-width: min(19rem, 100vw - 3rem);
+  overflow: hidden;
+  background: var(--plane-raised);
+  cursor: pointer;
+}
+
+.contents::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--plane-control);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .contents::before {
+    animation: read-through linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes read-through {
+  to { transform: scaleX(1); }
+}
+
+.contents:hover { background: var(--plane-control); }
+
+.contents[data-aside] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(100% + 1rem));
+  transition: opacity 160ms linear, transform 200ms cubic-bezier(0.2, 0, 0, 1), visibility 0s 200ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contents:not([data-aside]) { transition: background-color 50ms linear, opacity 160ms linear, transform 200ms cubic-bezier(0.2, 0, 0, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contents[data-aside] { transition: none; }
+}
+
+.contents-now {
+  display: block;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 48em) {
+  .contents {
+    left: 1rem;
+    bottom: 1rem;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+.toc {
+  isolation: isolate;
+  position: fixed;
+  inset: auto auto calc(1.5rem + var(--control) + 0.5rem) 1.5rem;
+  width: min(24rem, 100vw - 3rem);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: none;
+  font: 400 0.9375rem/1.4 var(--font);
+}
+
+.toc:focus { outline: none; }
+
+.toc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--plane-raised);
+  transform-origin: 0 0;
+}
+
+.toc::backdrop {
+  background: color-mix(in oklch, var(--plane) 70%, transparent);
+  animation: morph-appear var(--leave-dur, 240ms) linear both;
+}
+
+.toc[data-shut]::backdrop { animation-name: morph-vanish; }
+
+.toc-body {
+  max-height: calc(100dvh - 7rem);
+  padding: 0.375rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: block;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  text-decoration: none;
+  transition: background-color 50ms linear;
+}
+
+.toc a:hover { background: var(--plane-control); }
+.toc a[aria-current] { background: var(--plane-control); }
+.toc a[aria-current]:hover { background: var(--plane-control-hover); }
+.toc a:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 48em) {
+  .toc { inset: auto auto calc(1rem + var(--control) + 0.5rem) 1rem; width: calc(100vw - 2rem); }
+}
+
+@media (pointer: coarse) {
+  .toc a { padding-block: 0.65rem; }
+}
+
+@media (forced-colors: active) {
+  .contents,
+  .toc { border: 1px solid CanvasText; }
+}
+
+@media print {
+  .contents,
+  .beside,
+  .plot-controls { display: none; }
+
+  /* On paper every chart is whole, whether or not it was scrolled to. */
+  .live .plot:not([data-shown]) tbody td:last-child::after,
+  .live .plot:not([data-shown]) .pair tbody td.v::after { transform: none; }
+  .live .plot[data-distill]:not([data-shown]) tbody td:last-child { opacity: 1; }
+}
 </style>
 </head>
 <body>
@@ -1653,19 +1994,47 @@ share.addEventListener('click', async () => {
   }, 900);
 });
 
-// One preview card for every citation: its reference entry, above the mark.
+// One preview card for every citation: its reference entry, grown out of the mark and folded back
+// into it, as every plane on this site comes and goes (window.morph.fold).
 const pop = Object.assign(document.createElement('div'), { className: 'pop', id: 'pop', hidden: true });
 pop.setAttribute('role', 'tooltip');
 document.body.append(pop);
 let anchor = null;
 let hideTimer;
 let pointer = 'mouse';
+let popMoving = [];
 
-const hide = () => {
+const stopPop = () => {
+  for (const animation of popMoving) animation.cancel();
+  popMoving = [];
+};
+// Whoever shows a source's page beside the text hears which citation is being read, and when none is.
+const calling = a => dispatchEvent(new CustomEvent('citing', { detail: a }));
+// At once, for a mark replacing another or a window that changed size; else folded back into its mark.
+const hide = (now = false) => {
   clearTimeout(hideTimer);
-  anchor?.removeAttribute('aria-describedby');
+  if (!anchor) {
+    if (now) {
+      stopPop();
+      pop.hidden = true;
+    }
+    return;
+  }
+  const from = anchor;
+  from.removeAttribute('aria-describedby');
   anchor = null;
-  pop.hidden = true;
+  calling(null);
+  stopPop();
+  if (now) {
+    pop.hidden = true;
+    return;
+  }
+  const these = (popMoving = window.morph.fold(pop, from, false));
+  Promise.all(these.map(animation => animation.finished)).then(() => {
+    if (popMoving !== these) return;
+    pop.hidden = true;
+    stopPop();
+  }, () => {});
 };
 const hideSoon = () => {
   clearTimeout(hideTimer);
@@ -1674,8 +2043,9 @@ const hideSoon = () => {
 const show = a => {
   clearTimeout(hideTimer);
   if (anchor === a) return;
-  hide();
-  pop.innerHTML = document.getElementById(a.hash.slice(1)).querySelector('div').innerHTML;
+  hide(true);
+  stopPop();
+  pop.innerHTML = `<div class="pop-body">${document.getElementById(a.hash.slice(1)).querySelector('div').innerHTML}</div>`;
   pop.hidden = false;
   anchor = a;
   a.setAttribute('aria-describedby', 'pop');
@@ -1687,6 +2057,8 @@ const show = a => {
   const top = at.top - h - 8 >= 8 ? at.top - h - 8 : at.bottom + 8;
   pop.style.left = `${left + scrollX}px`;
   pop.style.top = `${top + scrollY}px`;
+  popMoving = window.morph.fold(pop, a, true);
+  calling(a);
 };
 
 for (const a of document.querySelectorAll('.text .fn a')) {
@@ -1696,7 +2068,7 @@ for (const a of document.querySelectorAll('.text .fn a')) {
   a.addEventListener('blur', hideSoon);
   // Touch: the first tap previews, a second tap on the same mark jumps to the entry.
   a.addEventListener('click', e => {
-    if (pointer === 'mouse' || anchor === a) return hide();
+    if (pointer === 'mouse' || anchor === a) return hide(true);
     e.preventDefault();
     show(a);
   });
@@ -1738,7 +2110,8 @@ if (CSS.supports('animation-timeline: view()')) {
 
 // The pile. One card for every source, drawn from the list embedded above it, in the order of its
 // strands. Each card lies a little askew, by an angle and an offset taken from its id, so the pile is
-// the same pile on every visit.
+// the same pile on every visit. On a wide screen the same cards also lie beside the text, next to
+// the paragraph that first cites them.
 (() => {
   const root = document.documentElement;
   const sources = JSON.parse(document.getElementById('pile-data').textContent);
@@ -1767,6 +2140,34 @@ if (CSS.supports('animation-timeline: view()')) {
     return el;
   };
 
+  // A source, printed. A card beside the text repeats one in the pile, so it is for the pointer
+  // only: the keys and the screen reader reach the same page through its citation and the pile.
+  function build(source, i, beside = false) {
+    const h = hash(source.id);
+    const card = make('button', `card t${i % 3}`);
+    card.type = 'button';
+    if (beside) {
+      card.tabIndex = -1;
+    } else {
+      card.setAttribute('aria-haspopup', 'dialog');
+      // Its name is what it is; its quote, which tells apart two cards from one page, describes it.
+      card.setAttribute('aria-label', `${source.title}. ${source.publisher}, ${day(source.date)}`);
+      card.setAttribute('aria-describedby', `quote-${source.id}`);
+    }
+    card.style.setProperty('--r', `${((h % 1000) / 1000) * 5 - 2.5}deg`);
+    card.style.setProperty('--x', `${((h >>> 10) % 13) - 6}px`);
+    card.style.setProperty('--y', `${((h >>> 16) % 9) - 4}px`);
+    const top = make('span', 'card-top');
+    // The date comes first in the source, so that where the head runs over two lines (narrow
+    // screens) it is the publisher's name that gives way; wide, the styles put it on the right.
+    top.append(make('span', 'card-date', day(source.date)), make('span', 'card-pub', source.publisher));
+    const quote = make('span', 'card-quote', `“${source.quote}”`);
+    if (!beside) quote.id = `quote-${source.id}`;
+    card.append(top, make('span', 'card-title', source.title), quote, make('span', 'card-url', address(source.url)));
+    card.addEventListener('click', event => open(card, source, event.detail === 0));
+    return card;
+  }
+
   const strands = new Map();
   for (const source of sources) {
     if (!strands.has(source.strand)) strands.set(source.strand, []);
@@ -1786,30 +2187,94 @@ if (CSS.supports('animation-timeline: view()')) {
     items.forEach((source, i) => {
       const h = hash(source.id);
       const li = make('li');
-      const card = make('button', `card t${i % 3}`);
-      card.type = 'button';
-      card.setAttribute('aria-haspopup', 'dialog');
-      // Its name is what it is; its quote, which tells apart two cards from one page, describes it.
-      card.setAttribute('aria-label', `${source.title}. ${source.publisher}, ${day(source.date)}`);
-      card.setAttribute('aria-describedby', `quote-${source.id}`);
-      card.style.setProperty('--r', `${((h % 1000) / 1000) * 5 - 2.5}deg`);
-      card.style.setProperty('--x', `${((h >>> 10) % 13) - 6}px`);
-      card.style.setProperty('--y', `${((h >>> 16) % 9) - 4}px`);
-      const top = make('span', 'card-top');
-      // The date comes first in the source, so that where the head runs over two lines (narrow
-      // screens) it is the publisher's name that gives way; wide, the styles put it on the right.
-      top.append(make('span', 'card-date', day(source.date)), make('span', 'card-pub', source.publisher));
-      const quote = make('span', 'card-quote', `“${source.quote}”`);
-      quote.id = `quote-${source.id}`;
-      card.append(top, make('span', 'card-title', source.title), quote, make('span', 'card-url', address(source.url)));
-      card.addEventListener('click', event => open(card, source, event.detail === 0));
-      li.append(card);
+      // How far it falls onto the pile, and how it turns on the way down.
+      li.style.setProperty('--fall', `${1.5 + ((h >>> 5) % 9) * 0.25}rem`);
+      li.style.setProperty('--turn', `${((h >>> 12) % 13) - 6}deg`);
+      li.append(build(source, i));
       stack.append(li);
     });
     section.append(heading, stack);
     shelf.append(section);
     n += 1;
   }
+
+  // Beside the text. A paragraph's citations name references; a reference names pages; the cards
+  // for those pages lie in the margins next to the paragraph that cites them first, each in the
+  // margin with more room, overlapped as the pile is. A card that would lie too far below its
+  // paragraph is left to the pile.
+  const column = document.querySelector('article .text');
+  const raw = url => url.replace('://www.', '://').replace(/#.*$/, '').replace(/\/$/, '');
+  const byUrl = new Map();
+  for (const source of sources) {
+    const key = raw(source.url);
+    if (!byUrl.has(key)) byUrl.set(key, []);
+    byUrl.get(key).push(source);
+  }
+  const pagesOf = ref =>
+    [...document.querySelectorAll(`#ref-${ref} a[href^="http"]`)].flatMap(a => byUrl.get(raw(a.getAttribute('href'))) ?? []);
+
+  const layer = make('div', 'beside');
+  layer.setAttribute('aria-hidden', 'true');
+  const laid = new Set();
+  const clusters = [];
+  const cardsOf = new Map();
+  for (const el of column.querySelectorAll(':scope > p, :scope > figure')) {
+    const refs = [...new Set([...el.querySelectorAll('.fn a')].map(a => a.hash.slice(5)))];
+    const slots = [];
+    for (const ref of refs) {
+      for (const source of pagesOf(ref)) {
+        if (laid.has(source.id)) continue;
+        laid.add(source.id);
+        const slot = make('div', 'slot');
+        const card = build(source, laid.size, true);
+        slot.append(card);
+        slots.push(slot);
+        layer.append(slot);
+        if (!cardsOf.has(ref)) cardsOf.set(ref, []);
+        cardsOf.get(ref).push(card);
+        // Under the pointer, it shows which of the paragraph's citations it answers.
+        const marks = [...el.querySelectorAll(`.fn a[href="#ref-${ref}"]`)];
+        slot.addEventListener('pointerenter', () => marks.forEach(a => a.classList.add('calling')));
+        slot.addEventListener('pointerleave', () => marks.forEach(a => a.classList.remove('calling')));
+      }
+    }
+    if (slots.length) clusters.push({ el, slots });
+  }
+  column.append(layer);
+
+  const wide = matchMedia('(min-width: 80rem)');
+  const lay = () => {
+    if (!wide.matches) return;
+    const rem = parseFloat(getComputedStyle(root).fontSize);
+    const step = 5.25 * rem;
+    const tall = 12.25 * rem;
+    const floor = column.offsetHeight - tall;
+    const free = [0, 0];
+    let turn = 0;
+    for (const { el, slots } of clusters) {
+      const top = el.offsetTop;
+      const bottom = top + el.offsetHeight;
+      for (const slot of slots) {
+        const side = free[0] < free[1] ? 0 : free[1] < free[0] ? 1 : turn++ % 2;
+        const y = Math.max(top, free[side]);
+        slot.hidden = y > bottom + 4 * rem || y > floor;
+        if (slot.hidden) continue;
+        slot.className = side ? 'slot r' : 'slot l';
+        slot.style.top = `${Math.round(y)}px`;
+        free[side] = y + step;
+      }
+    }
+  };
+  new ResizeObserver(lay).observe(column);
+  wide.addEventListener('change', lay);
+
+  // A citation being read lifts its pages beside the text.
+  let called = [];
+  addEventListener('citing', event => {
+    for (const card of called) card.classList.remove('called');
+    called = event.detail ? cardsOf.get(event.detail.hash.slice(5)) ?? [] : [];
+    for (const card of called) card.classList.add('called');
+  });
 
   // Reading a card. Its page grows out of it and folds back into it: the plane the dialog asking
   // before a link leaves the site grows on, window.morph.fold. The link on it asks before it leaves,
@@ -1894,8 +2359,329 @@ if (CSS.supports('animation-timeline: view()')) {
     delete root.dataset.reading;
     if (!from) return;
     from.classList.remove('lifted');
-    from.focus({ preventScroll: true });
+    // A card beside the text is the pointer's, and takes no focus back.
+    if (from.tabIndex >= 0) from.focus({ preventScroll: true });
     from = null;
+  });
+})();
+
+// Charts that answer. A chart's bars run out to their values once it comes into view (the styles
+// draw them; this says when). Three charts take a press: Moonshot's benchmark takes the cyber data
+// out of its model, Arena's country table leaves out the model or the lab that moves its mean, and
+// the table of labs distilling their own models pours each teacher into its student.
+(() => {
+  const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const plots = [...document.querySelectorAll('.plot')];
+  const titled = text => plots.find(plot => plot.querySelector('caption span')?.textContent.startsWith(text));
+  const value = row => parseFloat((row.querySelector('td.v') ?? row).style.getPropertyValue('--v'));
+  const name = row => row.querySelector('th').textContent;
+
+  for (const plot of plots) plot.querySelectorAll('tbody tr').forEach((row, i) => row.style.setProperty('--i', i));
+
+  // A press button under a figure's table, pressed or not as aria-pressed says.
+  const control = (plot, label, toggle = true) => {
+    let controls = plot.querySelector('.plot-controls');
+    if (!controls) {
+      controls = document.createElement('div');
+      controls.className = 'plot-controls';
+      plot.append(controls);
+    }
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'press', textContent: label });
+    if (toggle) button.setAttribute('aria-pressed', 'false');
+    controls.append(button);
+    return button;
+  };
+
+  // Ranks count the rows that are showing.
+  const rank = plot => {
+    let n = 0;
+    for (const row of plot.querySelectorAll('tbody tr')) {
+      const cell = row.cells[0];
+      if (!('ranked' in row.dataset)) {
+        if (!/^\d+$/.test(cell.textContent)) continue;
+        row.dataset.ranked = '';
+      }
+      if (!row.hidden) cell.textContent = String((n += 1));
+    }
+  };
+
+  // One row becomes another: the row showing for a key gives way to the one that takes its place.
+  // Every row moves from where it was to where it is now; a row that took another's place starts
+  // from that one's bar and runs out, or back, to its own, as its words change.
+  const change = (plot, apply) => {
+    // A bar still running out from the chart's first showing stops where it ends.
+    plot.dataset.drawn = '';
+    const rows = [...plot.querySelectorAll('tbody tr')];
+    const before = new Map();
+    for (const row of rows) if (!row.hidden) before.set(row.dataset.key, { row, top: row.getBoundingClientRect().top });
+    apply();
+    rank(plot);
+    if (still.matches) return;
+    for (const row of rows) {
+      if (row.hidden) continue;
+      const was = before.get(row.dataset.key);
+      if (!was) continue;
+      const dy = was.top - row.getBoundingClientRect().top;
+      if (Math.abs(dy) > 0.5) row.animate({ transform: [`translateY(${dy}px)`, 'none'] }, { duration: 360, easing: EASE });
+      if (was.row === row) continue;
+      const scale = value(was.row) / value(row);
+      const bar = row.querySelector('td.v') ?? row.cells[row.cells.length - 1];
+      bar.animate({ transform: [`scaleX(${scale})`, 'none'] }, { pseudoElement: '::after', duration: 360, easing: EASE });
+      row.querySelector('th').animate({ opacity: [0, 1] }, { duration: 200, delay: 80, easing: 'linear', fill: 'backwards' });
+    }
+  };
+
+  // Moonshot's benchmark: the checkpoint with its cyber data, and the model as released without it,
+  // are one row that changes.
+  const bench = titled("Moonshot's own benchmark");
+  if (bench) {
+    const rows = [...bench.querySelectorAll('tbody tr')];
+    const before = rows.find(row => name(row).includes('checkpoint'));
+    const after = rows.find(row => name(row).includes('as released'));
+    if (before && after) {
+      for (const row of rows) row.dataset.key = row === before || row === after ? 'kimi' : name(row);
+      const out = control(bench, 'Take the cyber data out');
+      const set = taken => {
+        before.hidden = taken;
+        after.hidden = !taken;
+        out.setAttribute('aria-pressed', String(taken));
+      };
+      set(false);
+      rank(bench);
+      out.addEventListener('click', () => change(bench, () => set(out.getAttribute('aria-pressed') !== 'true')));
+    }
+  }
+
+  // Arena, by country: each country is one row; leaving out the model or the lab changes its mean.
+  const arena = titled('Arena Safety Leaderboard, open-weight models, by country');
+  if (arena) {
+    const rows = [...arena.querySelectorAll('tbody tr')];
+    const find = (country, words) => rows.find(row => name(row).startsWith(country) && name(row).includes(words));
+    const pairs = [
+      ['China', find('China', 'all labs'), find('China', 'without MiniMax'), 'Leave out MiniMax M3.1 Flash'],
+      ['United States', find('United States', 'all labs'), find('United States', 'without Thinking Machines'), 'Leave out Thinking Machines'],
+    ];
+    if (pairs.every(([, all, without]) => all && without)) {
+      for (const [country, all, without] of pairs) {
+        all.dataset.key = without.dataset.key = country;
+        // The United States stays above China, as it is in the table.
+        all.after(without);
+        without.hidden = true;
+      }
+      for (const [, all, without, label] of pairs) {
+        const leave = control(arena, label);
+        leave.addEventListener('click', () => {
+          const out = leave.getAttribute('aria-pressed') !== 'true';
+          change(arena, () => {
+            all.hidden = out;
+            without.hidden = !out;
+          });
+          leave.setAttribute('aria-pressed', String(out));
+        });
+      }
+    }
+  }
+
+  // Every lab distills its own models: each teacher's plane folds into its student, one lab after
+  // another, as the table comes into view, and again on a press.
+  const labs = titled('Every lab does it to itself');
+  if (labs) {
+    labs.dataset.distill = '';
+    const ink = cell => {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return range.getBoundingClientRect();
+    };
+    let pouring = [];
+    const pour = () => {
+      for (const animation of pouring) animation.cancel();
+      pouring = [];
+      for (const plane of labs.querySelectorAll('.pour')) plane.remove();
+      if (still.matches) return;
+      const box = labs.getBoundingClientRect();
+      const pad = [6, 3];
+      [...labs.querySelectorAll('tbody tr')].forEach((row, i) => {
+        const teacher = ink(row.cells[1]);
+        const student = ink(row.cells[2]);
+        const plane = document.createElement('div');
+        plane.className = 'pour';
+        const w = teacher.width + 2 * pad[0];
+        const h = teacher.height + 2 * pad[1];
+        plane.style.width = `${w}px`;
+        plane.style.height = `${h}px`;
+        labs.append(plane);
+        const at = r => `translate(${r.left - pad[0] - box.left}px, ${r.top - pad[1] - box.top}px)`;
+        const sx = (student.width + 2 * pad[0]) / w;
+        const sy = (student.height + 2 * pad[1]) / h;
+        const travel = Math.max(Math.abs(student.left - teacher.left), Math.abs(student.right - teacher.right));
+        const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
+        const delay = 120 + i * 70;
+        pouring.push(
+          plane.animate(
+            [
+              { transform: `${at(teacher)} scale(1, 1)`, opacity: 0 },
+              { transform: `${at(teacher)} scale(1, 1)`, opacity: 1, offset: 0.12 },
+              { transform: `${at(student)} scale(${sx}, ${sy})`, opacity: 1, offset: 0.8 },
+              { transform: `${at(student)} scale(${sx}, ${sy})`, opacity: 0 },
+            ],
+            { duration: duration + 240, delay, easing: EASE, fill: 'both' },
+          ),
+          row.cells[2].animate({ opacity: [0, 1] }, { duration: 160, delay: delay + duration * 0.8, fill: 'backwards' }),
+        );
+      });
+      Promise.all(pouring.map(animation => animation.finished)).then(() => {
+        for (const plane of labs.querySelectorAll('.pour')) plane.remove();
+        pouring = [];
+      }, () => {});
+    };
+    labs.addEventListener('shown', pour);
+    control(labs, 'Distill them again', false).addEventListener('click', pour);
+  }
+
+  // When a chart has come a little way into view, it is shown, once.
+  const reveal = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal.unobserve(entry.target);
+        const plot = entry.target;
+        plot.dataset.shown = '';
+        plot.dispatchEvent(new Event('shown'));
+        // Once every bar has run out, the bars are drawn by their own styles alone.
+        setTimeout(() => (plot.dataset.drawn = ''), 1800);
+      }
+    },
+    { rootMargin: '0px 0px -15% 0px' },
+  );
+  for (const plot of plots) reveal.observe(plot);
+})();
+
+// Chapters. A button at the bottom left names the chapter being read, and under its name, filling,
+// how far down the page the reader is. Pressed, the list of chapters grows out of it; a chapter
+// pressed folds the list back and scrolls to it.
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.2, 0, 0, 1)';
+  const title = document.querySelector('article h1');
+  const heads = [title, ...title.closest('article').querySelectorAll('.text > h2'), document.getElementById('pile-title'), document.getElementById('refs-title')].filter(Boolean);
+  const label = head => (head === title ? 'Chapters' : head.id === 'refs-title' ? 'References' : head.textContent.trim());
+  for (const head of heads) {
+    if (!head.id) head.id = head.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!head.hasAttribute('tabindex')) head.tabIndex = -1;
+  }
+
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.className = 'chip contents';
+  chip.setAttribute('aria-haspopup', 'dialog');
+  chip.innerHTML = '<span class="sr"></span><span class="contents-now"></span>';
+  const [hint, now] = chip.children;
+  document.querySelector('.top').append(chip);
+
+  const list = document.createElement('dialog');
+  list.className = 'toc';
+  list.tabIndex = -1;
+  list.setAttribute('aria-label', 'Chapters');
+  const body = document.createElement('nav');
+  body.className = 'toc-body';
+  const ol = document.createElement('ol');
+  const links = heads.map(head => {
+    const li = document.createElement('li');
+    const a = Object.assign(document.createElement('a'), { href: `#${head.id}`, textContent: head === title ? title.textContent : label(head) });
+    li.append(a);
+    ol.append(li);
+    return a;
+  });
+  body.append(ol);
+  list.append(body);
+  document.body.append(list);
+
+  // The chapter being read: the last heading above the upper third of the screen.
+  let current = null;
+  const read = () => {
+    let at = heads[0];
+    for (const head of heads) if (head.getBoundingClientRect().top < innerHeight * 0.33) at = head;
+    if (at === current) return;
+    const first = current === null;
+    current = at;
+    now.textContent = label(at);
+    hint.textContent = at === title ? '' : 'Chapters, now reading: ';
+    links.forEach((a, i) => (heads[i] === at ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    if (!first && !still.matches) now.animate({ opacity: [0, 1], transform: ['translateY(0.4em)', 'none'] }, { duration: 200, easing: EASE });
+  };
+  const watch = new IntersectionObserver(read, { rootMargin: '0px 0px -67% 0px', threshold: [0, 1] });
+  for (const head of heads) watch.observe(head);
+  addEventListener('scrollend', read);
+  read();
+
+  // On a narrow screen the button lies over the text: it steps aside while the page scrolls down,
+  // and comes back when it scrolls up, and at the end of the page.
+  const narrow = matchMedia('(max-width: 48em)');
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - last) < 12) return;
+    chip.toggleAttribute('data-aside', narrow.matches && y > last && y + innerHeight < root.scrollHeight - 12);
+    last = y;
+  }, { passive: true });
+
+  let moving = [];
+  let pressed = false;
+  const stop = () => {
+    for (const animation of moving) animation.cancel();
+    moving = [];
+  };
+
+  chip.addEventListener('click', event => {
+    if (list.open) return;
+    read();
+    root.dataset.reading = root.scrollHeight > root.clientHeight ? 'gutter' : '';
+    list.showModal();
+    const here = links.find(a => a.hasAttribute('aria-current')) ?? links[0];
+    // From the keys, the chapter being read takes the focus; from a pointer, the list does.
+    (event.detail === 0 ? here : list).focus();
+    stop();
+    moving = window.morph.fold(list, chip, true);
+  });
+
+  // Closed, a dialog gives the focus back to what had it; a chapter chosen from the keys takes it
+  // after that.
+  let then = null;
+  const shut = (after = null) => {
+    if (!list.open || 'shut' in list.dataset) return;
+    list.dataset.shut = '';
+    then = after;
+    delete root.dataset.reading;
+    stop();
+    moving = window.morph.fold(list, chip, false);
+    Promise.all(moving.map(animation => animation.finished)).then(() => list.close(), () => {});
+  };
+
+  links.forEach((a, i) => {
+    a.addEventListener('click', event => {
+      event.preventDefault();
+      shut(event.detail === 0 ? () => heads[i].focus({ preventScroll: true }) : null);
+      heads[i].scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  list.addEventListener('cancel', event => {
+    event.preventDefault();
+    shut();
+  });
+  list.addEventListener('pointerdown', event => (pressed = event.target === list));
+  list.addEventListener('click', event => {
+    if (event.target === list && pressed && event.detail < 2) shut();
+  });
+  list.addEventListener('close', () => {
+    stop();
+    delete list.dataset.shut;
+    delete root.dataset.reading;
+    list.removeAttribute('style');
+    then?.();
+    then = null;
   });
 })();
 </script>
