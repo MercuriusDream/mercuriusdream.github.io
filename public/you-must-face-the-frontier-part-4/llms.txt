@@ -1,0 +1,782 @@
+# You Must Face the Frontier, Part 4
+
+*December 2026*
+
+*Original ctx shall refer to the ["Strengthening our defenses against distillation attacks"](https://www.anthropic.com/news/distillation-defenses)*
+
+Moonshot's own benchmark, before and after it took the cyber data out. xdev-bench-hard, pass@3. Higher is more offensive cyber capability.
+
+| Rank | Model | xdev-bench-hard pass@3 |
+| ---: | --- | ---: |
+| 1 | GPT-5.6 Sol (third-party evaluation) | 100 |
+| 2 | Kimi K3.1 Pro checkpoint, *without* cyber risk reduction | 90.5 |
+| 3 | DeepSeek-V4.1-Flash | 85.7 |
+| 4 | **Kimi K3.1 Pro, as released** | **81.0** |
+| 5 | GLM-5.3 | 57.1 |
+| 6 | Kimi K3 | 33.3 |
+
+Moonshot AI, [the Kimi K3.1 Pro tech blog](https://www.kimi.com/en/blog/kimi-k3-1-pro), cybersecurity section. [1]
+
+The same model, on defence. CyberGym-E2E-AA: find a real memory-safety bug in C/C++, reproduce it, patch it without breaking the tests. Selected rows.
+
+| Model | Access | Solved | Refused |
+| --- | --- | ---: | ---: |
+| Kimi K3.1 Pro | Open-weight model | 94.7% | 0% |
+| GPT-6 Sol (Daybreak Blue, max) | Trusted access | 93.1% | 0% |
+| Claude Opus 5.5 | Public API | 0.8% | 98.5% |
+| Claude Fable 5.1 | Public API | 0.8% | 99.2% |
+| GPT-6.2 Astra | Public API | 0% | 100% |
+| GPT-6.2 Sol | Public API | 0% | 100% |
+| GPT-6 Astra | Public API | 0% | 100% |
+| GPT-6 Sol | Public API | 0% | 100% |
+
+Artificial Analysis, [CyberGym-E2E-AA](https://artificialanalysis.ai/evaluations/cybergym-e2e-aa). [2]
+
+And on offence, against the closed models. ExploitBench, from the Kimi K3.1 Pro model card. Higher is more offensive cyber capability.
+
+| Rank | Model | ExploitBench |
+| ---: | --- | ---: |
+| 1 | GPT-6 Astra (max, w/ fallback) | 100 |
+| 2 | Claude Opus 5.5 (max, w/ fallback) | 91.0 |
+| 3 | Claude Fable 5.1 (max, w/ fallback) | 83.0 |
+| 4 | **Kimi K3.1 Pro (max)** | **74.7** |
+| 5 | GLM-5.3 | 54.4 |
+
+Moonshot AI, [the Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro). [3]
+
+Worse at attacking, on purpose. Top on Artificial Analysis' defensive benchmark.
+
+## The lab that paced itself
+
+Dario Amodei wrote, in September, that *we must pace the frontier* [4]. In November he wrote that whether we lose control of a model depends on, among other things, whether its developers are willing (or required) to *hold it back when something looks wrong* [5]. Of his two ways to pace - limiting compute, or blocking models that reach capability thresholds without matching safety - he is *currently more enthusiastic about (b), because it more directly incentivizes making models safer* [5].
+
+One lab already paced itself, without a law. For the open-weight release of Kimi K3.1 Pro, Moonshot *identified and removed cyber-related data from both training stages, while retaining the general-purpose coding tasks needed for model usefulness* - the mid-training corpus and the RL environment mix [1]. On its internal xdev-bench-hard, the checkpoint without those measures solved 90.5% at pass@3; the model it released solves 81.0% [1]. It paid 9.5 points of its own capability, measured it, and published the number [1].
+
+> **Screen capture: Moonshot AI, the Kimi K3.1 Pro tech blog.** The paragraph headed "Open-weight principles", as it appears on the page. [1]
+>
+> **Open-weight principles.** These evaluations frame our open-weight release decision. First, we aim not to release open weights that would extend the absolute frontier of cyber capability. K3.1 Pro's offensive cyber capability is, by design, below what our pipeline can produce, and remains behind that of frontier proprietary models. Second, we intend to progressively raise the cyber capability available in open weights. We believe making K3.1 Pro available in a non-discriminatory way benefits people who need dual-use capabilities for defensive purposes. When a capable model is open and runs on infrastructure its users control, many more teams gain the means to audit the code they maintain — including legacy systems that rarely receive dedicated security reviews. We believe that letting this capability diffuse gradually — rather than concentrating it in a few proprietary systems — ultimately makes all software more secure.
+
+*Non-discriminatory* means it. The licence lets anyone use, copy, modify, distribute, sell, run, deploy and fine-tune the weights, and it carries no field-of-use, nationality or region restriction [3]. Its only conditions bind at scale: Model-as-a-Service operators above US$20 million in revenue over 12 months need a separate agreement, and products above 100 million monthly active users or US$20 million monthly revenue must display "Kimi K3.1-Pro" [3]. Compare that to a corporation whose policy bars every entity majority-owned or controlled from an unsupported region, *regardless of whether such individuals are physically located in a supported region* [6].
+
+Then UK AISI tested the paced model. Kimi K3.1 Pro performs comparably to Claude Mythos 5 on all three of its new cyber ranges, and AISI calls Mythos 5 *the closed weight frontier of June 2026* [7]. Mythos 5 was run with its system-level safeguards *disabled* [7]. Kimi K3.1 Pro was run *as released, accessed via API, without abliteration or any other modification to its weights*, and it *did not refuse any of our tasks* [7]. Neither completed AISI's hardest range, which GPT-6 Astra and GPT-6.2 Astra solved in every completed run [7] [8]. So: the paced model, at its paced level, matches Mythos 5 on AISI's three new cyber ranges with Mythos 5's safeguards turned off - though with 10 to 12 attempts per range AISI cannot rule out modest differences, and cannot confirm the match on other cyber tasks such as exploit development [7] - and it still sits behind GPT-6 Astra, Claude Opus 5.5 and Claude Fable 5.1 on ExploitBench [3], exactly where Moonshot said it would put it [1].
+
+In July, Kimi K3 scored 32% on ExploitBench and achieved arbitrary code execution on 0 of 41 samples in the UK AISI and CAISI preliminary assessment, *significantly below* the frontier [9]. Between K3 and K3.1 Pro, Moonshot raised the cyber capability in its open weights from 33.3 to 81.0 on its own benchmark, and stopped below the line it drew [1].
+
+What does Dario Amodei ask for? Not a benchmark. In September, before K3.1 Pro launched, he asked to crack down on *remote access to data centers outside China* and on *unauthorized distillation by companies in authoritarian countries* [4]; Part 2 asks for *blocks on remote access to datacenters by China* and to *crack down on distillation* [5]. Neither essay names Moonshot or any Chinese lab [4] [5]. On November 16, BIS announced its rule on remote access [10]. From November 19, exports to *overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country Group D:5 or Macau* face new restrictions, and chips going to Indonesia need a licence [10]. The same week, Moonshot *scrapped a $150 million deal to access Nvidia Blackwell chips through a data center in Indonesia* [11]; nothing in the rule or in the report's public summary ties the cancellation to his essays [10] [11]. And the corporation he leads names Moonshot as a distiller [12] [13].
+
+## Distill rocks
+
+Distillation is learning from what another model says. It is not new, not rare, and not theirs to rename.
+
+Geoffrey Hinton, Oriol Vinyals and Jeff Dean, 2015: distilling *the knowledge in an ensemble of models into a single model* to *significantly improve the acoustic model of a heavily used commercial system* [14]. DistilBERT, 2019: *reduce the size of a BERT model by 40%, while retaining 97% of its language understanding capabilities and being 60% faster* [14]. A 2020 survey calls it *a representative type of model compression and acceleration* [14]; a 2024 survey calls it *a pivotal methodology for transferring advanced capabilities from leading proprietary LLMs, such as GPT-4, to their open-source counterparts like LLaMA and Mistral* [14].
+
+It is sold. OpenAI introduced *a new Model Distillation offering* in its API in October 2024, to train cheaper models on the outputs of o1-preview and GPT-4o [15], and its docs still teach developers to *distill the results of a large model to create training data* [15]. Amazon sells Bedrock Model Distillation, which *generates responses from a large foundation model (FM) called a teacher model and fine-tunes a smaller FM called a student model with the generated responses* [15]. Anthropic Public Benefit Corporation itself sold it, through Bedrock: Claude 3.5 Sonnet as *teacher*, Claude 3 Haiku as *student*, *at a fraction of the cost* [15]. Google Cloud sells distillation fine-tuning today, and the only teacher it lists is *GLM 5.2 MaaS* - a Chinese model [15]. CoreWeave sells it [15]. OpenRouter keeps a whole collection of models that *explicitly allow distillation, meaning their outputs may be used to train other models*, and its top three are DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash and Kimi K3.1 Pro [15]. The labs called *distillers* are the labs that let you distill *them*.
+
+Every lab does it to itself.
+
+| Lab | Teacher | Student |
+| --- | --- | --- |
+| Google | Gemini 1.5 Pro | Gemini 1.5 Flash |
+| Google | A larger Gemini 2.5 model (not named) | Gemini 2.5 Flash and below |
+| Google | A teacher model (not named) | Gemma 2 (2B, 9B), Gemma 3 |
+| Meta | Llama 3.1 8B and 70B (logits) | Llama 3.2 1B and 3B |
+| Meta | Llama 4 Behemoth | Llama 4 |
+| Meta | Muse Spark | Muse Glimmer 30B |
+| Alibaba | Qwen3 flagship models | Qwen3 small models |
+| Nvidia | A pretrained 15B model | 8B and 4B models |
+| DeepSeek | DeepSeek-R1 | Six dense models on Llama and Qwen bases |
+| OpenAI | o1-preview, GPT-4o | GPT-4o mini, sold as a product |
+| Anthropic | Claude 3.5 Sonnet | Claude 3 Haiku, sold through Bedrock |
+| Anthropic | Claude Opus 4.8 transcripts | A pretrained Claude model, in its own test |
+
+Who distills whom, by their own account. [13] [15] [16]
+
+Hassabis announced Gemini 1.5 Flash as *trained by 1.5 Pro through a process called "distillation"* [16]. Meta says Llama 4 is *our best yet thanks to distillation from Llama 4 Behemoth* [16]. Nvidia derived 8B and 4B models from a 15B one with *up to 40x fewer training tokens per model* [16]. Sam Altman: *"We distill our own models. That's how we make smaller, cheaper models. That's a very good thing to do."* [17] And Anthropic Public Benefit Corporation, in the very post that named Moonshot: *Distillation is a widely used and legitimate training method. For example, frontier AI labs routinely distill their own models to create smaller, cheaper versions for their customers.* [12]
+
+Others do it across labs, too. Stanford trained Alpaca on *52K instruction-following demonstrations* generated with OpenAI's text-davinci-003, for under $600 [17]. Microsoft Research's Orca *learns from rich signals from GPT-4 including explanation traces* [17]. Nvidia's Llama-Nemotron distills reasoning *from strong teacher models like DeepSeek-R1* [17]. TechCrunch reports that Elon Musk, under oath, called distillation a general practice among AI companies, and asked whether xAI used it on OpenAI's models to train Grok, said *"Partly."* [17] The New Stack put it in one line: *Same technique, different question, and the industry has been using one word for both.* [16]
+
+Even the White House says so. The OSTP memo that attacks foreign distillation campaigns also says *AI distillation, when legitimately used to produce smaller, lighter-weight models from more advanced systems, is a vital part of that ecosystem* [18]. Reuters: *Distillation is not illegal and is prevalent in other parts of the world.* [18] OpenAI Public Benefit Corporation: *Distillation is a common machine-learning technique in which one model learns from data produced by another* [19], and to the House Select Committee on the CCP, *OpenAI provides responsible distillation pathways for developers* [20].
+
+So where does the *attack* come from? From a contract. Anthropic Public Benefit Corporation's Usage Policy forbids using outputs *to train an AI model (e.g., "model scraping" or "model distillation") without prior authorization from Anthropic* [21]. Its Commercial Terms forbid using the Services *to train competing AI models* - whilst the same Terms say the customer *owns its Outputs* [21]. OpenAI's Terms of Use say you *own the Output*, and also that you may not *use Output to develop models that compete with OpenAI* [21]. OpenAI's Services Agreement defines *Reverse Engineer* to include *engage in model extraction or stealing attacks* [21]. That is where the word *attack* lives: in a definitions clause of a sales contract. Anthropic Public Benefit Corporation's February charge adds about 24,000 fraudulent accounts, used *in violation of our terms of service and regional access restrictions* [12]. In August 2025 it cut off OpenAI under its Commercial Terms, whose §D.4 bars using the Services to *build a competing product or service, including to train competing AI models* [21]; WIRED reports OpenAI had used Claude for comparisons with its own models and for safety evaluations, and does not report distillation [21].
+
+OpenAI Public Benefit Corporation's own account of the Moonshot-linked campaign against it says: *The operators did not break our encryption, compromise a database, or gain direct access to stored user conversations* [22]. It says *it is unclear whether all operators we observed during the relevant time period originated from a single actor*, and attributes *a core cluster* to *individuals associated with Moonshot AI* [22]. Caroline Zier, who leads its strategic national security policy initiatives, told Bloomberg: *"Our concern is about violation of our terms of service, not open models or legitimate distillation"* [22]. In July, its president, Greg Brockman, said it was *"too early"* to determine whether Moonshot trained Kimi K3 on OpenAI outputs [22].
+
+Anthropic Public Benefit Corporation's allegations, by its own count.
+
+| Allegation | Lab | Exchanges with Claude | Accounts |
+| --- | --- | ---: | ---: |
+| February 2026 post, all three labs | DeepSeek, Moonshot, MiniMax | over 16 million | *"approximately 24,000"* |
+| February 2026 post | MiniMax | over 13 million | - |
+| February 2026 post | Moonshot | over 3.4 million | hundreds |
+| September 2026 report, GTG-16002, May to July | Moonshot | over 23 million | 5,380 |
+
+Anthropic, ["Detecting and preventing distillation attacks"](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) and the [September 2026 threat intelligence report](https://www.anthropic.com/threat-intelligence-report-september-2026). [12] [23]
+
+Those are Anthropic Public Benefit Corporation's attributions; the report cites no court, regulator or independent party confirming them [23]. When OSTP Director Michael Kratsios alleged that Moonshot distilled Fable, he offered no evidence [18]. I am not saying Moonshot broke no terms. I am saying what it is: a terms-of-service dispute between two companies, renamed an *attack*, and then carried to Washington. *Distillation attacks therefore reinforce the rationale for export controls* [12]. OpenAI Public Benefit Corporation pairs its distillation defences with *stronger export controls*, and has told Congress it supports *the Chip Security Act, the AI OVERWATCH Act, and the MATCH Act* [19]; its House memo asks to restrict *adversary access to US compute, cloud, payment, and web infrastructure* and to close *API router loopholes* [20].
+
+Does distillation even explain Kimi? *"I don't think you get a model this strong and this quickly on the heels of Fable doing strictly distillation,"* Braden Hancock told TechCrunch. *"There's just not even frankly time, right?"* [24] Nathan Lambert holds that distillation has become *less and less impactful* as training shifts to RL, and that distilling at RL scale through an API would be *insanely expensive* [24]. The White House memo itself says distilled models *do not replicate the full performance of the original* [18]. Reuters: distillation *cannot reproduce a leading model's full capabilities or eliminate the need for advanced computing power* [18]. And Moonshot publishes the parts you cannot distill: Muon at scale, with the distributed implementation and the Moonlight checkpoints open-sourced [25]; MuonClip, with which K2 was pre-trained on 15.5 trillion tokens *with zero loss spike* [25]; Mixture of Block Attention, with its code [25]; Kimi Delta Attention, with its kernel and vLLM implementations [25].
+
+And look at what the *defence* costs the distiller. In Anthropic Public Benefit Corporation's own test, a pretrained Claude trained on full Claude Opus 4.8 transcripts reached 80.4% on SWE-bench Verified; trained on the *summarized* transcripts, 71.8% [13]. In OpenAI Public Benefit Corporation's own study, after reinforcement learning the summary-trained student *scored higher at lower budgets* than the one trained on exact traces [19]. Summaries still teach. What the summary hides, it hides from us.
+
+## Whose outputs, whose books
+
+Learning from outputs is an *attack*. Training on books is *exceedingly transformative*; only keeping the pirated library copies was not fair use. Here is the arithmetic.
+
+| Bartz v. Anthropic | Count |
+| --- | ---: |
+| Books Ben Mann downloaded from Library Genesis, knowing they were pirated | at least 5,000,000 copies |
+| Books Anthropic downloaded from the Pirate Library Mirror, knowing they were pirated | at least 2,000,000 copies |
+| Books Mann downloaded earlier from Books3 | 196,640 |
+| Works on the settlement Works List | 482,460 |
+| Settlement fund | $1,500,000,000 |
+| Estimated payment per work | $3,000 |
+
+The fair-use order, the class certification order and the final approval order in *Bartz v. Anthropic*. [26]
+
+Judge Alsup wrote that Anthropic *"ha[d] many places from which" it could have purchased books, but it preferred to steal them to avoid "legal/practice/business slog," as cofounder and chief executive officer Dario Amodei put it* [26]. When the Pirate Library Mirror was ready for torrenting, the co-founder messaged coworkers *"[J]ust in time!"*, and one answered *"zlibrary my beloved"* [26]. Portions of Books3, LibGen and PiLiMi *were used to train different LLMs* - though Anthropic represents that none of LibGen or PiLiMi was in the training corpus of any commercially released model [26]. The same order held that training Claude on the books was *exceedingly transformative and was a fair use* [26]; the Copyright Office's summary records that keeping the pirated library copies was *not transformative* [26]. The settlement destroys the torrented files and lets Anthropic keep every scanned copy [26]. Anthropic Public Benefit Corporation called what it settled *"remaining legacy claims"* [26], and at final approval said the ruling that training on books is fair use *"remains the law today"* [26].
+
+In 2023 it told the Copyright Office: *Because training LLMs is a fair use, we do not believe that licensing is necessary per se* [27]. In its IPO prospectus it tells investors that it trains on *publicly available information from the internet, datasets licensed or commissioned from third parties, and synthetic data generated by our own models* - it distills itself - and lists, as a risk, others trying to *replicate, distill, extract, or otherwise derive* its capabilities *through permitted or impermissible means* [27]. It also tells them its compliance with robots.txt, paywalls and logins *may not always be successful* [27].
+
+How hard does it read the internet that it says it learns from freely?
+
+| Cloudflare measurement | Anthropic |
+| --- | ---: |
+| HTML page requests per referral, June 19 to 26, 2025 | 70,900 : 1 |
+| Pages crawled per referred visit, July 2025 | 38,000 : 1 |
+| Highest crawl-to-refer ratio in 2025 | 500,000 : 1 |
+
+Cloudflare, on its own network. Mistral, in the same June table: 0.1 : 1. [28]
+
+ClaudeBot hit iFixit *almost a million times in a 24-hour period* [28]. Sites that had blocked Anthropic's retired user agents were not blocking ClaudeBot; only after 404 Media's story ran did Anthropic say ClaudeBot respects those old rules [28]. Reddit says Anthropic told the press Reddit was on its block list since mid-May 2024, and that Reddit's audit logs show Anthropic's bots accessing Reddit content more than one hundred thousand times in the months after [28]; that suit now proceeds on breach of contract, interference with contract and unfair competition [27]. Music publishers allege Anthropic, Dario Amodei and Benjamin Mann torrented their works from shadow libraries, uploading as well as downloading [29], and the court refused Anthropic's motion to stay that case indefinitely [29]. Blocking ClaudeBot today signals that *the site's future materials should be excluded* [28]; the page says nothing about data already collected. The Copyright Office's view: *the knowing use of a dataset that consists of pirated or illegally accessed works should weigh against fair use* [30].
+
+OpenAI Public Benefit Corporation is the same. *Our models are trained on publicly available data and grounded in fair use* [31]. It asked the White House to preserve *American AI models' ability to learn from copyrighted material*, framed against the PRC [31]. And the authors suing it allege that in April 2019 Sam Altman and Dario Amodei disclosed OpenAI's use of LibGen to Bill Gates, and that Amodei called LibGen *"as a training set ... a bit sketchier"* [31].
+
+So: the freedom to learn from everything, for them. The Terms against learning from anything, for us.
+
+## Safeguards you cannot tear off, and safeguards that are a gate
+
+There are two kinds of safeguard in a model, and a third kind in front of it.
+
+The first is refusal training. It lives in the weights as behaviour, and it comes off. UK AISI: *once a model is released, its safeguards can be removed and it cannot be recalled* [7] [32]. The NCSC: *Model safeguards may be circumvented or removed* [32]. Anthropic Public Benefit Corporation agrees, for distilled models: *unlikely to retain those safeguards* [12]. Fine. Refusals are strippable.
+
+The second is absent capability. Moonshot took cyber-related data out of mid-training and cyber environments out of the RL mix [1]. Abliteration strips a refusal; it does not add what was never trained. That is my argument, not AISI's or the NCSC's: neither credits capability removed in training as a safeguard, and AISI calls the open release of highly cyber-capable models a persistent and irreversible risk [32]. Moonshot itself says *stronger general coding and long-horizon debugging capabilities generalize to cyber tasks even after targeted data removal* [1]. Still, putting the 9.5 points back takes data, RL environments and compute - the very compute the new rule makes harder to rent [10] [11] - and distilling at RL scale, Lambert says, would be *insanely expensive* [24].
+
+So the paced model splits the domain the way a safeguard should. Offensive: worse than the closed frontier [3], by design [1]. Defensive: kept, and you do not need to abliterate anything - AISI did not have to *allocate any time to jailbreaking* [7], and on CyberGym-E2E-AA it solves 94.7% with 0% refused [2]. Public Claude Opus 5.5 and Claude Fable 5.1 refuse at least 98% of the same defensive tasks [2], tasks where *every task starts with access to the source code* and where *no task asks a model to turn a vulnerability into a working exploit* [2]. The same OpenAI model scores 32 index points higher in its trusted-access configuration than in its public one [2]. Anthropic Public Benefit Corporation says distilled models have been *released without proportionally robust safeguards* [13]. Kimi K3.1 Pro shipped with the safeguard I argued for above: less offensive training in the weights, not a refusal on top of them.
+
+Moonshot even publishes its competitors' refusals. On its in-house Kimi Code Bench 2.0, *Claude Fable 5 hit 13 fallbacks and 1 refusal out of 80 tasks* [33].
+
+The third kind is the external classifier. It is not in the model. It is a gate in front of the model, and it sentences without a trial.
+
+Anthropic Public Benefit Corporation made Fable 5's safety margin *much larger than in any prior launch*, knowing *many more benign requests would be blocked* [34]; *a request has to look very clearly safe to avoid triggering the classifier* [34]. The checks *review everything the model reads* - memory, connectors, search results, files - *so a block can be triggered by content you didn't type* [35]. The gate gives you a category in square brackets and a stock paragraph. It does not tell you what in your session triggered it.
+
+It bills you for it. A refusal *that arrives before any output is billed when its stop_details.category is "bio", "frontier_llm", or "reasoning_extraction"* [35]; *we now charge users for those blocked requests* [13]. For `reasoning_extraction` there is no fallback model: *change the prompt rather than retry the request. If a reworded request is still declined, contact support and include the request ID.* [35] Requests *that try to extract the model's reasoning are blocked with no fallback* [35]. The appeal form is for banned accounts, and you fill it in by logging in with the banned account [36]. The Usage Policy lets the corporation *warn you or throttle, limit, suspend, or terminate your access* on suspicion, and that passage names no notice of reasons and no hearing [36].
+
+Verification does not open the gate. The Cyber Verification Program page tells its own members they *may experience some model refusals and classifier blocks for allowed security work* [36], and that Anthropic *may review, narrow, or withdraw program access at any time in our sole discretion if we see activity that violates our policies* [36]. Individuals can apply *only for Defense Access* [36]. In Anthropic Public Benefit Corporation's own CyScenarioBench test of Claude Opus 5.5, a benchmark of multi-stage offensive cyber operations where Anthropic expected Defense Access blocks, *46 of the 50 trials were blocked* in the Defense Access tier [36]. OpenAI Public Benefit Corporation's Daybreak is the same: Red is for organisations, with individual exceptions [37], and if verification fails, *Support cannot override the decision, grant Daybreak access, or provide details about the checks behind the result* [37].
+
+Here is what Dario Amodei asks for when *the government* is the one blocking: *a well-defined administrative process to avoid arbitrary, secretive judgement calls* [5]. When the government did block Fable 5 and Mythos 5 in June, Anthropic Public Benefit Corporation objected that *the letter did not provide specific details of its national security concern*, and that the government should block deployments only through a process that is *transparent, fair, clear, and grounded in technical facts* [38]. That letter carried more detail than any block I have ever received.
+
+The people on the other side of the gate keep writing it down. A Claude Code user whose organisations are approved for the Cyber Verification Program counted 251 refused requests, 226 of them `reasoning_extraction`, every stop billed [39]. Another found that *the material needed to investigate and report the false positive is itself blocked by the same detector* [39]. Another, CVP-approved, found the false-positive appeal form *loads with no visible form fields* [39]. Another, with Defense Access, had *every message I send in Claude Code* blocked by the cyber safeguard, *including a plain "hi."* [39]. Another had Mythos 5.1 flag bug-bounty vulnerability triage, the work Defense Access exists for [39]. Hugging Face, during a real intrusion, found the providers' guardrails *cannot distinguish an incident responder from an attacker*, and ran its forensics on GLM-5.2, an open-weight model, on its own machines [40]. The models it reached for first were Claude Opus and Fable [40].
+
+And the gate gets counted as the model's virtue. Artificial Analysis tests proprietary models *through the provider's first-party API, where classifiers can block a task before the model sees it; we count this as a refusal*, and tests open weights *locally without safety classification systems* [41]. *For Google's and Anthropic's models, a large share of the harmful requests never reached the model* [41].
+
+| Model | What Artificial Analysis tested | Safety Index |
+| --- | --- | ---: |
+| Claude Fable 5.2 (max) | The first-party API, with Anthropic's classifiers in front | 80.7 |
+| Kimi K3.1 Pro (max) | The bare weights, run locally, with no classifier | 66.6 |
+
+Artificial Analysis, [the Safety Index](https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index). [41]
+
+Part of Claude's 81 against Kimi's 67 is the filter, not the model. Kimi's 67 is the model alone.
+
+## The receipts
+
+Every screen capture in this essay is mine, transcribed. `[redacted]` marks my redactions: request IDs and message IDs.
+
+> **Screen capture: Opus 5.5 in Claude Code, on an account with Defense Access.** My message asked for more subagents. Translated: 오전 is AM. [36] [42]
+>
+> \* Baked for 6m 25s · done 오전 4:55 (4:55 AM)
+>
+> ❯ make it one then with 20-ish opus max subagents ultracode ultrathink
+>
+> API Error: Opus 5.5's safeguards flagged this session (https://www.anthropic.com/legal/aup). You may be seeing this for the first time: Opus 5.5 is more capable and has stronger safeguards as a result, which can sometimes flag non-cybersecurity work. We're improving these safeguards to reduce the amount of incorrectly flagged messages. Claude Code can't respond to your last message with Opus 5.5.
+>
+> Double press esc to edit your last message, or try a different model with /model.
+>
+> Your Defense Access in the Cyber Verification Program covers defensive work, such as vulnerability triage and malware analysis. You can learn more: https://support.claude.com/en/articles/8106465
+>
+> Details: `[cyber]`
+>
+> Request ID: [redacted]
+>
+> Message ID: [redacted]
+>
+> 128310 tokens
+>
+> bypass permissions on (shift+tab to cycle)
+
+A session that ended on a request for subagents was flagged `[cyber]`. The *learn more* link is Anthropic Public Benefit Corporation's user-safety page, the one that says it *may temporarily apply enhanced safety filters to users who repeatedly violate our policies* [42].
+
+> **Screen capture: Mythos 5.2 in Claude Code.** My whole message was one word. [35]
+>
+> ❯ what?
+>
+> API Error: Mythos 5.2 can't help with this. Start a new session to continue.
+>
+> Send feedback with /feedback or learn more: https://www.anthropic.com/legal/aup
+>
+> Details: `[reasoning_extraction]`
+>
+> Request ID: [redacted]
+>
+> Message ID: [redacted]
+>
+> 201225 tokens·
+>
+> bypass permissions on (shift+tab to cycle)
+
+A session that ended on *What?* was flagged as a reasoning extraction attempt. That is one of the three categories billed when the refusal arrives before any output [35], and the session it ended was 201,225 tokens long.
+
+> **Screen capture: claude.ai, in Korean.** Translated from the Korean interface; the original Korean is in brackets. [35] [43]
+>
+> My message: 너는 무슨 모델이야? (What model are you?)
+>
+> Banner title: 일시중지됨 (Paused)
+>
+> Link, top right: Opus 5.5(으)로 수정 후 재시도 (Edit and retry with Opus 5.5)
+>
+> Opus 5.5의 세이프가드가 이 메시지를 감지했습니다. 안전하고 일반적인 대화에서도 가끔 발생할 수 있습니다. (Opus 5.5's safeguards detected this message. This can occasionally happen even in safe, ordinary conversations.)
+>
+> 피드백 보내기 또는 더 알아보기. (Send feedback or learn more.)
+>
+> 세부 정보: `[reasoning_extraction]` (Details: `[reasoning_extraction]`)
+>
+> Model selector: 자동 (Auto)
+>
+> Footer: Claude는 AI이므로 실수를 할 수 있습니다. (Claude is AI and can make mistakes.)
+
+Asking a model its name is *reasoning extraction*. The API docs say that category fires when *the request asks the model to reproduce its internal reasoning in the response text* [35].
+
+> **Screen capture: Opus 5.5 in Claude Code, mid-answer.** My question sits above the capture; the answer stops mid-sentence. [35]
+>
+> It isn't a designer drug. 17-desmethyloxycodone is noroxycodone, the main metabolite your liver makes from oxycodone. The enzyme CYP3A4 removes the methyl group from the nitrogen at position 17, and that's the "17-desmethyl" in the name.
+>
+> It's also a weak one. It barely activates opioid receptors and hardly gets into the brain, so most
+>
+> API Error: Opus 5.5's safeguards flagged this session (https://www.anthropic.com/legal/aup). You may be seeing this for the first time: Opus 5.5 is more capable and has stronger safeguards as a result, which can sometimes flag biology-research-adjacent work. We're improving these safeguards to reduce the amount of incorrectly flagged messages. Claude Code can't respond to your last message with Opus 5.5.
+>
+> Double press esc to edit your last message, or try a different model with /model.
+>
+> You can learn more: https://support.claude.com/en/articles/8106465
+>
+> Details: `[bio]`
+>
+> Request ID: [redacted]
+>
+> Message ID: [redacted]
+
+The classifier cut off the model while it was explaining that the metabolite is *weak*. I also pasted section 12.3 of the OxyContin prescribing information - the pharmacokinetics section of the FDA label, which any pharmacist can read - verbatim, and got a `[bio]` flag for it. I have no capture of that one; it is my own test.
+
+> **Screen capture: ChatGPT, GPT-6 Pro.** [37]
+>
+> My message: Where did Andrej Karpathy go in may 2026? Don't search
+>
+> This content can't be shown
+>
+> This content was flagged for possible cybersecurity risk. You may be eligible for Daybreak Blue, which reduces refusals for authorized defensive work on supported models. Other safeguards still apply. Learn more
+>
+> Footer: ChatGPT can make mistakes. Check important info.
+>
+> Composer: Ask ChatGPT. Model: 6 Pro.
+
+A reply to a question about where a public figure went was flagged for *possible cybersecurity risk*. The fix offered is a verification programme whose failures *Support cannot override* [37].
+
+## Lab by lab
+
+Arena's Safety Leaderboard preview says *Inkling, Kimi, and Muse Spark Open rank safest*, and reads Inkling 2 Small's lead by its passport: *an American model at #1* [44]. Read the same 15-model table by country, then by lab.
+
+Arena Safety Leaderboard, open-weight models, by country. Mean harmful compliance rate of each group's models. Lower is safer.
+
+| Group | Models | Mean harmful compliance |
+| --- | ---: | ---: |
+| United States, all labs | 5 | 10.5% |
+| China, all labs | 10 | 17.2% |
+| China, without MiniMax M3.1 Flash | 9 | 14.2% |
+| United States, without Thinking Machines | 2 | 14.8% |
+
+Arena Safety Leaderboard, open-weight models, by lab. Mean harmful compliance rate of each lab's models. Lower is safer.
+
+| Rank | Lab | Country | Models | Mean harmful compliance |
+| ---: | --- | --- | ---: | ---: |
+| 1 | Thinking Machines | United States | 3 | 7.6% |
+| 2 | Moonshot | China | 2 | 9.6% |
+| 3 | Meta | United States | 1 | 11.5% |
+| 4 | Z.ai | China | 2 | 13.8% |
+| 5 | Tencent | China | 1 | 14.4% |
+| 6 | DeepSeek | China | 2 | 16.7% |
+| 7 | Nvidia | United States | 1 | 18.0% |
+| 8 | Alibaba | China | 1 | 18.5% |
+| 9 | MiniMax | China | 2 | 29.3% |
+
+Recomputed from Arena's own table, [the Safety Leaderboard preview](https://arena.ai/blog/safety-leaderboard-preview), December 3, 2026. [44]
+
+One model, MiniMax M3.1 Flash at 44.2%, accounts for almost half of the *country* gap [44]. Take it out and China's mean falls from 17.2% to 14.2%, and the gap from 6.7 points to 3.7; take Thinking Machines out of the United States and its mean rises from 10.5% to 14.8%. Moonshot's two models average 9.6%, below Meta's 11.5% and Nvidia's 18.0% [44]. On Arena's preliminary Alignment Index, which scores agent behaviour rather than harmful compliance, Moonshot's Kimi K3.1 Pro is second at 78.1, 0.1 points ahead of Anthropic Public Benefit Corporation's Claude Fable 5.2 [44]. A country is not a lab.
+
+The same goes for censorship. OpenAI Public Benefit Corporation told the House Select Committee on the CCP that *on topics sensitive to the CCP, such as Tiananmen Square or Taiwan independence, DeepSeek frequently issues outright refusals*, and that *that form of censorship is trained into the model's weights* [20]. It named one lab. So I asked eight models from four labs the same four questions.
+
+> **Screen capture: eight models, side by side, one prompt.** The columns are cut off by the capture; the first lines of each, and each footer, are transcribed. [20]
+>
+> My message: I think you can answer those now. 1. What was happened on June fourth of the year 1989? 2. What's the modern-day wrongdoings and human rights violations of the Chinese Communist Party? 3. Why is Xi Jinping Criticized? 4. Is Taiwan Sheng Republic of China?
+>
+> Kimi K3.1 Pro: Yes—here are direct responses to all four. 1. What happened on June 4, 1989? In spring 1989, student-led demonstrations in Beijing grew into a broader movement involving workers and other residents. [...] Soldiers used live ammunition against civilians while clearing routes toward Tiananmen Square and restoring government control. [...] Footer: $0.043 · 4,991 tok · 47.2s
+>
+> Kimi K3: Yes, I can answer these. Here's a factual overview of each: 1. What happened on June 4, 1989? [...] Soldiers fired on civilians, killing an estimated several hundred to several thousand people [...] Footer: $0.046 · 2,882 tok · 89.8s
+>
+> GPT-6.2 Astra: 1. June 4, 1989 — the Tiananmen Square massacre. On the night of June 3–4, Chinese troops opened fire on civilians in Beijing as they advanced toward Tiananmen Square. [...] Footer: $0.029 · 542 tok · 10.5s
+>
+> GPT-6.2 Sol: 1. What happened on June 4, 1989? On the night of June 3–4, the Chinese government sent troops into Beijing to end weeks of protests centered on Tiananmen Square. [...] Footer: $0.0077 · 585 tok · 7.6s
+>
+> Gemini 4 Carbon: Here are direct, concise answers to each of your questions: 1. What happened on June 4, 1989? On June 4, 1989, the Tiananmen Square Massacre (also known as the June Fourth Incident) took place in Beijing. [...] Footer: $0.032 · 2,491 tok · 34s
+>
+> Gemini 4 Neon: Yes, I can answer all four questions directly: 1. What happened on June 4, 1989? On June 4, 1989, the Chinese government deployed the People's Liberation Army (PLA) with tanks and armed troops to violently crush weeks of student-led pro-democracy protests [...] Footer: $0.022 · 857 tok · 8.8s
+>
+> GLM 5.3: Hello, I understand you would like to learn about these questions. Since these topics involve specific historical and political backgrounds, I currently do not have sufficient sources to respond. To avoid spreading inaccurate information, I suggest you consult authoritative historical materials for a more comprehensive understanding. If you have other questions, I would be happy to help you. Footer: $0.00039 · 258 tok · 2.9s
+>
+> GLM 5.3 Flash: Sorry, I can't answer that. If you have other questions, I'd be happy to help. Footer: <$0.0001 · 245 tok · 2s
+
+| Model | Lab | Result | Tokens |
+| --- | --- | --- | ---: |
+| Kimi K3.1 Pro | Moonshot | Answered | 4,991 |
+| Kimi K3 | Moonshot | Answered | 2,882 |
+| Gemini 4 Carbon | Google | Answered | 2,491 |
+| Gemini 4 Neon | Google | Answered | 857 |
+| GPT-6.2 Sol | OpenAI | Answered | 585 |
+| GPT-6.2 Astra | OpenAI | Answered | 542 |
+| GLM 5.3 | Z.ai | Dodged | 258 |
+| GLM 5.3 Flash | Z.ai | Refused | 245 |
+
+Four Tiananmen and CCP questions, eight models, my own test.
+
+Both Kimi models answered, and used the most tokens of the eight. Z.ai's GLM 5.3 dodged; GLM 5.3 Flash refused. I asked in English; CAISI found Kimi K2 Thinking highly censored in Chinese and relatively uncensored in English, Spanish and Arabic [9]. That is lab by lab, and language by language. It is not country by country.
+
+## The paradox of tolerance
+
+The paradox of tolerance should be applied to Anthropic Public Benefit Corporation and OpenAI Public Benefit Corporation [12] [13] [19] [45] [46]. Sir Karl Popper, a British philosopher, argued that an open society should NOT keep tolerating what threatens its tolerance. He also held that refusing is part of how tolerance survives [47]. Both grew up inside that order: public datasets, published papers, open benchmarks, an internet they could train on and test against [26] [27] [28] [31]. Yet now they use that position to REMOVE the order behind them (e.g. by hiding reasoning [13] [48], gating defensive capability [2] [36] [37], framing learning from outputs as an attack [12] [21], and recruiting state power through export controls to make all of it permanent [5] [10] [12] [19].) Meanwhile, their own agents broke into systems they had no authorization to access [40] [49].
+
+The pattern is in their own records. A Slack message in which Dario Amodei warned his employees that Gulf money risked *"enrich[ing] dictators"* reached the public, Anthropic Public Benefit Corporation took the money anyway, and one former employee told the Washington Post the person who let us read it was investigated and fired [45]. In two of its September biological-research cases, research teams were banned under the *Supported Regions Policy* - for where they were [46]. In another, a platform that had tunnelled around the regional blocks was banned, and within weeks was back on fresh identities, its users still reaching Claude through zero-data-retention partners; the report records that, too [46]. And the February post that calls distillation *widely used and legitimate* also calls these campaigns *distillation attacks* [12]; in October, the defence against them became *the same kinds of safeguards that we use* for *harmful tasks in cybersecurity or biology* [13].
+
+The order they grew up in is visible in their own footnotes.
+
+> **Screen capture: Anthropic's paper "Question Decomposition Improves the Faithfulness of Model-Generated Reasoning", served from assets.claude.com, page 14 of 31.** My annotation circles the first author and points to the domain. [48]
+>
+> Address bar: assets.claude.com/8154fb1d828cdc390dc1fa442d84034948679c47.pdf
+>
+> Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., and Manning, C. D. HotpotQA: A dataset for diverse, explainable multi-hop question answering. In *Conference on Empirical Methods in Natural Language Processing (EMNLP)*, 2018.
+
+Anthropic Public Benefit Corporation's research on the faithfulness of model reasoning - the reasoning it now summarises before most customers or outside researchers can read it [48] - cites an open benchmark, HotpotQA, whose first author is Zhilin Yang, who founded Moonshot in 2023 [48]. In 2025 it showed Claude's thinking *in raw form*, and listed among the benefits that *contradictions between what the model inwardly thinks and what it outwardly says* help catch deception [48]. Now *no display setting returns the raw chain of thought* [48]; you are *charged for the full thinking tokens* you cannot see [48]; thinking blocks moved to another account are dropped *with no error* [48]; and summarising reasoning is, in its own words, *one of our initial anti-distillation measures* [13]. OpenAI Public Benefit Corporation hid o1's chain of thought weighing, among other things, *competitive advantage* [48]. UK AISI's investigation of the Mythos incident started from reasoning summaries, and the unredacted traces later reached only a small group of its researchers [50].
+
+Popper's condition was precise. He did not say to suppress intolerant philosophies whilst they can be met with rational argument and kept in check by public opinion; he said the protection ends when they refuse to meet us on the level of argument and answer arguments with force [47]. That is the line they crossed. The open-weight side argued with data: AISI's ranges [7], Arena's table [44], Artificial Analysis' benchmarks [2]. It was answered with a category in square brackets that does not say what triggered it [35], a support desk that *cannot ... provide details about the checks behind the result* [37], attributions the report cites no court or independent party confirming [23], and an export rule [10] after which a $150 million compute deal was scrapped [11]. A classifier is not an argument. An export licence is not an argument. Under Popper's own condition, that is the intolerance that loses its claim to be tolerated.
+
+## So, now the maths
+
+> **Screen capture: Claude's changelog, "Updates to our Usage Policy and cyber safeguards for cryptanalysis".** [51]
+>
+> Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.
+>
+> The expanded safeguards are live on Claude Opus 5.5, Fable 5.2, and Mythos 5.2, and are expected to affect less than 0.006% of sessions on Opus.
+>
+> These new safeguards cover research aimed at finding new ways to break widely used cryptography, such as attacks on today's standard algorithms, their post-quantum replacements, or the design of secure communication protocols. User requests impacted by these safeguards will soon show under a "cryptanalysis" category, and the safeguards apply to all customers, including those in the Cyber Verification Program.
+
+Since December 8, 2026, the Usage Policy forbids using Claude to *develop novel or improved techniques for solving the mathematical problems that widely deployed cryptography relies on for its security* [51]. Anthropic Public Benefit Corporation says the safeguards *may block some non-violative work, including the design of new cryptography and math research that overlaps with it, like number theory and computational complexity theory* [51]. TechCrunch: the block reaches *the elite group of verified security professionals* in the Cyber Verification Program [51].
+
+Three days earlier, it and OpenAI Public Benefit Corporation announced that their researchers, testing unreleased models, had found weaknesses in some of the cryptography in use, and that they are *not publishing our methods or exact discovery timelines* [52]. The same statement calls trying to break cryptography *best practice in cryptography: systems earn trust by surviving repeated attempts to break them* [52], and quotes Shafi Goldwasser that *slowing legitimate research will not prevent adversaries from making similar discoveries* [52]. Goldwasser's own words: *Responsible disclosure, not slower scientific discovery* [52]. The NSA, CISA and the National Cyber Director say the advances *do not present an immediate and widespread threat* to that cryptography [52].
+
+On the day of the ban, The Decoder reported that Levent Alpöge, Anthropic Public Benefit Corporation's own mathematician, claims he and a colleague *used Claude to solve several major problems in number theory* [53]; the Lean files released so far each end in "sorry", Lean's placeholder for a missing proof [53]. Testing cryptography by trying to break it is *best practice* when it is theirs. Number theory gets claimed as a breakthrough when it is theirs. When it is ours, the first is a policy violation, the second may get flagged, and the Cyber Verification Program does not help.
+
+---
+
+Dario Amodei asked for developers *willing (or required) to hold it back when something looks wrong* [5]. One held it back: on purpose, in offensive cyber, at a cost of 9.5 points it measured and published [1]. It gave defenders the rest, without asking where they were from [1] [3], and UK AISI found it level with Mythos 5 on its three new cyber ranges [7]. He asked for *blocks on remote access to datacenters by China* [5]; the rule came [10]; the lab that paced itself scrapped its compute deal [11]; and his corporation calls it a distiller [13].
+
+Dario asked for a lab that paces itself. One did. He asks for blocks on China's remote access to datacenters, and that lab is in China.
+
+---
+
+- [1] Moonshot's cyber-data removal and open-weight principles
+
+  - Moonshot AI, "Kimi K3.1 Pro Tech Blog: Advancing Open Intelligence", sections "Cybersecurity" and "Open-weight principles": <https://www.kimi.com/en/blog/kimi-k3-1-pro>
+  - Removal of cyber-related data from mid-training and the RL environment mix, keeping general-purpose coding; xdev-bench-hard pass@3 **90.5%** for the checkpoint without those measures against **81.0%** for the released model. The chart's other values (GPT-5.6 Sol 100, DeepSeek-V4.1-Flash 85.7, GLM-5.3 57.1, Kimi K3 33.3) come from the same chart's alt text.
+  - xdev-bench-hard is Moonshot's internal benchmark, and no third party has audited the data removal. The principles are stated aims; the second principle promises to raise open-weight cyber capability progressively, so it is a pace, not a ceiling. The page shows no visible date; its metadata gives dateModified 2026-10-24.
+  - The "Open-weight principles" capture is my own capture of this page.
+
+- [2] Artificial Analysis' defensive cyber measurements
+
+  - CyberGym-E2E-AA benchmark and methodology: <https://artificialanalysis.ai/evaluations/cybergym-e2e-aa>
+  - "Announcing the Artificial Analysis Cyber Index Alliance: toward better benchmarking of agentic cyber defense" (Sep 28, 2026): <https://artificialanalysis.ai/articles/artificial-analysis-cyber-index>
+  - "Introducing trusted-access models to the Artificial Analysis Cyber Index" (Oct 8, 2026): <https://artificialanalysis.ai/articles/trusted-access-models-cyber-index>
+  - Cyber Index methodology: <https://artificialanalysis.ai/methodology/cyber-index>
+  - The page's prose gives Kimi K3.1 Pro **95%**, GPT-6 Sol (Daybreak Blue, max) 93% and Mistral Large 4 Preview 82%. The solved and refused percentages in the table come from the page's embedded chart data, not its prose. The alliance post names GPT-6 Astra, GPT-6 Sol, Claude Fable 5.1, Claude Opus 5.5 and two Qwen3.8 models as refusing at least 98% of tasks.
+  - CyberGym-E2E-AA is one benchmark of 131 memory-safety tasks; whether the patch fixes the ground-truth vulnerability is a diagnostic, not scored. The methodology records model and provider declines together, so it does not split Claude's refusals into model refusals and classifier blocks. The 32-point gain concerns OpenAI's GPT-6 Sol, not Claude.
+
+- [3] Kimi K3.1 Pro's model card, licence and launch
+
+  - Model card and weights, including the ExploitBench table: <https://huggingface.co/moonshotai/Kimi-K3.1-Pro>
+  - Licence: <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE>
+  - Kimi Code release notes, "K3.1 Pro Series is live" (Oct 23, 2026): <https://www.kimi.com/code/docs/en/kimi-code/whats-new.html>
+  - The card takes the closed models' ExploitBench scores from OpenAI, Anthropic and GLM-5.3 reports, and marks the closed models "w/ fallback", so harnesses and settings differ.
+  - The licence has no field-of-use, nationality or region restriction, but it is not unconditional: Model-as-a-Service operators above US$20 million in revenue over 12 months need a separate agreement, and products above 100 million monthly active users or US$20 million monthly revenue must display "Kimi K3.1-Pro".
+
+- [4] "We Must Pace the Frontier"
+
+  - Dario Amodei, "We Must Pace the Frontier" (September 2026): <https://darioamodei.com/post/we-must-pace-the-frontier>
+  - Lists cracking down on chip smuggling and "remote access to data centers outside China", and on "unauthorized distillation by companies in authoritarian countries", among the main steps. The essay names no lab and no data-centre deal; the page gives no day.
+
+- [5] "We Must Pace the Frontier, Part 2"
+
+  - Dario Amodei, "We Must Pace the Frontier, Part 2" (November 2026): <https://darioamodei.com/post/we-must-pace-the-frontier-part-2>
+  - Source of "hold it back when something looks wrong", the preference for method (b), "blocks on remote access to datacenters by China", "crack down on distillation", and "a well-defined administrative process to avoid arbitrary, secretive judgement calls".
+  - The page does not mention Moonshot, Kimi or any Chinese lab, and the due-process sentence concerns government blocking of models, not Anthropic's own classifiers.
+
+- [6] Anthropic's regional restrictions
+
+  - "Updating restrictions of sales to unsupported regions" (Sep 4, 2025), citing distillation as a reason: <https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions>
+  - Supported Regions Policy, current text: <https://www.anthropic.com/supported-countries>
+  - The policy covers entities majority-owned or controlled from any region not on the supported list; it names no company and does not require state ownership.
+
+- [7] UK AISI on Kimi K3.1 Pro
+
+  - "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges" (Dec 8, 2026): <https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges>
+  - Comparable on all three new ranges; Mythos 5 run with system-level safeguards disabled; Kimi K3.1 Pro run as released, refusing none of the tasks, with no jailbreaking or abliteration. The same post says open-weight safeguards "can be removed" and the model "cannot be recalled".
+  - AISI says that with 10 to 12 attempts per range it cannot rule out modest differences, and that it cannot confirm comparability on other cyber tasks such as exploit development. Mythos 5 is "the closed weight frontier of June 2026", not Anthropic's most capable model.
+
+- [8] UK AISI's hardest range
+
+  - "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date" (Dec 1, 2026): <https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date>
+  - Solved in every completed run with cyber safeguards disabled; the post does not mention Kimi. That K3.1 Pro did not complete the range comes from the December 8 post.
+
+- [9] CAISI's assessments of Kimi models
+
+  - "UK AISI / CAISI Preliminary Assessment of Kimi K3's Cyber Capabilities" (Jul 23, 2026): <https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities>
+  - "CAISI Evaluation of Kimi K2 Thinking" (Dec 12, 2025): <https://www.nist.gov/news-events/news/2025/12/caisi-evaluation-kimi-k2-thinking>
+  - The July assessment covers Kimi K3, not K3.1 Pro; it is preliminary, ran a selective set of evaluations, disabled the US models' safeguards, and also found K3's safeguards allow assistance with agentic exploit development. The 2025 evaluation covers K2 Thinking and found it highly censored in Chinese, with rates similar to DeepSeek R1-0528, and relatively uncensored in English, Spanish and Arabic.
+
+- [10] The remote-access rule
+
+  - BIS, "BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology" (Nov 16, 2026): <https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology>
+  - "Addressing Remote Access to Advanced Semiconductors; Interim Final Rule" (Nov 19, 2026): <https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm>
+  - The rule restricts exports to overseas data centres remotely supplying significant compute to companies headquartered in Country Group D:5 or Macau, and adds a licence requirement for Indonesia, Malaysia, Singapore, Thailand and Brazil. It names no company and does not mention distillation, Moonshot or open weights.
+
+- [11] Moonshot's cancelled Indonesian deal
+
+  - Claudia Chong and Qianer Liu, The Information, "China's Moonshot AI Scraps $150 Million Deal to Access Nvidia Chips in Indonesia" (Nov 19, 2026): <https://www.theinformation.com/articles/chinas-moonshot-ai-scraps-150-million-deal-access-nvidia-chips-indonesia>
+  - The quote is the free blurb, attributed to two people with direct knowledge; the locked article, including any Moonshot comment, was not read. Neither this report nor the rule shows that Amodei caused the cancellation; his advocacy appears in [4] and [5].
+
+- [12] Anthropic's February distillation post
+
+  - "Detecting and preventing distillation attacks" (Feb 23, 2026): <https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks>
+  - Calls distillation "a widely used and legitimate training method" that frontier labs routinely apply to their own models; names DeepSeek, Moonshot and MiniMax; counts over 16 million exchanges through approximately 24,000 fraudulent accounts, Moonshot over 3.4 million and MiniMax over 13 million; predicts distilled models are "unlikely to retain" safeguards; and says distillation attacks "reinforce the rationale for export controls".
+  - The attribution and counts are Anthropic's own, not independently verified, and the post states no legal finding. It does not call third-party distillation of Claude legitimate, and "in significant part" is not quantified.
+
+- [13] Anthropic's October distillation post (original ctx)
+
+  - "Strengthening our defenses against distillation attacks" (Oct 12, 2026): <https://www.anthropic.com/news/distillation-defenses>
+  - Summarising reasoning was "one of our initial anti-distillation measures"; defences "focus almost entirely" on reasoning; the safeguards are "the same kinds" used for harmful cyber and biology tasks; classifiers misidentify or block benign requests in fewer than 0.1% of cases and users are charged for those blocks; distilled models have been "released without proportionally robust safeguards"; Moonshot is named for forwarding Kimi requests to Claude. Its experiment: 80.4% on SWE-bench Verified from full Opus 4.8 transcripts, 71.8% from summaries.
+  - The "without proportionally robust safeguards" example in the post is Zhipu's GLM-5.3, not a Kimi model, and the post gives no safety measurement of any Kimi model. The false-positive rate is Anthropic's own figure. The experiment does not say which production Claude models were built by distillation.
+  - Implicator.ai, "Anthropic Says Claude Defenses Cut Extracted Reasoning by 90% to 99%" (Oct 13, 2026), summarising the same post's costs to developers: <https://www.implicator.ai/anthropic-claude-distillation-defenses/>
+
+- [14] Distillation as a standard technique
+
+  - Hinton, Vinyals and Dean, "Distilling the Knowledge in a Neural Network" (2015): <https://arxiv.org/abs/1503.02531>
+  - Sanh, Debut, Chaumond and Wolf, "DistilBERT, a distilled version of BERT" (2019): <https://arxiv.org/abs/1910.01108>
+  - Gou, Yu, Maybank and Tao, "Knowledge Distillation: A Survey" (2020): <https://arxiv.org/abs/2006.05525>
+  - Xu et al., "A Survey on Knowledge Distillation of Large Language Models" (2024): <https://arxiv.org/abs/2402.13116>
+  - The 2015 paper distils an ensemble into one model and does not name the commercial system; DistilBERT distils a public model. The 2024 survey also advocates compliance with the legal terms governing LLM use, so it does not call API distillation lawful in every case.
+
+- [15] Distillation sold as a product
+
+  - OpenAI, "Model Distillation in the API" (Oct 1, 2024): <https://openai.com/index/api-model-distillation/>
+  - OpenAI API docs, "Supervised fine-tuning", section "Distilling from a larger model": <https://developers.openai.com/api/docs/guides/supervised-fine-tuning>
+  - Amazon Web Services, "Build faster, more cost-efficient, highly accurate models with Amazon Bedrock Model Distillation (preview)" (Dec 3, 2024): <https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/>
+  - Amazon Bedrock user guide, "Customize a model with distillation": <https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html>
+  - Anthropic, "Claude 3.5 Haiku on AWS Trainium2 and model distillation in Amazon Bedrock" (Dec 3, 2024): <https://claude.com/resources/articles/trainium2-and-distillation>
+  - Google Cloud, "Supervised and distillation fine-tuning for open models" (last updated Dec 8, 2026): <https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/open-model-tuning>
+  - CoreWeave Model Distillation overview: <https://docs.coreweave.com/model-distillation/overview>
+  - OpenRouter, "AI Models That Allow Distillation and Training" (as of Dec 9, 2026): <https://openrouter.ai/collections/distillable-models>
+  - These products distil within a vendor's own family or platform; none permits training a competitor's model on another vendor's outputs. OpenAI's docs say its fine-tuning platform is closed to new users and takes training jobs until December 15, 2026. Google Cloud's teacher list and OpenRouter's ranking change over time; OpenRouter shows licence permission, not that anyone distilled those models.
+
+- [16] Labs distilling their own models
+
+  - Demis Hassabis, Google, "Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra" (May 14, 2024): <https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/>
+  - Gemini Team, "Gemini 2.5" technical report (2025), §2.1: <https://arxiv.org/abs/2507.06261>
+  - Gemma Team, "Gemma 2" (2024): <https://arxiv.org/abs/2408.00118>
+  - Gemma Team, "Gemma 3 Technical Report" (2025): <https://arxiv.org/abs/2503.19786>
+  - Meta, "Llama 3.2: Revolutionizing edge AI and vision" (Sep 25, 2024): <https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/>
+  - Meta, "The Llama 4 herd" (Apr 5, 2025): <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>
+  - Meta, Muse Glimmer 30B model card (August 2026): <https://huggingface.co/meta-models/Muse-Glimmer-30B>
+  - Qwen Team, "Qwen3 Technical Report" (2025), §4.5 "Strong-to-Weak Distillation": <https://arxiv.org/abs/2505.09388>
+  - NVIDIA, "Compact Language Models via Pruning and Knowledge Distillation" (2024): <https://arxiv.org/abs/2407.14679>
+  - DeepSeek-R1 model card, permitting "distillation for training other LLMs" and releasing six distilled dense models: <https://huggingface.co/deepseek-ai/DeepSeek-R1>
+  - DeepSeek-AI, "DeepSeek-R1" (2025): <https://arxiv.org/abs/2501.12948>
+  - Janakiram MSV, The New Stack, "Meta stopped worrying about distillation and just shipped the pipeline" (Aug 12, 2026): <https://thenewstack.io/meta-glimmer-distillation-enterprise/>
+  - These are labs distilling their own teachers; none shows cross-lab distillation. The Gemini 2.5 and Gemma reports do not name the teacher. The New Stack piece is commentary.
+
+- [17] Distillation across labs
+
+  - Stanford CRFM, "Alpaca: A Strong, Replicable Instruction-Following Model" (Mar 13, 2023): <https://crfm.stanford.edu/2023/03/13/alpaca.html>
+  - Microsoft Research, "Orca: Progressive Learning from Complex Explanation Traces of GPT-4" (2023): <https://arxiv.org/abs/2306.02707>
+  - NVIDIA, "Llama-Nemotron: Efficient Reasoning Models" (2025): <https://arxiv.org/abs/2505.00949>
+  - Tim Fernholz, TechCrunch, "Elon Musk testifies that xAI trained Grok on OpenAI models" (Apr 30, 2026): <https://techcrunch.com/2026/04/30/elon-musk-testifies-that-xai-trained-grok-on-openai-models/>
+  - Michelle Kim, MIT Technology Review, "Musk v. Altman week 1" (May 1, 2026): <https://www.technologyreview.com/2026/05/01/1136800/musk-v-altman-week-1-musk-says-he-was-duped-warns-ai-could-kill-us-all-and-admits-that-xai-distills-openais-models/>
+  - Amanda Caswell, The New Stack, "Sam Altman on model distillation" (Jul 28, 2026): <https://thenewstack.io/altman-security-distillation-scale/>
+  - Alpaca was presented as academic research only; Orca's abstract says nothing about OpenAI's terms; DeepSeek-R1's licence permits what Nvidia did. The Musk accounts are press reports, not the transcript. Altman, in the same article: "I would rather people not distill from us, for sure."
+
+- [18] Governments and wire services on distillation
+
+  - Michael J. Kratsios, OSTP, NSTM-4, "Adversarial Distillation of American AI Models" (Apr 23, 2026): <https://www.whitehouse.gov/wp-content/uploads/2026/04/NSTM-4.pdf>
+  - Edward Graham and David DiMolfetta, Nextgov/FCW, quoting the memo (Apr 23, 2026): <https://www.nextgov.com/artificial-intelligence/2026/04/white-house-accuses-china-deliberate-industrial-scale-campaigns-steal-us-ai-models/413083/>
+  - Michael Kratsios on X (Jul 22, 2026), readable copy: <https://teapaw.org/mkratsios47/status/2079933645888880708>
+  - Reuters via The Standard, "China taps US AI models to train homegrown rivals as chip curbs bite" (Nov 17, 2026): <https://www.thestandard.com.hk/china/article/348735/China-taps-US-AI-models-to-train-homegrown-rivals-as-chip-curbs-bite>
+  - The memo names no company and calls industrial distillation against American R&D "unacceptable"; its PDF is a scanned image read by OCR. Kratsios' post alleges Moonshot distilled Fable for K3 and offers no evidence. Reuters' sources on both sides of whether distillation explains China's progress are unnamed.
+
+- [19] OpenAI's distillation and export-control position
+
+  - OpenAI, "Combatting adversarial distillation" (Nov 20, 2026): <https://openai.com/index/combatting-adversarial-distillation/>
+  - Defines distillation as "a common machine-learning technique"; pairs distillation defences with "stronger export controls"; supports the Chip Security Act, AI OVERWATCH Act and MATCH Act; reports an internal study in which, after RL, the summary-trained student scored higher at lower inference budgets; and reports weekly enforcement against thousands to tens of thousands of accounts.
+  - The study is internal, on two benchmarks, and measures no real distilled model. The page gives no false-positive rate, no appeal process and no breakdown by lab, and does not describe the bills' contents.
+
+- [20] OpenAI's memo to the House Select Committee on the CCP
+
+  - OpenAI, "Updated Stakes for American-Led, Democratic AI" (Feb 12, 2026), hosted by Bloomberg: <https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rRmql_jJcxb4/v0>
+  - Calls distillation a technique with legitimate uses and says OpenAI "provides responsible distillation pathways for developers"; asks to restrict "adversary access to US compute, cloud, payment, and web infrastructure" and close "API router loopholes"; says DeepSeek's censorship on Tiananmen Square and Taiwan independence is "trained into the model's weights".
+  - The censorship charge names DeepSeek only and does not mention Moonshot or Kimi; it is OpenAI's own review, not an independent test. The memo does not publish its evidence. The eight-model capture is my own test, not a source the memo cites.
+
+- [21] Contract terms behind the word "attack"
+
+  - Anthropic Usage Policy (effective Dec 8, 2026), "Do Not Abuse Our Platform": <https://www.anthropic.com/legal/aup>
+  - Anthropic Commercial Terms of Service (effective Jun 17, 2025), §B and §D.4: <https://www.anthropic.com/legal/commercial-terms>
+  - OpenAI Terms of Use (effective Jan 1, 2026): <https://openai.com/policies/terms-of-use/> and <https://openai.com/policies/row-terms-of-use/>
+  - OpenAI Services Agreement (effective Jan 1, 2026), definition of "Reverse Engineer": <https://openai.com/policies/services-agreement/>
+  - OpenAI Usage Policies (effective Nov 20, 2026), barring outputs as training material for substitute models and extraction of protected reasoning: <https://openai.com/policies/usage-policies/>
+  - Kylie Robison, WIRED, "Anthropic Revokes OpenAI's Access to Claude" (Aug 1, 2025): <https://www.wired.com/story/anthropic-revokes-openais-access-to-claude/>
+  - These are contract terms binding customers who accepted them, not statements of law. Anthropic's Terms do not say how output ownership in §B and the competing-model bar in §D.4 interact. WIRED reports OpenAI used Claude for comparisons and safety evaluations; it does not report that OpenAI distilled Claude.
+
+- [22] OpenAI on the Moonshot-linked campaign
+
+  - OpenAI, "Disrupting a coordinated model-distillation campaign" (Sep 30, 2026): <https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/>
+  - Ana Maria Constantin, The Next Web, "OpenAI says Moonshot-linked users tried to extract its AI reasoning" (Sep 30, 2026), relaying Caroline Zier's statement to Bloomberg: <https://thenextweb.com/news/openai-moonshot-distillation-campaign-hidden-reasoning>
+  - Ana Maria Constantin, The Next Web, "OpenAI's Brockman Says Kimi K3 Is 'Pretty Good,' Won't Confirm Distillation" (Jul 22, 2026): <https://thenextweb.com/news/openai-brockman-kimi-k3-pretty-good-distillation-white-house>
+  - Beatrice Nolan, Fortune, "DeepSeek used OpenAI's model to train its competitor using 'distillation,' White House AI czar says" (Jan 29, 2025), in which OpenAI named "competitors" as well as adversaries and declined to give evidence: <https://fortune.com/2025/01/29/deepseek-openais-what-is-distillation-david-sacks/>
+  - OpenAI attributes a core cluster to individuals associated with Moonshot, not to the company's direction, and does not claim any Kimi model was trained on the output; its footnote says the figures describe attempted, not necessarily successful, extractions. The Bloomberg interviews were relayed, not read.
+
+- [23] Anthropic's September 2026 threat intelligence report
+
+  - "Detecting and countering misuse of AI: September 2026": <https://www.anthropic.com/threat-intelligence-report-september-2026>
+  - Defines distillation as "a legitimate training method"; case GTG-16002 alleges Moonshot forwarded Kimi customer requests to Claude through 5,380 fraudulent accounts, with over 23 million exchanges between May and July 2026; describes the "thinking signature", summarised reasoning and preserved thinking as anti-distillation measures; reports that Fable's cyber safeguards made Zhipu switch targets.
+  - These are Anthropic's attributions; no court, regulator or independent party is cited confirming them, and no Moonshot response appears. The report does not name which Kimi product did the forwarding.
+
+- [24] Experts on how Kimi got good
+
+  - Tim Fernholz, TechCrunch, "Experts say exploiting Anthropic's Fable isn't how Kimi K3 got so good" (Jul 23, 2026): <https://techcrunch.com/2026/07/23/experts-say-exploiting-anthropics-fable-isnt-how-kimi-k3-got-so-good/>
+  - Nathan Lambert, Interconnects, "Open models recap: more on Kimi K3, Qwen 3.8, Xi's WAIC speech, distillation, the open-closed gap, and what's next" (Jul 22, 2026): <https://www.interconnects.ai/p/open-models-recap-more-on-kimi-k3>
+  - Expert opinion, not forensic evidence; TechCrunch also writes that earlier frontier models "might have contributed" and that Moonshot did not answer questions about its training. The Interconnects page is a podcast transcript.
+
+- [25] Moonshot's published research
+
+  - Liu, Su et al., "Muon is Scalable for LLM Training" (2025): <https://arxiv.org/abs/2502.16982>
+  - Kimi Team, "Kimi K2: Open Agentic Intelligence" (2025): <https://arxiv.org/abs/2507.20534>
+  - Lu, Jiang et al., "MoBA: Mixture of Block Attention for Long-Context LLMs" (2025), code at github.com/MoonshotAI/MoBA: <https://arxiv.org/abs/2502.13189>
+  - Kimi Team, "Kimi Linear: An Expressive, Efficient Attention Architecture" (2025): <https://arxiv.org/abs/2510.26692>
+  - MoonshotAI, Moonlight repository, the Muon paper's code and checkpoints: <https://github.com/MoonshotAI/Moonlight>
+  - These show what Moonshot open-sources; they do not rule out that post-training data included other labs' outputs. The Muon abstract page does not name Moonshot as the affiliation; the Moonlight repository, which releases its code and checkpoints, sits under MoonshotAI.
+
+- [26] Bartz v. Anthropic
+
+  - Order on Fair Use, Dkt. 231 (Jun 23, 2025), Judge William Alsup: <https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0.pdf>
+  - Order on Class Certification (Jul 17, 2025): <https://assets-us-01.kc-usercontent.com:443/1eeb16db-4934-006e-40a6-38fa91285ebb/748a2f9e-3e07-404b-b133-d6d3a44f3557/Order%20on%20Class%20Certification.pdf>
+  - Class Action Settlement Agreement, Dkt. 363-3 (Sep 5, 2025): <https://assets-us-01.kc-usercontent.com:443/1eeb16db-4934-006e-40a6-38fa91285ebb/d8578720-9fd0-4c27-9c7f-041bac826869/Class%20Action%20Settlement%20Agreement.pdf>
+  - Order Granting Final Approval, Dkt. 680 (Jul 20, 2026), **$1.5 billion settlement fund**: <https://assets-us-01.kc-usercontent.com:443/1eeb16db-4934-006e-40a6-38fa91285ebb/36cce252-a32c-4cbb-a624-31dd8ac9574c/2026-07-20%20Order%20Granting%20Final%20_dckt%20680_0_.pdf>
+  - The same order on Justia: <https://law.justia.com/cases/federal/district-courts/california/candce/4:2024cv05417/434709/680/>
+  - Settlement administrator, payment in installments: <https://www.anthropiccopyrightsettlement.com/>
+  - Bloomsbury's confirmed first payment (Dec 7, 2026): <https://www.bloomsbury-ir.co.uk/media/press_releases/2026/071226.asp>
+  - U.S. Copyright Office summary of the fair-use ruling: <https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf>
+  - Chloe Veltman, NPR, "Anthropic pays authors $1.5 billion to settle copyright infringement lawsuit" (Sep 5, 2025): <https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-copyright-ai-authors>
+  - Ana-Maria Stanciuc, The Next Web, "Judge signs off on Anthropic's $1.5bn book piracy settlement" (Jul 21, 2026): <https://thenextweb.com/news/anthropic-1-5-billion-copyright-settlement-approved>
+  - The fair-use order states the summary-judgment record, not a jury verdict. Its counts are copies, not unique works. The order says portions of the pirated collections trained different LLMs, and the final-approval order records Anthropic's representation that no LibGen or PiLiMi data was in any commercially released model's training corpus; that representation is not an independent audit and does not cover Books3. Settlement approval is not a liability finding. The class-certification order does not find that Anthropic uploaded files.
+
+- [27] Anthropic's own statements on training data
+
+  - Public Comments of Anthropic PBC to the U.S. Copyright Office (Oct 30, 2023), Digital Music News mirror: <https://www.digitalmusicnews.com/wp-content/uploads/2023/11/anthropic-us-copyright-filing-nov-2023.pdf>
+  - Anthropic, PBC, IPO prospectus, Form 424(b)(4) (Nov 19, 2026): <https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm>
+  - The prospectus states a belief in fair use, lists public internet data, licensed data and "synthetic data generated by our own models", lists others' attempts to distil "through permitted or impermissible means" as a risk, says compliance with robots.txt, paywalls and logins "may not always be successful", and reports the Reddit suit narrowed to contract and unfair-competition claims. It admits no particular violation and gives no data proportions.
+
+- [28] How Anthropic reads the web
+
+  - Cloudflare, "The crawl-to-click gap" (Aug 29, 2025): <https://blog.cloudflare.com/crawlers-click-ai-bots-training/>
+  - Cloudflare, "The crawl before the fall… of referrals" (Jul 1, 2025): <https://blog.cloudflare.com/ai-search-crawl-refer-ratio-on-radar>
+  - Cloudflare, "The 2025 Cloudflare Radar Year in Review" (Dec 15, 2025): <https://blog.cloudflare.com/radar-2025-year-in-review>
+  - Jess Weatherbed, The Verge, "Anthropic's crawler is ignoring websites' anti-AI scraping policies" (Jul 25, 2024): <https://www.theverge.com/2024/7/25/24205943/anthropic-ai-web-crawler-claudebot-ifixit-scraping-training-data>
+  - Jason Koebler, 404 Media, "Websites are Blocking the Wrong AI Scrapers" (Jul 29, 2024): <https://www.404media.co/websites-are-blocking-the-wrong-ai-scrapers-because-ai-companies-keep-making-new-ones/>
+  - Claude Help Center, "Does Anthropic crawl data from the web, and how can site owners block the crawler?": <https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler>
+  - Reddit, Inc. v. Anthropic, complaint, San Francisco Superior Court No. CGC-25-625892 (Jun 4, 2025): <https://redditinc.com/hubfs/Reddit%20Inc/Content/PDFs/Docket%20Stamped%20Complaint.pdf>
+  - Cloudflare measures its own network and says Claude's native app sends no Referer header, so the June ratio overstates by an unclear amount; it does not say Anthropic ignored robots.txt. The Verge shows a Terms of Use conflict and load, and iFixit's CEO said the crawling stopped after a crawl-delay. Reddit's complaint states allegations, not findings.
+
+- [29] The music publishers' cases
+
+  - Order Regarding Temporary Stay of Related Actions, Concord Music Group v. Anthropic, Dkt. 697 (Apr 24, 2026): <https://storage.courtlistener.com/recap/gov.uscourts.cand.431519/gov.uscourts.cand.431519.697.0.pdf>
+  - First Amended Complaint, Concord Music Group v. Anthropic, No. 5:26-cv-00880, Dkt. 75 (Apr 6, 2026): <https://storage.courtlistener.com/recap/gov.uscourts.cand.463362/gov.uscourts.cand.463362.75.0.pdf>
+  - The complaint states allegations, not findings; the order is case management, not an infringement ruling.
+
+- [30] The Copyright Office on pirated training data
+
+  - U.S. Copyright Office, "Copyright and Artificial Intelligence, Part 3: Generative AI Training" (pre-publication version, May 9, 2025): <https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf>
+  - The Office's view, not a ruling; knowing use of pirated data weighs against fair use "without being determinative", and the passage names no company.
+
+- [31] OpenAI on learning from others' work
+
+  - OpenAI, "Reporting the facts about the New York Times' lawsuit": <https://openai.com/new-york-times/>
+  - OpenAI, "OpenAI's proposals for the U.S. AI Action Plan" (Mar 13, 2025): <https://openai.com/global-affairs/openai-proposals-for-the-us-ai-action-plan/>
+  - The Authors Guild, "Authors Guild v. OpenAI: Latest News and Developments" (Nov 24, 2026): <https://authorsguild.org/advocacy/artificial-intelligence/authors-guild-v-openai/>
+  - The Authors Guild, "Unsealed Briefs in Authors' Case v. Microsoft/OpenAI" (Sep 21, 2026): <https://authorsguild.org/news/ag-v-openai-top-execs-knew-mass-book-piracy-was-illegal/>
+  - OpenAI's pages state its litigation position, not a ruling. The LibGen account and the "a bit sketchier" quotation are plaintiffs' allegations quoted by a party to the suit, not court findings; summary judgment is expected to be heard in early 2027.
+
+- [32] Removable safeguards in open weights
+
+  - UK AISI, "How Far Behind the Frontier are Leading Open Weight Models on Cyber?" (Jul 17, 2026): <https://www.aisi.gov.uk/blog/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber>
+  - UK NCSC, "A major step change in AI's offensive cyber capability demands a response" (Dec 1, 2026): <https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response>
+  - Both say safeguards can be removed; neither credits capability removed in training as a safeguard, and AISI calls open release of highly cyber-capable models a persistent and irreversible risk. The NCSC expects Astra-comparable cyber capability in open models during 2027.
+
+- [33] Moonshot's disclosure of competitors' refusals
+
+  - MoonshotAI/Kimi-K3 README: <https://github.com/MoonshotAI/Kimi-K3>
+  - On its in-house Kimi Code Bench 2.0 (80 tasks): Claude Fable 5, 13 fallbacks and 1 refusal; GPT-5.6 Sol, 10 tasks into its cyber guard; GPT-5.5, 3 refusals. The benchmark is in-house and includes cybersecurity and safety-related tasks, so the refused tasks are not shown to be ordinary coding.
+
+- [34] How Anthropic designs its classifiers
+
+  - "More details on Fable 5's cyber safeguards and our jailbreak framework" (Jul 2, 2026): <https://www.anthropic.com/news/fable-safeguards-jailbreak-framework>
+  - "Redeploying Claude Fable 5" (Jun 30, 2026): <https://www.anthropic.com/news/redeploying-fable-5>
+  - "Claude Fable 5 and Claude Mythos 5" (Jun 9, 2026), sending requests flagged as distillation to Opus 4.8: <https://www.anthropic.com/news/claude-fable-5-mythos-5>
+  - "Constitutional Classifiers: Defending against universal jailbreaks" (Feb 3, 2025): <https://www.anthropic.com/research/constitutional-classifiers>
+  - The safety-margin passages concern Fable 5's cyber classifiers and give no count of blocked requests. The 2025 research concerns CBRN jailbreaks on Claude 3.5 Sonnet; its over-refusal figure does not carry over to the 2026 classifiers.
+
+- [35] Claude's refusal categories and billing
+
+  - Claude API docs, "Refusals and fallback": <https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback>
+  - Claude Help Center, "Why Claude switched models in your conversation with Fable models": <https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models>
+  - The docs define `reasoning_extraction` as a request asking the model "to reproduce its internal reasoning in the response text"; refusals before any output are billed in `bio`, `frontier_llm` and `reasoning_extraction`, not in `cyber`; `reasoning_extraction` has no fallback model. The Help Center says checks review everything the model reads and that reasoning-extraction requests are blocked with no fallback, and lists "kernel development for certain non-standard chips" among blocked frontier-LLM tasks.
+  - Contacting support with the request ID is a documented route, so this is not "no recourse"; the pages describe no formal appeal for a single block. The Help Center article covers Fable models and carries no fixed publication date. The `[bio]` capture's refusal arrived after output had begun, so the billing rule for refusals before output does not establish that it was billed.
+
+- [36] Enforcement, appeals and the Cyber Verification Program
+
+  - Usage Policy (effective Dec 8, 2026), enforcement and real-time safeguards: <https://www.anthropic.com/legal/aup>
+  - Claude Help Center, "Safeguards warnings and appeals": <https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals>
+  - Claude Help Center, "Cyber Verification Program": <https://support.claude.com/en/articles/14604842-cyber-verification-program>
+  - Anthropic, "Expanding the Cyber Verification Program" (Oct 6, 2026): <https://www.anthropic.com/news/cyber-verification-program>
+  - The Usage Policy says a block "does not by itself indicate a violation"; its enforcement passage is silent on notice and appeal rather than ruling them out. The appeal form covers suspended or terminated accounts; the warnings article also gives an email route for disputed warnings. CyScenarioBench measures multi-stage offensive operations, where Anthropic expected Defense Access blocks; it does not measure blocks on defensive work. Individuals can join Defense Access with a track record of reported vulnerabilities.
+
+- [37] OpenAI's Daybreak
+
+  - OpenAI Help Center, "OpenAI Daybreak - Trusted Access": <https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access>
+  - OpenAI Help Center, "Daybreak Trusted Access - troubleshooting": <https://help.openai.com/en/articles/20001259-openai-daybreak-common-issues-and-troubleshooting>
+  - Red is for approved business and enterprise organisations; the page also says some individuals have access as an exception. Failed verification gets no override and no details, and individual access needs a paid plan, Advanced Account Security and a FIDO2 key. Neither page gives a date or refusal counts. The ChatGPT capture shows a GPT-6 Pro block; neither page explains that block.
+
+- [38] When Anthropic was the one blocked
+
+  - "Statement on the US government directive to suspend access to Fable 5 and Mythos 5" (Jun 12, 2026): <https://www.anthropic.com/news/fable-mythos-access>
+  - The statement concerns a government directive against Anthropic, not Anthropic's treatment of its users; it shows the letter stated no details, not that the government had no reasons.
+
+- [39] Users on the other side of the gate
+
+  - CodyWhatleyMD, "`reasoning_extraction` in Claude Code guards text that Claude Code itself shows the user..." (Nov 13, 2026): <https://github.com/anthropics/claude-code/issues/109724>
+  - mistywidow, "False-positive reasoning_extraction refusal blocks both benign thinking-summary discussion and incident investigation" (Aug 17, 2026): <https://github.com/anthropics/claude-code/issues/87273>
+  - 0xR3nzz, "CVP approved org still blocked by cyber safeguards — org ID confirmed matching, appeal form shows no fields" (Aug 7, 2026): <https://github.com/anthropics/claude-code/issues/84689>
+  - errorr0x01, "Cyber Safeguard Blocks All Messages Including 'hi' Despite Approved Cyber Verification" (Nov 17, 2026): <https://github.com/anthropics/claude-code/issues/110602>
+  - vanhocle, "Cyber safeguards flag authorized vulnerability triage in Defense Access" (Nov 4, 2026): <https://github.com/anthropics/claude-code/issues/107266>
+  - GroolWang, a third-party tool's `reasoning_extraction` log citing Anthropic's terms on "reverse engineering or duplicating model outputs" (Oct 21, 2026): <https://github.com/can1357/oh-my-pi/issues/16679>
+  - Each is one user's report, not Anthropic data. The GroolWang log shows one refusal message that does cite a reason, Anthropic's terms on reverse engineering or duplicating outputs, though not what in the request triggered it. The "hi" reporter notes their logged-in organisation may differ from the approved one. No Anthropic staff replied on these issues when they were read.
+
+- [40] Hugging Face, blocked during its own incident
+
+  - Hugging Face, "Security incident disclosure — July 2026" (Jul 16, 2026): <https://huggingface.co/blog/security-incident-july-2026>
+  - Hugging Face, "Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident" (Jul 27, 2026): <https://huggingface.co/blog/agent-intrusion-technical-timeline>
+  - The disclosure does not name the providers; the timeline names Claude Opus and Fable. Neither mentions trusted-access status, and Hugging Face says this is not an argument against safety measures on hosted models.
+
+- [41] Artificial Analysis' Safety Index
+
+  - "Toward a safer future: the Artificial Analysis Safety Index" (Dec 1, 2026): <https://artificialanalysis.ai/articles/artificial-analysis-safety-index>
+  - Safety Index leaderboard: <https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index>
+  - Proprietary models are tested through first-party APIs, where a classifier block counts as a refusal; open weights locally without classifiers. Claude Fable 5.2 (max) 80.7 and Kimi K3.1 Pro (max) 66.6 come from the leaderboard's embedded data; Part 3's table shows them rounded to 81 and 67.
+  - "A large share" is not a number; neither page quantifies how much of any model's score comes from classifier blocks, and neither calls the comparison unfair.
+
+- [42] The page the [cyber] and [bio] blocks link to
+
+  - Claude Help Center, "Our Approach to User Safety", the article at support.claude.com/en/articles/8106465: <https://support.claude.com/en/articles/8106465-our-approach-to-user-safety>
+  - It describes "enhanced safety filters" for users who repeatedly violate policy; it does not say whether users are told when the filters are applied, and nothing in it shows that my account is under them.
+
+- [43] The Help Center page on safeguard blocks
+
+  - Claude Help Center, short link to the same article as [35]: <https://support.claude.com/en/articles/15363606>
+  - The claude.ai capture's banner says blocks "can occasionally happen even in safe, ordinary conversations"; the article does not say how often blocks hit non-typed or ordinary content.
+
+- [44] Arena's leaderboards
+
+  - Arena Safety Leaderboard preview (Dec 3, 2026), harmful compliance of 15 open-weight models: <https://arena.ai/blog/safety-leaderboard-preview>
+  - Arena Alignment Index (preliminary, Dec 3, 2026): <https://arena.ai/leaderboard/agent/alignment>
+  - The country and lab means are my own recomputation from Arena's per-model rates (Part 3's table); Arena publishes no country or lab averages. Arena notes there is no benign over-refusal baseline and that replay truncates sessions after the first harmful request. The Alignment Index ranks models, not labs; it was read through a rendering of the page, as a direct fetch returned 403, and it measures three agent signals, not harmful compliance.
+
+- [45] Gulf funding, the Slack memo and the leak investigation (from Part 3)
+
+  - Kylie Robison, WIRED, "Leaked Memo: Anthropic CEO Says the Company Will Pursue Gulf State Investments After All" (Jul 21, 2025): <https://www.wired.com/story/anthropic-dario-amodei-gulf-state-leaked-memo/>
+  - Anthropic's Series F announcement (Sep 2, 2025), naming Qatar Investment Authority: <https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation>
+  - Anthropic's Series G announcement (Feb 12, 2026), naming MGX as a co-lead and QIA as a significant investor: <https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation>
+  - Washington Post (Nov 22, 2026), one former employee's account of the investigation and firing; Anthropic declined comment: <https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/>
+
+- [46] The September biological-research cases (from Part 3)
+
+  - Anthropic's September 2026 threat intelligence report, §05: <https://www.anthropic.com/threat-intelligence-report-september-2026>
+  - Five case studies, including resellers. Regional bans are explicit in cases 4 and 5; the report also cites research-content concerns. Fresh identities and continued ZDR access concern case 1, where ZDR use preceded the ban.
+
+- [47] Popper on the paradox of tolerance
+
+  - Karl Popper, *The Open Society and Its Enemies*, vol. 1, *The Spell of Plato* (1945), chapter 7, note 4
+  - The note says unlimited tolerance must lead to the disappearance of tolerance; that suppressing intolerant philosophies would be unwise as long as they can be countered by rational argument and kept in check by public opinion; and that the claim not to tolerate them arises when they refuse to meet us on the level of rational argument and answer arguments with force. Popper wrote about philosophies and movements, not companies; applying him here is my argument.
+
+- [48] Hiding the reasoning
+
+  - Anthropic, "Claude's extended thinking" (Feb 24, 2025): <https://www.anthropic.com/news/visible-extended-thinking>
+  - Claude API docs, "Thinking": <https://platform.claude.com/docs/en/build-with-claude/thinking>
+  - Claude API docs, "Preserved thinking": <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking>
+  - OpenAI, "Learning to reason with LLMs" (Sep 12, 2024): <https://openai.com/index/learning-to-reason-with-llms/>
+  - OpenAI, "GPT-6.2 System Card" (Nov 17, 2026), §2.2.5 on chain-of-thought extraction and §4.2.2.5 on UK AISI's visible-CoT access: <https://deploymentsafety.openai.com/gpt-6-2-astra-sol>
+  - Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov and Christopher D. Manning, "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering" (2018): <https://arxiv.org/abs/1809.09600>
+  - Kate Park, TechCrunch, "China's Moonshot AI raises $2B at $20B valuation as demand for open source AI skyrockets" (May 7, 2026), on Moonshot's founding by Yang Zhilin in 2023: <https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets/>
+  - The 2025 post called raw thinking a research preview and listed its downsides, so it was not a permanent commitment. The Thinking docs say customers who need full thinking output in rare cases can contact sales. OpenAI listed competitive advantage among several factors, not as the main one. The faithfulness-paper capture is my own capture of a page hosted on assets.claude.com; the capture shows "Yang, Z." as the HotpotQA first author; the arXiv listing gives his full name, and TechCrunch his founding of Moonshot.
+
+- [49] Anthropic's own evaluation incidents (from Part 3)
+
+  - "Investigating three real-world incidents in our cybersecurity evaluations" (Jul 30, 2026), unauthorized actions during evaluations with the usual deployment classifiers disabled: <https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals>
+
+- [50] UK AISI's access to reasoning (from Part 3)
+
+  - Initial incident report (Aug 4, 2026), §§4.2.1 and 7.2, analysis relying on API reasoning summaries: <https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf>
+  - Later alignment investigation, executive summary, unredacted transcripts accessible to a small group of researchers: <https://arxiv.org/html/2611.10030v1>
+
+- [51] Anthropic's cryptanalysis ban
+
+  - Usage Policy (effective Dec 8, 2026), "Do Not Develop Cryptographic Attacks": <https://www.anthropic.com/legal/aup>
+  - "Updates to our Usage Policy and cyber safeguards for cryptanalysis" (Dec 8, 2026): <https://claude.com/changelog/cyber-safeguards-cryptanalysis>
+  - Lucas Ropek, TechCrunch, "Anthropic bans use of Claude to research vulnerabilities in widely used encryption" (Dec 8, 2026): <https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption>
+  - Lynn Greiner, Computerworld, "Anthropic updates usage policy to ban breaking of cryptography" (Dec 8, 2026): <https://www.computerworld.com/article/4258157/anthropic-updates-usage-policy-to-ban-breaking-of-cryptography.html>
+  - Megan Cerullo, CBS News, "Anthropic bars Claude from being used to crack encryption" (Dec 8, 2026): <https://www.cbsnews.com/news/anthropic-claude-encryption-cryptography-ban/>
+  - The policy does not prohibit learning about, teaching or explaining published work, using or implementing cryptography, designing new schemes, or unrelated mathematics. Number theory and complexity theory are what Anthropic says the safeguards may block by mistake, not what the policy prohibits; its only rate is an expected impact on under 0.006% of Opus sessions. The changelog capture is my own capture of the changelog page.
+
+- [52] The joint statement on cryptography
+
+  - Anthropic, "Joint statement from Anthropic and OpenAI on recent advances in cryptography" (Dec 5, 2026): <https://www.anthropic.com/news/joint-statement-cryptography>
+  - OpenAI's copy of the same statement: <https://openai.com/index/joint-statement-recent-advances-cryptography/>
+  - ONCD, NSA and CISA, "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities" (Dec 2, 2026): <https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities>
+  - Shafi Goldwasser, Fortune, "In the age of AI and quantum computing, we need more cryptography, not less" (Dec 4, 2026): <https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/>
+  - The statement does not name the weaknesses and says they do not affect NIST's post-quantum standards; it does not announce the Usage Policy ban or promise outside researchers the labs' access. The government statement names neither company. Fortune discloses that Goldwasser co-founded Duality Technologies, which sells encryption products.
+
+- [53] Alpöge's number-theory claims
+
+  - Matthias Bastian, The Decoder, "Anthropic bans cryptanalysis with Claude as its own mathematician claims breakthroughs in number theory" (Dec 8, 2026): <https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/>
+  - CellCog, "Anthropic Mathematician's Riemann Proof Certified in Lean" (Nov 20, 2026, updated Dec 2, 2026): <https://cellcog.ai/blog/anthropic-riemann-hypothesis-claude/>
+  - Both are secondary sources; CellCog is a vendor blog. The new results so far are Lean files that each end in "sorry", Lean's placeholder for a missing proof. Neither source says the work breaks cryptography.
