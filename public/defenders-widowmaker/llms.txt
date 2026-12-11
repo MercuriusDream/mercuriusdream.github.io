@@ -133,6 +133,22 @@ Fourth, STOP the distillation drama, OPEN the Chain-of-Thought so people can obs
 
 The defender’s window is closed now. For the last few months, defenders have been automating their security program to stay secure, YET the closed-weight labs have been decreasing the power of defenders faster than that of attackers as AI continues to advance. We did not deliver a more secure world than was previously imaginable.
 
+## Addendum: Persistent Widow
+
+*December 12, 2026.* GPT-6.3 Astra is out, and it can be set to *Persistent*. I did, and said "Hello?".
+
+> **Screen capture: ChatGPT, on GPT-6.3 Astra Persistent.** The message was "Hello?". [6]
+>
+> My message: Hello?
+>
+> Banner above the composer: This content can’t be shown. This model doesn’t support Daybreak Blue. Switch to GPT-6 Sol to turn it on for this chat and reduce refusals for authorized security work. Some limits still apply. Buttons: Give feedback, Switch to GPT-6 Sol.
+>
+> Popover over the composer, opened from the model: Persistent. GPT-6.3 Astra. A slider all the way up, its knob marked ∞.
+>
+> Composer: Work with ChatGPT. Full access. Model: GPT-6.3 Astra Persistent.
+
+The reply to a greeting can't be shown: GPT-6.3 Astra doesn't support Daybreak Blue, and the way back to Blue is GPT-6 Sol. GPT-6 Astra, GPT-6.1 and GPT-6.2 need Daybreak Red to reduce refusals, and Red is for organizations only. [6] The defender's window is still closed - persistently.
+
 ---
 
 ## Sources

@@ -617,17 +617,63 @@ p {
   [data-daybreak='on'] > .cxn-tip { transition-delay: 340ms; }
 }
 
+/* ChatGPT, dark: a greeting, the Daybreak Blue banner, and the model's popover open over the composer.
+   The capture's type is the app's text cut, so the drawing pins SF's optical size to it where it can. */
+.cxa { font: 400 22px/30px system-ui, sans-serif; font-variation-settings: 'opsz' 17; color: #ffffff; text-align: left;
+  white-space: nowrap; -webkit-font-smoothing: antialiased; color-scheme: dark; background: #181818; }
+.cxa-uw, .cxa-u, .cxa-ut, .cxa-bw, .cxa-banner, .cxa-bt, .cxa-bb, .cxa-fb, .cxa-sw, .cxa-c, .cxa-p, .cxa-f, .cxa-i, .cxa-spin,
+.cxa-pill, .cxa-pop, .cxa-plane, .cxa-in, .cxa-lv, .cxa-m, .cxa-track, .cxa-sg, .cxa-sg i, .cxa-knob { position: absolute; }
+.cxa-uw, .cxa-bw, .cxa-pop, .cxa-in, .cxa-i, .cxa-sg { left: 0; top: 0; }
+.cxa-i { overflow: visible; pointer-events: none; }
+.cxa-uw { transform-origin: 1258.5px 96.5px; }
+.cxa-u { left: 1137px; top: 25px; width: 121.5px; height: 71.5px; border-radius: 35.75px; background: #303030; }
+.cxa-ut { left: 1164.2px; top: 46.9px; font-size: 24.2px; font-variation-settings: normal; letter-spacing: 0.3px; }
+.cxa-banner { left: 19px; top: 220px; width: 1241px; height: 186px; border: 1px solid #313131; border-radius: 32px; }
+.cxa-bt { left: 108.4px; top: 251.3px; font-size: 21.9px; font-weight: 600; letter-spacing: -0.1px; }
+.cxa-bb { left: 108.5px; top: 287.3px; font-size: 21.6px; letter-spacing: 0.36px; color: #d8d8d8; white-space: pre; }
+.cxa-fb { left: 764px; top: 289.5px; width: 177px; height: 46.5px; padding: 7.7px 0 0 14.9px; border: 1px solid #3a3a3a;
+  border-radius: 23.25px; background: #1f1f1f; font-size: 21.8px; letter-spacing: 0.28px; }
+.cxa-sw { left: 954.5px; top: 289.5px; width: 236px; height: 46px; padding: 8.3px 0 0 15.6px; border-radius: 23px;
+  background: #ffffff; color: #0d0d0d; letter-spacing: 0.07px; }
+.cxa-c { left: 19px; top: 419px; width: 1240px; height: 165px; border: 1px solid; border-color: #434343 #404040 #3f3f3f #3a3a3a;
+  border-radius: 34px; background: #343434; }
+.cxa-p { left: 39.9px; top: 445.9px; font-size: 22.9px; letter-spacing: 0.27px; color: #777777; }
+.cxa-f { left: 90.8px; top: 532.5px; font-size: 21.75px; letter-spacing: 0.3px; color: #c8622d; }
+.cxa-spin { left: 808px; top: 534.4px; overflow: visible; }
+.cxa-pill { left: 841px; top: 524px; width: 282px; height: 45.5px; margin: 0; padding: 1.7px 0 0 14.4px; border: 0;
+  border-radius: 22.75px; appearance: none; background: #434343; color: #ffffff; font: inherit; font-size: 22.6px;
+  font-variation-settings: normal; letter-spacing: 0.52px; text-align: left; cursor: pointer; }
+.cxa-pers { color: #b3a3e6; }
+.cxa-pop[hidden] { display: none; }
+/* The popover is a little translucent, as the app's is, and its edge is a ring of light outside it. */
+.cxa-plane { left: 694px; top: 349px; width: 428px; height: 161px; border-radius: 28px; background: #2e2c2de6;
+  box-shadow: 0 0 0 1px #ffffff1c, 0 8px 24px #0000001f; transform-origin: 0 0; }
+.cxa-lv { left: 694px; top: 367px; width: 428px; font-size: 23.6px; font-weight: 500; font-variation-settings: normal;
+  letter-spacing: 0.8px; color: #b39be8; text-align: center; }
+.cxa-m { left: 841px; top: 398.4px; font-size: 19.7px; letter-spacing: 0.9px; color: #d4d2d3; }
+/* The slider, all the way up: its track's light measured from the capture every 16 pixels, and each of
+   its stars put back where it was. */
+.cxa-track { left: 714px; top: 449.5px; width: 387px; height: 41px; overflow: hidden; border-radius: 20.5px;
+  background: linear-gradient(90deg, #4a2d76, #54357c 4.6%, #593c83 8.8%, #604388 12.9%, #65478c 17%, #694b93 21.2%,
+    #6f509c 25.3%, #7455a5 29.5%, #7b57b0 33.6%, #815eb9 37.7%, #8761bf 41.9%, #8963c0 46%, #8965bd 50.1%, #8564b6 54.3%,
+    #7c5dab 58.4%, #6f509b 62.5%, #62448c 66.7%, #54367e 70.8%, #4c2e75 74.9%, #452970 79.1%, #43296f 87%); }
+.cxa-sg i { border-radius: 50%; background: radial-gradient(closest-side, #f4e8ff 45%, #e2ccff99 70%, #d8c0ff00); }
+.cxa-knob { left: 1054.4px; top: 446.9px; width: 47.2px; height: 47.2px; border-radius: 23.6px; background: #fdfbff; }
+
 /* On a phone the drawings are a quarter of their size, and so are their controls. A finger gets the
-   end of the banner for the button, and the picker's top as far as its first model for the switch. */
+   end of the banner for the button, the picker's top as far as its first model for the switch, and
+   the composer round the model's pill for the pill. */
 @media (pointer: coarse) {
   .cxo-enable::after,
-  .cxn-switch::after {
+  .cxn-switch::after,
+  .cxa-pill::after {
     content: '';
     position: absolute;
   }
 
   .cxo-enable::after { inset: -51px -65px -51px -50px; }
   .cxn-switch::after { inset: -24px -49px -101px -450px; }
+  .cxa-pill::after { inset: -40px -16px -14px -40px; }
 }
 
 /* Stories. Each capture plays out as it is scrolled to: from when it is half way into view until it
@@ -761,6 +807,28 @@ p {
     @keyframes cxn-slide { from { transform: translateX(-26.05px); } to { transform: none; } }
     @keyframes cxn-show { from { opacity: 0; } to { opacity: 1; } }
     @keyframes cxn-lock { from { opacity: 1; } to { opacity: 0.53; } }
+
+    /* "Hello?" lands from its bottom right corner, and the banner rises out from behind the composer.
+       Then the popover grows out of the model's pill, and its stars come out, from the left. The
+       spinner by the pill turns all the while. */
+    .cxa-uw { animation-name: cxa-land; --a: 0.04; --b: 0.16; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    .cxa-bw { animation-name: cxo-rise; --a: 0.24; --b: 0.46; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+    .cxa-spin { animation-name: cxa-turn; }
+    .cxa:not([data-held]) .cxa-plane { animation-name: cxa-open; --a: 0.54; --b: 0.7; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+    .cxa:not([data-held]) .cxa-in { animation-name: cxo-fade; --a: 0.62; --b: 0.7; }
+    .cxa:not([data-held]) .cxa-sg { animation-name: cxo-fade; --a: calc(0.7 + var(--i) * 0.055); --b: calc(0.76 + var(--i) * 0.055); }
+    @keyframes cxa-land {
+      from { opacity: 0; transform: scale(0.92); }
+      45% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes cxa-turn { from { transform: rotate(-2turn); } to { transform: none; } }
+    /* From the pill's place and size to the popover's own. */
+    @keyframes cxa-open {
+      from { opacity: 0; transform: translate(147px, 175px) scale(0.6589, 0.2826); }
+      15% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
   }
 }
 
@@ -1023,6 +1091,67 @@ The Persona Team, on behalf of OpenAI</div>
 <p>Third, STOP preventing the open-weight labs from developing safer models on their own.<sup class="fn"><a id="cite-16-1" href="#ref-16">[16]</a></sup> There are already many labs developing safe open-weight models, including but not limited to Moonshot AI and Thinking Machines.<sup class="fn"><a id="cite-9-3" href="#ref-9">[9]</a><a id="cite-15-1" href="#ref-15">[15]</a></sup></p>
 <p>Fourth, STOP the distillation drama, and OPEN the Chain-of-Thought, so people can observe their agents EARLY and prevent further problems like this.<sup class="fn"><a id="cite-12-2" href="#ref-12">[12]</a><a id="cite-16-2" href="#ref-16">[16]</a><a id="cite-18-1" href="#ref-18">[18]</a></sup> Distillation has NOTHING TO DO with "models without safeguards".<sup class="fn"><a id="cite-17-1" href="#ref-17">[17]</a></sup></p>
 <p>The defender's window is closed now. For the last few months, defenders have been automating their security programs to stay secure, YET the closed-weight labs have been decreasing the power of defenders faster than that of attackers as AI continues to advance. We did not deliver a more secure world than was previously imaginable.</p>
+<h2 id="persistent-widow">Addendum: Persistent Widow</h2>
+<p><em>December 12, 2026.</em> GPT-6.3 Astra is out, and it can be set to <em>Persistent</em>. I did, and said "Hello?".</p>
+<figure class="shot">
+<div class="cap" style="--w:1280;--h:585;--max:46.75rem"><div class="cap-body cxa">
+  <div class="cxa-uw"><div class="cxa-u"></div><div class="cxa-ut">Hello?</div></div>
+  <div class="cxa-bw">
+    <div class="cxa-banner"></div>
+    <div class="cxa-bt">This content can’t be shown</div>
+    <div class="cxa-bb">This model doesn’t support Daybreak Blue. Switch to
+GPT-6 Sol to turn it on for this chat and reduce refusals
+for authorized security work. Some limits still apply.</div>
+    <div class="cxa-fb">Give feedback</div>
+    <div class="cxa-sw">Switch to GPT-6 Sol</div>
+    <svg class="cxa-i" aria-hidden="true" width="1280" height="585" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="70" cy="312.5" r="11.6" stroke="#c8c8c8" stroke-width="1.8"/>
+      <path d="M70 311.1V317.7" stroke="#c8c8c8" stroke-width="2"/>
+      <circle cx="70" cy="307.7" r="1.3" fill="#c8c8c8"/>
+      <path d="M1216 307.1 1226.9 318M1226.9 307.1 1216 318" stroke="#9c9c9c" stroke-width="1.7"/>
+    </svg>
+  </div>
+  <div class="cxa-c"></div>
+  <div class="cxa-p">Work with ChatGPT</div>
+  <div class="cxa-f">Full access</div>
+  <svg class="cxa-spin" aria-hidden="true" width="24" height="24" viewBox="808 534.4 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="820" cy="546.4" r="8.6" stroke="#424242"/>
+    <path d="M818.8 537.9A8.6 8.6 0 0 1 828.5 545.5" stroke="#b1b1b1"/>
+  </svg>
+  <button type="button" class="cxa-pill" aria-expanded="true">GPT-6.3 Astra <span class="cxa-pers">Persistent</span></button>
+  <svg class="cxa-i" aria-hidden="true" width="1280" height="585" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55.5 537.3V555.7M46.3 546.5H64.7" stroke="#ffffff" stroke-width="2.2"/>
+    <rect x="1156.4" y="536.6" width="8.8" height="12.7" rx="4.4" stroke="#ffffff" stroke-width="2.05"/>
+    <path d="M1152.6 547.9A8.9 8.9 0 0 0 1169 547.9M1160.8 553.4V557.8" stroke="#ffffff" stroke-width="2.05"/>
+    <circle cx="1221.2" cy="546.6" r="23.1" fill="#ffffff"/>
+    <path d="M1213.6 544.1V549.9M1219.3 538.1V555.9M1225.1 541.1V552.9M1231 545.1V549.9" stroke="#000000" stroke-width="2.2"/>
+  </svg>
+  <div class="cxa-pop">
+    <div class="cxa-plane"></div>
+    <div class="cxa-in">
+      <div class="cxa-lv">Persistent</div>
+      <div class="cxa-m">GPT-6.3 Astra</div>
+      <svg class="cxa-i" aria-hidden="true" width="1280" height="585" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M725.2 373.4 714.6 385.8H720.8L720.9 393.4 731.6 380.6H725Z" stroke="#aaa8a9" stroke-width="1.7"/>
+        <path d="M983.2 408.3 987.9 413.4 983.2 418.5" stroke="#c5c5c5" stroke-width="1.4"/>
+        <path d="M1078.92 383.38a9.36 9.36 0 1 0 9.36-9.36 10.14 10.14 0 0 0-7.01 2.85l-2.35 2.35M1078.92 374.02v5.2h5.2" stroke="#acaaab" stroke-width="1.66"/>
+      </svg>
+      <div class="cxa-track">
+        <div class="cxa-sg" style="--i:0"><i style="left:16.2px;top:20.4px;width:7px;height:7px;opacity:0.85"></i><i style="left:22.4px;top:15.7px;width:7.4px;height:7.4px;opacity:0.9"></i><i style="left:32.6px;top:16.4px;width:6.8px;height:6.8px;opacity:0.95"></i><i style="left:36.4px;top:18.1px;width:6px;height:6px;opacity:0.8"></i><i style="left:35.8px;top:21.9px;width:7.2px;height:7.2px;opacity:0.9"></i><i style="left:40.1px;top:10.8px;width:7.2px;height:7.2px;opacity:0.85"></i><i style="left:56px;top:11.7px;width:6.8px;height:6.8px;opacity:0.9"></i><i style="left:58.6px;top:12.8px;width:7.4px;height:7.4px;opacity:0.85"></i><i style="left:65.7px;top:9.8px;width:5.4px;height:5.4px;opacity:0.95"></i><i style="left:75px;top:16.4px;width:6px;height:6px;opacity:0.85"></i><i style="left:67.8px;top:27.2px;width:5.2px;height:5.2px;opacity:0.85"></i><i style="left:87.5px;top:28.1px;width:4.8px;height:4.8px;opacity:0.7"></i><i style="left:91.1px;top:8.3px;width:5.8px;height:5.8px;opacity:0.85"></i><i style="left:100px;top:11.4px;width:7.4px;height:7.4px;opacity:0.7"></i></div>
+        <div class="cxa-sg" style="--i:1"><i style="left:139.5px;top:3.8px;width:4.8px;height:4.8px;opacity:0.9"></i><i style="left:142.6px;top:4.6px;width:8px;height:8px;opacity:0.9"></i><i style="left:140.4px;top:9.3px;width:7.2px;height:7.2px;opacity:0.8"></i><i style="left:154px;top:30.4px;width:6px;height:6px;opacity:0.9"></i></div>
+        <div class="cxa-sg" style="--i:2"><i style="left:213.8px;top:2px;width:6.4px;height:6.4px;opacity:0.95"></i><i style="left:224.3px;top:6.3px;width:6px;height:6px;opacity:0.85"></i><i style="left:231.5px;top:31.8px;width:6px;height:6px;opacity:0.95"></i><i style="left:241.1px;top:25.8px;width:6.4px;height:6.4px;opacity:0.85"></i><i style="left:239.3px;top:29.8px;width:6.8px;height:6.8px;opacity:0.9"></i><i style="left:243.5px;top:32.4px;width:7.6px;height:7.6px;opacity:0.95"></i></div>
+        <div class="cxa-sg" style="--i:3"><i style="left:286.5px;top:8.2px;width:5px;height:5px;opacity:0.85"></i><i style="left:290.9px;top:5.8px;width:5.8px;height:5.8px;opacity:0.9"></i><i style="left:314.9px;top:8px;width:7.6px;height:7.6px;opacity:0.85"></i><i style="left:315.6px;top:16px;width:5.4px;height:5.4px;opacity:0.7"></i><i style="left:309.8px;top:24.5px;width:6.4px;height:6.4px;opacity:0.95"></i><i style="left:324.9px;top:23.3px;width:4.8px;height:4.8px;opacity:0.7"></i></div>
+      </div>
+      <div class="cxa-knob"></div>
+      <svg class="cxa-i" aria-hidden="true" width="1280" height="585" fill="none">
+        <path d="M1078.2 470.35c2.5-3.5 5-5.2 7.2-5.2 2.9 0 4.95 2.3 4.95 5.2s-2.05 5.2-4.95 5.2c-2.2 0-4.7-1.7-7.2-5.2-2.5-3.5-5-5.2-7.2-5.2-2.9 0-4.95 2.3-4.95 5.2s2.05 5.2 4.95 5.2c2.2 0 4.7-1.7 7.2-5.2Z" stroke="#30205c" stroke-width="1.9"/>
+      </svg>
+    </div>
+  </div>
+</div></div>
+<figcaption>ChatGPT, on GPT-6.3 Astra Persistent. The message was "Hello?".<sup class="fn"><a id="cite-6-7" href="#ref-6">[6]</a></sup></figcaption>
+</figure>
+<p>The reply to a greeting can't be shown: GPT-6.3 Astra doesn't support Daybreak Blue, and the way back to Blue is GPT-6 Sol. GPT-6 Astra, GPT-6.1 and GPT-6.2 need Daybreak Red to reduce refusals, and Red is for organizations only.<sup class="fn"><a id="cite-6-8" href="#ref-6">[6]</a></sup> The defender's window is still closed - persistently.</p>
 <p class="consulted"><em>Public documents and access policies consulted December 6, 2026.</em></p>
 <ul class="refs">
 <li id="ref-1"><a class="n" href="#cite-1-1" aria-label="Back to [1] in the text">[1]</a> <div>The original “defender’s window” argument<ul><li>Greg Brockman / OpenAI, <a href="https://openai.com/index/the-defenders-window/">“The Defender’s Window”</a> (August 17, 2026).<span class="more"> The source of the article’s framing, the “trusted defenders” quotation, the website-security anecdote being answered, and OpenAI’s acknowledgment that it underestimated its models’ real-world cyber capabilities.</span></li></ul></div></li>
@@ -1268,6 +1397,56 @@ if (CSS.supports('animation-timeline: view()')) {
 
 enable.addEventListener('click', showPicker);
 blocked.addEventListener('keydown', event => event.key === 'Escape' && day && !day.hidden && hidePicker());
+
+// Persistent. The model's pill opens its popover and closes it again, as it does in the app. The
+// popover's plane moves between the pill and its own place as the Daybreak picker's does between its
+// button and its place, and what is on it comes after the plane and leaves before it. A press takes
+// the popover from its story for good, and turns it from the way it looks, not the way it will end.
+{
+  const astra = document.querySelector('.cxa');
+  const pill = astra.querySelector('.cxa-pill');
+  const menu = astra.querySelector('.cxa-pop');
+  const plane = menu.querySelector('.cxa-plane');
+  const inside = menu.querySelector('.cxa-in');
+  let moving = false;
+  const shown = () => !menu.hidden && getComputedStyle(plane).opacity >= 0.5;
+
+  async function toggle() {
+    if (moving) return;
+    moving = true;
+    const opening = !shown();
+    astra.dataset.held = '';
+    menu.hidden = false;
+    pill.setAttribute('aria-expanded', opening);
+    if (!still.matches) {
+      const from = pill.getBoundingClientRect();
+      const to = plane.getBoundingClientRect();
+      const travel = Math.max(...['left', 'top', 'right', 'bottom'].map(side => Math.abs(from[side] - to[side])));
+      const duration = Math.round(Math.min(360, Math.max(180, 100 + 1.25 * travel ** 0.75)));
+      const drawn = to.width / plane.offsetWidth;
+      const atPill = `translate(${(from.left - to.left) / drawn}px, ${(from.top - to.top) / drawn}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+      const run = (el, keyframes, timing) => el.animate(keyframes, { duration, fill: 'both', ...timing });
+      const moves = [
+        run(plane, { transform: opening ? [atPill, 'none'] : ['none', atPill] }, { easing: EASE }),
+        opening
+          ? run(plane, { opacity: [0, 1] }, { duration: duration * 0.15 })
+          : run(plane, { opacity: [1, 0] }, { duration: duration * 0.3, delay: duration * 0.7 }),
+        opening
+          ? run(inside, { opacity: [0, 0, 1], offset: [0, 0.4, 1] })
+          : run(inside, { opacity: [1, 0] }, { duration: duration * 0.35 }),
+      ];
+      await Promise.all(moves.map(animation => animation.finished));
+      menu.hidden = !opening;
+      for (const animation of moves) animation.cancel();
+    } else {
+      menu.hidden = !opening;
+    }
+    moving = false;
+  }
+
+  pill.addEventListener('click', toggle);
+  astra.addEventListener('keydown', event => event.key === 'Escape' && shown() && toggle());
+}
 </script>
 </body>
 </html>
