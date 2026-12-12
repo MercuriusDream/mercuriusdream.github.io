@@ -1,0 +1,78 @@
+# About recent data neolab incidents
+
+Heard that some neolabs are - so-called - disconnecting their connections with the Chinese frontier labs; [3] [4] [5] and, funnily enough, they weren't even hiding the fact that it's for the *American* lead and/or so-called *national security*, [6] [7] as if the traces which they got from some *source* had the entire codebase of NORAD.
+
+E.g., micro1 *said* (not even *claimed*, directly *said*) the Chinese labs have asked for the *experts, methods, and model outputs behind the U.S. frontier labs*. [1]
+
+> **micro1** (@micro1_ai), on X, 1:51 AM · Dec 12, 2026 (JST) · 253.8K Views
+>
+> Last year, micro1 briefly worked with a Chinese AI lab.
+>
+> During this engagement, we encountered repeated requests to get access to the experts, methods, and model outputs behind the U.S. frontier labs through micro1. We denied those requests, ended the client engagement, and have since turned down tens of millions of dollars worth of revenue from Chinese AI labs.
+>
+> Today we tell that story in detail with supporting evidence.
+>
+> [Link card: "China’s pursuit of American AI data", from micro1.ai]
+>
+> 55 replies · 137 reposts · 889 likes · 266 bookmarks, as of December 13, 03:31 JST. [1] [6]
+
+Which, is, a... standard model training method? [8] [9] [10] Has been used for a decade or even more? [11] [12]
+
+Like, I can't even understand the mind behind this. They paid, they're your customer, they tried to use your service through legitimate routes like other customers... And you... exposed them, violating the confidential contract between you and them. [6]
+
+> **Aarush Gupta** (@aarushxguptaa), VP at micro1, on X, last edited 7:37 AM · Dec 12, 2026 (JST) · 653 Views
+>
+> 🇺🇸 has to win
+>
+> integrity is easy when it costs nothing. it means something when it costs tens of millions ARR..
+>
+> Quoting micro1 (@micro1_ai): "Last year, micro1 briefly worked with a Chinese AI lab. ..."
+>
+> 2 replies · 1 repost · 12 likes · 4 bookmarks. [13]
+
+*"integrity is easy"*
+
+Congratulations, you have just found out that the frontier labs are trying to gather more data worldwide! The next step is understanding that it has nothing to do with national security! [7]
+
+Also, to point out: integrity is not easy, but it does not mean that you can violate the integrity between you and your customer for *echo-chambering*.
+
+Please, let the data flow. Data doesn't even have copyright of its own. [14] Even *Tung Tung Tung Sahur* has been determined to be not only uncopyrightable but also untrademarkable, like Santa Claus, making him a fully public-domain character now...! [2] [15] [16] [17]
+
+---
+
+- [1] micro1 on X: "Last year, micro1 briefly worked with a Chinese AI lab." (December 11, 2026): <https://x.com/micro1_ai/status/2131431613506433345>
+- [2] U.S. District Court, N.D. Cal.: Spyder Games LLC v. Mementum Lab, No. 25-cv-10248-NW, Order, ECF No. 70 (December 7, 2026): <https://storage.courtlistener.com/recap/gov.uscourts.cand.460442/gov.uscourts.cand.460442.70.0.pdf>
+  - "Spyder’s motion to dismiss Mementum’s counterclaims is GRANTED WITHOUT leave to amend."
+  - "Tung Tung Sahur’s depiction across the many licensed games can be analogized to depictions of Santa Claus"
+  - "Mementum’s motion to dismiss for lack of jurisdiction is DENIED." That is the motion against Spyder’s copyright claim, which goes on: the order does not decide copyright.
+- [3] micro1: Protecting the American data moat (December 1, 2026): <https://www.micro1.ai/blog/protecting-the-american-data-moat>
+  - "data has become the last open legal shortcut"
+- [4] Scale AI: Training Data Is a National Security Asset (December 5, 2026): <https://scale.com/blog/training-data-is-a-national-security-asset>
+  - "Supporting U.S. national security matters more to us than revenue."
+- [5] The Times of India: Mercor has reportedly lost Google, one of its largest customers (December 12, 2026): <https://timesofindia.indiatimes.com/technology/tech-news/mercor-has-reportedly-lost-google-one-of-its-largest-customers-and-the-reason-is-china-billionaire-ceo-says-not-us/articleshow/136675558.cms>
+  - Mercor, on phasing out its Chinese clients: "part of a larger review of the implications of that work on national security and the trust that our customers grant us."
+- [6] micro1: China’s pursuit of American AI data (December 11, 2026): <https://www.micro1.ai/blog/american-data>
+  - "As a US-based company, we truly want the US to win the AI race"
+  - "Some of these requests are documented below, with quotes from the lab's written messages and a recorded call."
+  - "Client confidentiality is central to how we operate"
+- [7] Data Licensing News: Lawmakers question US training-data firms' sales to Chinese AI labs (December 2, 2026): <https://datalicensingnews.com/news/lawmakers-question-us-training-data-sales-to-chinese-ai-labs/>
+  - The House Homeland Security Committee and the Select Committee on the CCP, November 20, 2026: "The Committees do not suggest that these sales are currently unlawful."
+- [8] Christiano et al.: Deep reinforcement learning from human preferences (2017): <https://arxiv.org/abs/1706.03741>
+  - "goals defined in terms of (non-expert) human preferences between pairs of trajectory segments"
+- [9] Ouyang et al., OpenAI: Training language models to follow instructions with human feedback (2022): <https://arxiv.org/abs/2203.02155>
+  - "we collect a dataset of labeler demonstrations of the desired model behavior"
+  - "We then collect a dataset of rankings of model outputs"
+- [10] CEOWORLD: AI's Billionaire Founders Turn on Each Other Over Training Data Sales to China (December 3, 2026): <https://ceoworld.biz/2026/12/03/ais-billionaire-founders-turn-on-each-other-over-training-data-sales-to-china/>
+  - Dean Ball, OpenAI: "this is distillation with higher transaction costs"
+- [11] Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network (2015): <https://arxiv.org/abs/1503.02531>
+  - "Caruana and his collaborators have shown that it is possible to compress the knowledge in an ensemble into a single model"
+- [12] Buciluǎ, Caruana and Niculescu-Mizil: Model Compression, KDD (2006): <https://doi.org/10.1145/1150402.1150464>
+- [13] Aarush Gupta on X: "🇺🇸 has to win" (December 11, 2026): <https://x.com/aarushxguptaa/status/2131518804467577310>
+- [14] Feist Publications, Inc. v. Rural Telephone Service Co., 499 U.S. 340 (1991): <https://www.law.cornell.edu/supremecourt/text/499/340>
+  - "That there can be no valid copyright in facts is universally understood."
+- [15] GamesBeat: The legal battle over AI-generated meme ownership takes a turn in the U.S. and Italy (December 10, 2026): <https://gamesbeat.com/the-legal-battle-over-ai-generated-meme-ownership-takes-a-turn-in-the-u-s-and-italy/>
+  - In Italy, on November 6, Judge Raffaella Gabriel refused to block Skifidol's Tung Tung Tung Sahur cards, finding the prompts did not show enough human creativity: "an interim decision, not a final decision"
+  - Mementum's lawyer: the U.S. order applies only to U.S. law, and leaves its French trademark registration alone.
+- [16] Know Your Meme: 'Tung Tung Tung Sahur' Is Free (December 10, 2026): <https://trending.knowyourmeme.com/editorials/tung-tung-tung-sahur-is-free-us-federal-court-dismisses-copyright-claims-over-ai-generated-meme-character>
+- [17] Plagiarism Today: The Continued Fight Over Tung Tung Tung Sahur (December 10, 2026): <https://www.plagiarismtoday.com/2026/12/10/the-continued-fight-over-tung-tung-tung-sahur/>
+  - "the most important issue is yet to be decided"

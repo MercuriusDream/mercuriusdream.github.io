@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About recent data neolab incidents</title>
+<meta name="description" content="Please, let the data flow.">
+<link rel="canonical" href="https://mercuriusdream.com/neolab-incidents/">
+<link rel="alternate" type="text/markdown" href="/neolab-incidents/llms.txt">
+<meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-13T03:27:30+09:00">
+<meta property="og:site_name" content="霧雲">
+<meta property="og:title" content="About recent data neolab incidents">
+<meta property="og:description" content="Please, let the data flow.">
+<meta property="og:url" content="https://mercuriusdream.com/neolab-incidents/">
+<meta property="og:image" content="https://mercuriusdream.com/neolab-incidents/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="About recent data neolab incidents, by 霧雲">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mercuriusdream">
+<link rel="icon" type="image/png" href="/avatar.png">
+<link rel="apple-touch-icon" href="/avatar.png">
+<link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zalando-sans-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/morph.css">
+<script src="/morph.js"></script>
+<style>
+/* The fonts are served from this origin, in /fonts with their licences, so the page does not wait on
+   another site for its first frame. Zalando Sans is the latin face: upright in every weight from 400
+   to 600, and italic at 400. Zen Kaku Gothic New holds only the name, 霧雲. */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/zalando-sans-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
+  unicode-range: U+304D-3050, U+3082, U+308A, U+3099, U+96F2, U+9727;
+}
+:root {
+  color-scheme: light dark;
+  --plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
+  --plane-raised: light-dark(oklch(0.995 0.002 250), oklch(0.245 0.005 250));
+  --plane-control: light-dark(oklch(0.9 0.005 250), oklch(0.3 0.006 250));
+  --plane-control-hover: light-dark(oklch(0.865 0.006 250), oklch(0.355 0.006 250));
+  --ink-1: light-dark(oklch(0.24 0.01 250), oklch(0.95 0.004 250));
+  --ink-2: light-dark(oklch(0.42 0.01 250), oklch(0.78 0.006 250));
+  --ink-rule: light-dark(oklch(0.62 0.01 250), oklch(0.5 0.01 250));
+  --link: light-dark(oklch(0.5 0.17 255), oklch(0.79 0.11 255));
+  --focus: light-dark(oklch(0.55 0.18 255), oklch(0.74 0.13 255));
+  --font: 'Zalando Sans', system-ui, -apple-system, sans-serif;
+  --font-zh: 'Zalando Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --edge: clamp(2rem, 11vw, 12rem);
+  --gutter: 2rem;
+  --control: 2.75rem;
+  --inset: 1rem;
+  --radius: 0.1875rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html,
+body { overscroll-behavior: none; }
+
+html {
+  background: var(--plane);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--ink-1);
+  background: var(--plane);
+  font: 400 1.0625rem/1.6 var(--font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+/* Selection tints behind the text and keeps its color. Inverting to light-on-dark rendered the glyphs thinner. */
+::selection { background: color-mix(in oklch, var(--link) 24%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Chrome: the same controls as the home page, at the same edge. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 var(--inset);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: none;
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 50ms linear;
+}
+
+.chip:hover { background: var(--plane-control); }
+
+.icon {
+  justify-content: center;
+  width: var(--control);
+  padding: 0;
+}
+
+.chip.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.share .i-check,
+.share.done .i-link { display: none; }
+
+.share.done .i-check { display: block; }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chip:active { background: var(--plane-control-hover); }
+
+.chip svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.top,
+.site-footer { padding-inline: calc(var(--edge) - var(--inset)); }
+
+.top { padding-top: 1.5rem; }
+
+/* The icon sits where the home page's text starts. */
+.top .icon { margin-inline-start: calc(var(--inset) - 0.5rem); }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-bottom: 1.5rem;
+}
+
+.handle { color: var(--ink-2); cursor: default; }
+.handle:hover { background: none; }
+.icp { color: var(--ink-2); }
+[lang='zh-CN'] { font-family: var(--font-zh); }
+
+.emoji {
+  filter: grayscale(1);
+  transition: filter 90ms linear;
+}
+
+.egg:hover .emoji,
+.egg:focus-visible .emoji { filter: none; }
+
+/* Reading column: one left edge for title, byline and text, centered on the page. */
+main { padding-inline: var(--gutter); }
+
+article {
+  max-width: 46.75rem;
+  margin: 0 auto;
+}
+
+/* Balanced over two lines at the column's width on desktop. */
+h1 {
+  margin: clamp(3rem, 12vh, 7rem) 0 0;
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Who wrote it, set as on the home page, between the title and the text. */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.9rem 0 1.7rem;
+}
+
+.byline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-1);
+  font: 400 0.875rem/1 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif;
+  text-decoration: none;
+}
+
+.byline time {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.byline img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+.text a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.text a:hover { text-decoration-color: currentColor; }
+
+/* The writer's [* ... ] asides: inline, in parentheses, in italics.
+   Emphasis inside an aside turns upright so it still stands apart. */
+.aside { font-style: italic; }
+.aside em { font-style: normal; }
+
+/* Citations: superscript numbers linked to the reference list,
+   previewed in a card on hover or tap. */
+.fn {
+  position: relative;
+  top: -0.55em;
+  margin-left: 0.04em;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+
+/* [n], half as blue as a link. Vertical padding widens the tap target without moving the line. */
+.text .fn a {
+  padding: 0.3em 0;
+  border-radius: var(--radius);
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+  scroll-margin-top: 35vh;
+}
+
+.text .fn a:hover,
+.fn a[aria-describedby] { text-decoration: underline; }
+
+/* Arriving back from the reference list: the citation you left from. */
+.text .fn a:target { background: var(--plane-control); }
+
+/* The card is a home-page plane: raised, flat, 3px corners, no shadow or outline.
+   Its type matches the reference list it previews. */
+.pop {
+  position: absolute;
+  z-index: 20;
+  width: min(24rem, calc(100vw - 2.5rem));
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--plane-raised);
+  color: var(--ink-1);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  animation: pop-in 90ms linear;
+}
+
+.pop[hidden] { display: none; }
+
+@keyframes pop-in {
+  from { opacity: 0; }
+}
+
+.pop a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--link) 40%, transparent);
+}
+
+.pop a:hover { text-decoration-color: currentColor; }
+
+.pop ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+}
+
+.pop li + li { margin-top: 0.35rem; }
+
+
+.refs,
+.refs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Where the rule was: its 4rem above, 1px, and 2rem below, as space. */
+.refs {
+  margin-top: calc(6rem + 1px);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.refs > li {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  margin-inline: -0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+
+.refs > li:target { background: var(--plane-control); }
+.text .refs a.n {
+  align-self: start;
+  color: color-mix(in oklch, var(--link) 50%, var(--ink-2));
+  text-decoration: none;
+}
+
+.text .refs a.n:hover { text-decoration: underline; }
+
+.refs ul {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+}
+
+.refs ul li + li { margin-top: 0.35rem; }
+.refs a { overflow-wrap: anywhere; }
+
+/* Reference links, in the list and in the preview card: the link blue pulled toward the grey. */
+.text .refs a,
+.pop a {
+  color: color-mix(in oklch, var(--link) 55%, var(--ink-2));
+  text-decoration-color: color-mix(in oklch, var(--link) 25%, transparent);
+}
+
+.text .refs a:hover,
+.pop a:hover { text-decoration-color: currentColor; }
+
+/* Share: bottom right of the screen; under the title on small screens. */
+.share {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  background: var(--plane-raised);
+  cursor: pointer;
+}
+
+.share.done { background: var(--plane-control); }
+
+.share svg { stroke-width: 0.96; }
+
+@media (max-width: 48em) {
+  :root { --gutter: 1.25rem; }
+
+  .share {
+    position: static;
+    display: flex;
+    margin: -0.75rem 0 2rem;
+  }
+}
+
+@media (max-width: 40em) {
+  :root { --edge: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}
+
+/* Figures: a redrawn capture, and what is said under it. */
+.shot { margin: 1.75rem 0; }
+
+.shot figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+/* A post on X, redrawn to X's own measures, taken from x.com: light on a light page, Lights out on a
+   dark one, and the same sizes at any width, as on X, so it reads on a phone as it does there. The
+   words are text; the marks around them are drawings, hidden from assistive technology. */
+.xp {
+  --x-bg: light-dark(#fff, #000);
+  --x-ink: light-dark(#000, #fff);
+  --x-ink-2: light-dark(#666, #999);
+  --x-card: light-dark(#cecece, #373737);
+  --x-quote: light-dark(#d9d9d9, #333);
+  max-width: 37.5rem;
+  padding: 13px 16px 0;
+  border-radius: var(--radius);
+  background: var(--x-bg);
+  color: var(--x-ink);
+  font: 400 15px/20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+.xp svg { display: block; flex: none; }
+
+.xp-head {
+  display: flex;
+  align-items: center;
+}
+
+.xp-av {
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+}
+
+.xp-photo { border-radius: 50%; }
+
+.xp-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.xp-name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.xp-badge {
+  width: 18.75px;
+  height: 18.75px;
+  margin-left: 2px;
+}
+
+.xp-blue { color: #1d9bf0; }
+.xp-gold { color: #e2b719; }
+
+/* The badge of the account a person is affiliated with: its picture, small, in a rim. */
+.xp-aff {
+  width: 14.5px;
+  height: 14.5px;
+  margin-left: 3px;
+  overflow: hidden;
+  border: 1px solid light-dark(#d9d9d9, #333);
+  border-radius: 3px;
+}
+
+.xp-aff svg {
+  width: 100%;
+  height: 100%;
+}
+
+.xp-handle {
+  overflow: hidden;
+  color: var(--x-ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xp-more {
+  align-self: flex-start;
+  width: 18.75px;
+  height: 18.75px;
+  margin: -1px 6px 0 auto;
+  padding-left: 8px;
+  box-sizing: content-box;
+  color: var(--x-ink-2);
+}
+
+/* The system face is a little narrower than X's Chirp; this much tracking breaks the lines where X does. */
+.xp-text {
+  margin-top: 11px;
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: 0.13px;
+  white-space: pre-line;
+}
+
+/* An emoji is X's own drawing of it, not the reader's system's: here, the flag, at X's size. */
+.xp-emoji {
+  display: inline-block;
+  width: 16px;
+  height: 11.5px;
+  vertical-align: 0.5px;
+}
+
+.xp-emoji svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The link card: the page's image, its title laid on it, and where it is from. The link it stands
+   for is not in the text: X takes it out. */
+.xp-card {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--x-card);
+  border-radius: 16px;
+}
+
+/* micro1's image: a grain over grey-blue at the top, fading to a pale plane, its wordmark low in
+   the middle. It is the same in both themes, as an image is. The grain is noise drawn once, fading
+   with the grey as X's copy of the image does. */
+.xp-img {
+  position: relative;
+  aspect-ratio: 1.91;
+  background: linear-gradient(#e3e6eb, #eaecf0 10%, #f1f2f5 20%, #f8f9fb 30%, #f9fafc 40%, #fafbfc 50%);
+}
+
+.xp-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.24 0 0 0 0 0.29 1.28 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px;
+  -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / 0.5) 30%, rgb(0 0 0 / 0.2) 50%);
+  mask-image: linear-gradient(#000, rgb(0 0 0 / 0.5) 30%, rgb(0 0 0 / 0.2) 50%);
+}
+
+.xp-img svg {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 15.9%;
+  width: 13.3%;
+  translate: -50% 0;
+}
+
+.xp-label {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 1px 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.xp-from {
+  margin-top: 4px;
+  color: var(--x-ink-2);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Chirp's figures are narrower than the system face's. */
+.xp-meta {
+  margin: 12px 0 8px;
+  color: var(--x-ink-2);
+  letter-spacing: -0.25px;
+}
+
+.xp-meta b {
+  color: var(--x-ink);
+  font-weight: 700;
+}
+
+/* Reply, repost and like in three even columns; bookmark and share together at the end. */
+.xp-acts {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 4px;
+  color: var(--x-ink-2);
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.xp-act,
+.xp-end {
+  display: flex;
+  align-items: center;
+}
+
+.xp-act { gap: 4px; }
+.xp-acts > .xp-act { flex: 1; }
+.xp-end { gap: 21px; }
+
+.xp-act svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The post a post quotes, inside it: on one line, cut where X cuts it. */
+.xp-q {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--x-quote);
+  border-radius: 16px;
+}
+
+.xp-q .xp-av {
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+}
+
+.xp-q .xp-name { flex: none; }
+.xp-q .xp-badge { margin-right: 2px; }
+
+/* When the line runs short, the handle gives way and the date stays, as on X. */
+.xp-time {
+  flex: none;
+  color: var(--x-ink-2);
+  white-space: pre;
+}
+
+/* At 15px the system face is already as wide as Chirp. */
+.xp-q .xp-text {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+/* The pull quote the post is answered with. */
+.said { margin: 1.5rem 0; }
+
+@media (max-width: 22.5em) {
+  .xp { padding-inline: 12px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="xp-badge" viewBox="0 0 22 22"><path d="M18.35 11.00L18.27 11.48L18.04 11.93L17.72 12.34L17.38 12.71L17.08 13.06L16.87 13.43L16.76 13.84L16.72 14.30L16.70 14.81L16.63 15.32L16.48 15.80L16.20 16.20L15.80 16.48L15.32 16.63L14.81 16.70L14.30 16.72L13.84 16.76L13.43 16.87L13.06 17.08L12.71 17.38L12.34 17.72L11.93 18.04L11.48 18.27L11.00 18.35L10.52 18.27L10.07 18.04L9.66 17.72L9.29 17.38L8.94 17.08L8.57 16.87L8.16 16.76L7.70 16.72L7.19 16.70L6.68 16.63L6.20 16.48L5.80 16.20L5.52 15.80L5.37 15.32L5.30 14.81L5.28 14.30L5.24 13.84L5.13 13.43L4.92 13.06L4.62 12.71L4.28 12.34L3.96 11.93L3.73 11.48L3.65 11.00L3.73 10.52L3.96 10.07L4.28 9.66L4.62 9.29L4.92 8.94L5.13 8.57L5.24 8.16L5.28 7.70L5.30 7.19L5.37 6.68L5.52 6.20L5.80 5.80L6.20 5.52L6.68 5.37L7.19 5.30L7.70 5.28L8.16 5.24L8.57 5.13L8.94 4.92L9.29 4.62L9.66 4.28L10.07 3.96L10.52 3.73L11.00 3.65L11.48 3.73L11.93 3.96L12.34 4.28L12.71 4.62L13.06 4.92L13.43 5.13L13.84 5.24L14.30 5.28L14.81 5.30L15.32 5.37L15.80 5.52L16.20 5.80L16.48 6.20L16.63 6.68L16.70 7.19L16.72 7.70L16.76 8.16L16.87 8.57L17.08 8.94L17.38 9.29L17.72 9.66L18.04 10.07L18.27 10.52Z" fill="currentColor"/><path d="M8.3 11.2l1.95 1.95 3.6-3.95" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="xp-us" viewBox="0 0 36 26"><clipPath id="xp-us-c"><rect width="36" height="26" rx="3.5"/></clipPath><g clip-path="url(#xp-us-c)"><rect width="36" height="26" fill="#b22334"/><rect y="2" width="36" height="2" fill="#eee"/><rect y="6" width="36" height="2" fill="#eee"/><rect y="10" width="36" height="2" fill="#eee"/><rect y="14" width="36" height="2" fill="#eee"/><rect y="18" width="36" height="2" fill="#eee"/><rect y="22" width="36" height="2" fill="#eee"/><rect width="18" height="14" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.20" cy="2.0" r="0.75"/><circle cx="5.30" cy="2.0" r="0.75"/><circle cx="8.40" cy="2.0" r="0.75"/><circle cx="11.50" cy="2.0" r="0.75"/><circle cx="14.60" cy="2.0" r="0.75"/><circle cx="3.75" cy="4.4" r="0.75"/><circle cx="6.85" cy="4.4" r="0.75"/><circle cx="9.95" cy="4.4" r="0.75"/><circle cx="13.05" cy="4.4" r="0.75"/><circle cx="2.20" cy="6.8" r="0.75"/><circle cx="5.30" cy="6.8" r="0.75"/><circle cx="8.40" cy="6.8" r="0.75"/><circle cx="11.50" cy="6.8" r="0.75"/><circle cx="14.60" cy="6.8" r="0.75"/><circle cx="3.75" cy="9.2" r="0.75"/><circle cx="6.85" cy="9.2" r="0.75"/><circle cx="9.95" cy="9.2" r="0.75"/><circle cx="13.05" cy="9.2" r="0.75"/><circle cx="2.20" cy="11.6" r="0.75"/><circle cx="5.30" cy="11.6" r="0.75"/><circle cx="8.40" cy="11.6" r="0.75"/><circle cx="11.50" cy="11.6" r="0.75"/><circle cx="14.60" cy="11.6" r="0.75"/></g></g></symbol></svg>
+<div class="page">
+<header class="top">
+<a class="chip icon" href="/" aria-label="Back to home"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+</header>
+<main>
+<article>
+<h1 data-morph="title">About recent data neolab incidents</h1>
+<p class="byline"><a href="/" lang="ja"><img src="/avatar.png" alt="" width="24" height="24"><span data-morph="name">霧雲</span></a><time datetime="2026-12-13T03:27:30+09:00">2026-12-13 03:27:30 JST (UTC+9)</time></p>
+<button class="chip icon share" type="button" aria-label="Copy link"><svg class="i-link" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 8.5 13.5 2.5M9.5 2.5h4v4M12.5 10v2.5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H6"/></svg><svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span class="sr" aria-live="polite"></span></button>
+<div class="text">
+<p>Heard that some neolabs are - so-called - disconnecting their connections with the Chinese frontier labs;<sup class="fn"><a id="cite-3-1" href="#ref-3">[3]</a><a id="cite-4-1" href="#ref-4">[4]</a><a id="cite-5-1" href="#ref-5">[5]</a></sup> and, funnily enough, they weren't even hiding the fact that it's for the <em>American</em> lead and/or so-called <em>national security</em>,<sup class="fn"><a id="cite-6-1" href="#ref-6">[6]</a><a id="cite-7-1" href="#ref-7">[7]</a></sup> as if the traces which they got from some <em>source</em> had the entire codebase of NORAD.</p>
+<p>E.g., micro1 <em>said</em> (not even <em>claimed</em>, directly <em>said</em>) the Chinese labs have asked for the <em>experts, methods, and model outputs behind the U.S. frontier labs</em>.<sup class="fn"><a id="cite-1-1" href="#ref-1">[1]</a></sup></p>
+<figure class="shot">
+<div class="xp" lang="en"><div class="xp-head"><svg class="xp-av" viewBox="-14.27 -13.66 48.4 48.4" aria-hidden="true"><rect x="-14.27" y="-13.66" width="48.4" height="48.4" rx="4.84" fill="#000"/><path d="M17.4208 15.7377H13.4863V9.57377C13.4863 9.22404 13.3843 8.93989 13.1803 8.72131C12.9909 8.50273 12.6922 8.39344 12.2842 8.39344C11.6867 8.39344 11.1475 8.67031 10.6667 9.22404V15.7377H6.73224V9.57377C6.73224 8.78689 6.33151 8.39344 5.53005 8.39344C4.94718 8.39344 4.4153 8.67031 3.93443 9.22404V15.7377H0V5.18033H3.93443V6.38251C4.21129 6.03279 4.67031 5.70492 5.31148 5.39891C5.95264 5.07832 6.65938 4.91803 7.43169 4.91803C9.00546 4.91803 10.0182 5.53734 10.4699 6.77596C10.8051 6.26594 11.3005 5.82878 11.9563 5.46448C12.6266 5.10018 13.3625 4.91803 14.1639 4.91803C15.1694 4.91803 15.9636 5.18033 16.5464 5.70492C17.1293 6.22951 17.4208 7.02368 17.4208 8.08743V15.7377Z" fill="#e6e6e6"/><circle cx="22" cy="13.9" r="2.4" fill="#e6e6e6"/></svg><div class="xp-who"><span class="xp-name">micro1<svg class="xp-badge xp-gold" viewBox="0 0 22 22" aria-hidden="true"><use href="#xp-badge"/></svg></span><span class="xp-handle">@micro1_ai</span></div><svg class="xp-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/></svg></div><div class="xp-text">Last year, micro1 briefly worked with a Chinese AI lab.
+
+During this engagement, we encountered repeated requests to get access to the experts, methods, and model outputs behind the U.S. frontier labs through micro1. We denied those requests, ended the client engagement, and have since turned down tens of millions of dollars worth of revenue from Chinese AI labs.
+
+Today we tell that story in detail with supporting evidence.</div><div class="xp-card"><div class="xp-img"><svg viewBox="0 0 77 16" aria-hidden="true"><path d="M17.4208 15.7377H13.4863V9.57377C13.4863 9.22404 13.3843 8.93989 13.1803 8.72131C12.9909 8.50273 12.6922 8.39344 12.2842 8.39344C11.6867 8.39344 11.1475 8.67031 10.6667 9.22404V15.7377H6.73224V9.57377C6.73224 8.78689 6.33151 8.39344 5.53005 8.39344C4.94718 8.39344 4.4153 8.67031 3.93443 9.22404V15.7377H0V5.18033H3.93443V6.38251C4.21129 6.03279 4.67031 5.70492 5.31148 5.39891C5.95264 5.07832 6.65938 4.91803 7.43169 4.91803C9.00546 4.91803 10.0182 5.53734 10.4699 6.77596C10.8051 6.26594 11.3005 5.82878 11.9563 5.46448C12.6266 5.10018 13.3625 4.91803 14.1639 4.91803C15.1694 4.91803 15.9636 5.18033 16.5464 5.70492C17.1293 6.22951 17.4208 7.02368 17.4208 8.08743V15.7377Z"/><path d="M23.7915 3.78142C23.3689 4.20401 22.8516 4.4153 22.2396 4.4153C21.6276 4.4153 21.103 4.20401 20.6658 3.78142C20.2432 3.34426 20.0319 2.81967 20.0319 2.20765C20.0319 1.59563 20.2432 1.07832 20.6658 0.655737C21.103 0.218579 21.6276 0 22.2396 0C22.8516 0 23.3689 0.218579 23.7915 0.655737C24.2287 1.07832 24.4472 1.59563 24.4472 2.20765C24.4472 2.81967 24.2287 3.34426 23.7915 3.78142ZM24.2068 15.7377H20.2724V5.18033H24.2068V15.7377Z"/><path d="M32.2565 16C30.5516 16 29.1381 15.49 28.016 14.4699C26.894 13.4499 26.333 12.1093 26.333 10.4481C26.333 8.80146 26.894 7.46812 28.016 6.44809C29.1381 5.42805 30.5516 4.91803 32.2565 4.91803C33.3494 4.91803 34.282 5.12204 35.0543 5.53005C35.8266 5.9235 36.3876 6.38251 36.7374 6.9071L34.2018 9.28962C33.8084 8.69217 33.2182 8.39344 32.4314 8.39344C31.8485 8.39344 31.353 8.57559 30.945 8.93989C30.5516 9.28962 30.3548 9.79235 30.3548 10.4481C30.3548 11.1038 30.5516 11.6138 30.945 11.9781C31.353 12.3424 31.8485 12.5246 32.4314 12.5246C33.1891 12.5246 33.7793 12.2186 34.2018 11.6066L36.7374 14.0109C36.3876 14.5355 35.8266 15.0018 35.0543 15.4098C34.282 15.8033 33.3494 16 32.2565 16Z"/><path d="M42.6161 15.7377H38.6817V5.18033H42.6161V6.3388C42.9513 5.94536 43.4249 5.60291 44.0369 5.31147C44.6635 5.02004 45.2682 4.87432 45.8511 4.87432V8.63388C45.6325 8.56102 45.3338 8.52459 44.9549 8.52459C43.8037 8.52459 43.0241 8.77231 42.6161 9.26776V15.7377Z"/><path d="M57.3844 14.3825C56.3061 15.4608 54.8634 16 53.0565 16C51.2496 16 49.807 15.4608 48.7286 14.3825C47.6649 13.3042 47.133 11.9927 47.133 10.4481C47.133 8.90346 47.6649 7.59927 48.7286 6.53552C49.807 5.45719 51.2496 4.91803 53.0565 4.91803C54.8634 4.91803 56.3061 5.45719 57.3844 6.53552C58.4627 7.59927 59.0019 8.90346 59.0019 10.4481C59.0019 11.9927 58.4627 13.3042 57.3844 14.3825ZM53.0565 12.5246C53.654 12.5246 54.1203 12.3352 54.4554 11.9563C54.7906 11.5628 54.9582 11.0601 54.9582 10.4481C54.9582 9.85064 54.7906 9.36248 54.4554 8.98361C54.1203 8.59016 53.654 8.39344 53.0565 8.39344C52.4736 8.39344 52.0146 8.59016 51.6795 8.98361C51.3443 9.36248 51.1767 9.85064 51.1767 10.4481C51.1767 11.0601 51.3443 11.5628 51.6795 11.9563C52.0146 12.3352 52.4736 12.5246 53.0565 12.5246Z"/><path d="M69.4095 15.7377H64.9942V6.77596L62.5242 9.22404L60.0324 6.62295L65.6062 1.15847H69.4095V15.7377Z"/><path d="M75.9756 15.3005C75.5093 15.7668 74.9628 16 74.3362 16C73.7096 16 73.1632 15.7668 72.6969 15.3005C72.2306 14.8342 71.9974 14.2878 71.9974 13.6612C71.9974 13.0346 72.2306 12.4881 72.6969 12.0218C73.1632 11.5555 73.7096 11.3224 74.3362 11.3224C74.9628 11.3224 75.5093 11.5555 75.9756 12.0218C76.4419 12.4881 76.675 13.0346 76.675 13.6612C76.675 14.2878 76.4419 14.8342 75.9756 15.3005Z"/></svg><span class="xp-label">China’s pursuit of American AI data</span></div></div><div class="xp-from">From micro1.ai</div><div class="xp-meta">1:51 AM · Dec 12, 2026 · <b>253.8K</b> Views</div><div class="xp-acts"><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.5h6.2a7.6 7.3 0 0 1 0 14.6h-1.7l-6.2 4.2v-4.5A7.6 7.3 0 0 1 8.9 3.5Z"/></svg><span>55<span class="sr"> replies</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 8.4 5.6 4.6l3.8 3.8M5.6 5v11.2a2.6 2.6 0 0 0 2.6 2.6h5.4M22.2 15.6l-3.8 3.8-3.8-3.8M18.4 19V7.8a2.6 2.6 0 0 0-2.6-2.6h-5.4"/></svg><span>137<span class="sr"> reposts</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6c-1.9-1.2-9.3-5.8-10.1-11-.6-3.7 1.8-6.7 5.2-6.7 2.3 0 3.9 1.2 4.9 3 1-1.8 2.6-3 4.9-3 3.4 0 5.8 3 5.2 6.7-.8 5.2-8.2 9.8-10.1 11Z"/></svg><span>889<span class="sr"> likes</span></span></span><span class="xp-end"><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.8a2.3 2.3 0 0 1 2.3-2.3h10.4a2.3 2.3 0 0 1 2.3 2.3v16.6L12 16.6l-7.5 4.8Z"/></svg><span>266<span class="sr"> bookmarks</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v12.4M6.9 7.7 12 2.6l5.1 5.1M3.3 14.4v4.6a2.3 2.3 0 0 0 2.3 2.3h12.8a2.3 2.3 0 0 0 2.3-2.3v-4.6"/></svg></span></span></div></div>
+<figcaption>micro1 on X. Redrawn from x.com, as is the one below: the times are in JST, and the counts are as of December 13, 03:31.<sup class="fn"><a id="cite-1-2" href="#ref-1">[1]</a><a id="cite-6-2" href="#ref-6">[6]</a></sup></figcaption>
+</figure>
+<p>Which, is, a... standard model training method?<sup class="fn"><a id="cite-8-1" href="#ref-8">[8]</a><a id="cite-9-1" href="#ref-9">[9]</a><a id="cite-10-1" href="#ref-10">[10]</a></sup> Has been used for a decade or even more?<sup class="fn"><a id="cite-11-1" href="#ref-11">[11]</a><a id="cite-12-1" href="#ref-12">[12]</a></sup></p>
+<p>Like, I can't even understand the mind behind this. They paid, they're your customer, they tried to use your service through legitimate routes like other customers... And you... exposed them, violating the confidential contract between you and them.<sup class="fn"><a id="cite-6-3" href="#ref-6">[6]</a></sup></p>
+<figure class="shot">
+<div class="xp" lang="en"><div class="xp-head"><img class="xp-av xp-photo" src="data:image/jpeg;base64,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" alt="" width="40" height="40"><div class="xp-who"><span class="xp-name">Aarush Gupta<svg class="xp-badge xp-blue" viewBox="0 0 22 22" aria-hidden="true"><use href="#xp-badge"/></svg><span class="xp-aff"><svg class="" viewBox="-14.27 -13.66 48.4 48.4" aria-hidden="true"><rect x="-14.27" y="-13.66" width="48.4" height="48.4" rx="4.84" fill="#000"/><path d="M17.4208 15.7377H13.4863V9.57377C13.4863 9.22404 13.3843 8.93989 13.1803 8.72131C12.9909 8.50273 12.6922 8.39344 12.2842 8.39344C11.6867 8.39344 11.1475 8.67031 10.6667 9.22404V15.7377H6.73224V9.57377C6.73224 8.78689 6.33151 8.39344 5.53005 8.39344C4.94718 8.39344 4.4153 8.67031 3.93443 9.22404V15.7377H0V5.18033H3.93443V6.38251C4.21129 6.03279 4.67031 5.70492 5.31148 5.39891C5.95264 5.07832 6.65938 4.91803 7.43169 4.91803C9.00546 4.91803 10.0182 5.53734 10.4699 6.77596C10.8051 6.26594 11.3005 5.82878 11.9563 5.46448C12.6266 5.10018 13.3625 4.91803 14.1639 4.91803C15.1694 4.91803 15.9636 5.18033 16.5464 5.70492C17.1293 6.22951 17.4208 7.02368 17.4208 8.08743V15.7377Z" fill="#e6e6e6"/><circle cx="22" cy="13.9" r="2.4" fill="#e6e6e6"/></svg></span></span><span class="xp-handle">@aarushxguptaa</span></div><svg class="xp-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor"/></svg></div><div class="xp-text"><span class="xp-emoji" role="img" aria-label="🇺🇸"><svg viewBox="0 0 36 26" aria-hidden="true"><use href="#xp-us"/></svg></span> has to win
+
+integrity is easy when it costs nothing. it means something when it costs tens of millions ARR..</div><div class="xp-q"><div class="xp-head"><svg class="xp-av" viewBox="-14.27 -13.66 48.4 48.4" aria-hidden="true"><rect x="-14.27" y="-13.66" width="48.4" height="48.4" rx="4.84" fill="#000"/><path d="M17.4208 15.7377H13.4863V9.57377C13.4863 9.22404 13.3843 8.93989 13.1803 8.72131C12.9909 8.50273 12.6922 8.39344 12.2842 8.39344C11.6867 8.39344 11.1475 8.67031 10.6667 9.22404V15.7377H6.73224V9.57377C6.73224 8.78689 6.33151 8.39344 5.53005 8.39344C4.94718 8.39344 4.4153 8.67031 3.93443 9.22404V15.7377H0V5.18033H3.93443V6.38251C4.21129 6.03279 4.67031 5.70492 5.31148 5.39891C5.95264 5.07832 6.65938 4.91803 7.43169 4.91803C9.00546 4.91803 10.0182 5.53734 10.4699 6.77596C10.8051 6.26594 11.3005 5.82878 11.9563 5.46448C12.6266 5.10018 13.3625 4.91803 14.1639 4.91803C15.1694 4.91803 15.9636 5.18033 16.5464 5.70492C17.1293 6.22951 17.4208 7.02368 17.4208 8.08743V15.7377Z" fill="#e6e6e6"/><circle cx="22" cy="13.9" r="2.4" fill="#e6e6e6"/></svg><span class="xp-name">micro1<svg class="xp-badge xp-gold" viewBox="0 0 22 22" aria-hidden="true"><use href="#xp-badge"/></svg></span><span class="xp-handle">@micro1_ai</span><span class="xp-time"> · Dec 12</span></div><div class="xp-text">Last year, micro1 briefly worked with a Chinese AI lab.
+
+During this engagement, we encountered repeated requests to get access to the experts, methods, and model outputs behind the U.S. frontier labs through micro1. We denied those requests, ended the client engagement, and have</div></div><div class="xp-meta">Last edited 7:37 AM · Dec 12, 2026 · <b>653</b> Views</div><div class="xp-acts"><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.9 3.5h6.2a7.6 7.3 0 0 1 0 14.6h-1.7l-6.2 4.2v-4.5A7.6 7.3 0 0 1 8.9 3.5Z"/></svg><span>2<span class="sr"> replies</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 8.4 5.6 4.6l3.8 3.8M5.6 5v11.2a2.6 2.6 0 0 0 2.6 2.6h5.4M22.2 15.6l-3.8 3.8-3.8-3.8M18.4 19V7.8a2.6 2.6 0 0 0-2.6-2.6h-5.4"/></svg><span>1<span class="sr"> reposts</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6c-1.9-1.2-9.3-5.8-10.1-11-.6-3.7 1.8-6.7 5.2-6.7 2.3 0 3.9 1.2 4.9 3 1-1.8 2.6-3 4.9-3 3.4 0 5.8 3 5.2 6.7-.8 5.2-8.2 9.8-10.1 11Z"/></svg><span>12<span class="sr"> likes</span></span></span><span class="xp-end"><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.8a2.3 2.3 0 0 1 2.3-2.3h10.4a2.3 2.3 0 0 1 2.3 2.3v16.6L12 16.6l-7.5 4.8Z"/></svg><span>4<span class="sr"> bookmarks</span></span></span><span class="xp-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v12.4M6.9 7.7 12 2.6l5.1 5.1M3.3 14.4v4.6a2.3 2.3 0 0 0 2.3 2.3h12.8a2.3 2.3 0 0 0 2.3-2.3v-4.6"/></svg></span></span></div></div>
+<figcaption>Aarush Gupta, VP at micro1, quoting micro1 on X.<sup class="fn"><a id="cite-13-1" href="#ref-13">[13]</a></sup></figcaption>
+</figure>
+<p class="said"><em>"integrity is easy"</em></p>
+<p>Congratulations, you have just found out that the frontier labs are trying to gather more data worldwide! The next step is understanding that it has nothing to do with national security!<sup class="fn"><a id="cite-7-2" href="#ref-7">[7]</a></sup></p>
+<p>Also, to point out: integrity is not easy, but it does not mean that you can violate the integrity between you and your customer for <em>echo-chambering</em>.</p>
+<p>Please, let the data flow. Data doesn't even have copyright of its own.<sup class="fn"><a id="cite-14-1" href="#ref-14">[14]</a></sup> Even <em>Tung Tung Tung Sahur</em> has been determined to be not only uncopyrightable but also untrademarkable, like Santa Claus, making him a fully public-domain character now...!<sup class="fn"><a id="cite-2-1" href="#ref-2">[2]</a><a id="cite-15-1" href="#ref-15">[15]</a><a id="cite-16-1" href="#ref-16">[16]</a><a id="cite-17-1" href="#ref-17">[17]</a></sup></p>
+<ul class="refs">
+<li id="ref-1"><a class="n" href="#cite-1-1" aria-label="Back to [1] in the text">[1]</a> <div>micro1 on X: "Last year, micro1 briefly worked with a Chinese AI lab." (December 11, 2026): <a href="https://x.com/micro1_ai/status/2131431613506433345">https://x.com/micro1_ai/status/2131431613506433345</a></div></li>
+<li id="ref-2"><a class="n" href="#cite-2-1" aria-label="Back to [2] in the text">[2]</a> <div>U.S. District Court, N.D. Cal.: Spyder Games LLC v. Mementum Lab, No. 25-cv-10248-NW, Order, ECF No. 70 (December 7, 2026): <a href="https://storage.courtlistener.com/recap/gov.uscourts.cand.460442/gov.uscourts.cand.460442.70.0.pdf">https://storage.courtlistener.com/recap/gov.uscourts.cand.460442/gov.uscourts.cand.460442.70.0.pdf</a><ul><li>"Spyder’s motion to dismiss Mementum’s counterclaims is GRANTED WITHOUT leave to amend."</li><li>"Tung Tung Sahur’s depiction across the many licensed games can be analogized to depictions of Santa Claus"</li><li>"Mementum’s motion to dismiss for lack of jurisdiction is DENIED." That is the motion against Spyder’s copyright claim, which goes on: the order does not decide copyright.</li></ul></div></li>
+<li id="ref-3"><a class="n" href="#cite-3-1" aria-label="Back to [3] in the text">[3]</a> <div>micro1: Protecting the American data moat (December 1, 2026): <a href="https://www.micro1.ai/blog/protecting-the-american-data-moat">https://www.micro1.ai/blog/protecting-the-american-data-moat</a><ul><li>"data has become the last open legal shortcut"</li></ul></div></li>
+<li id="ref-4"><a class="n" href="#cite-4-1" aria-label="Back to [4] in the text">[4]</a> <div>Scale AI: Training Data Is a National Security Asset (December 5, 2026): <a href="https://scale.com/blog/training-data-is-a-national-security-asset">https://scale.com/blog/training-data-is-a-national-security-asset</a><ul><li>"Supporting U.S. national security matters more to us than revenue."</li></ul></div></li>
+<li id="ref-5"><a class="n" href="#cite-5-1" aria-label="Back to [5] in the text">[5]</a> <div>The Times of India: Mercor has reportedly lost Google, one of its largest customers (December 12, 2026): <a href="https://timesofindia.indiatimes.com/technology/tech-news/mercor-has-reportedly-lost-google-one-of-its-largest-customers-and-the-reason-is-china-billionaire-ceo-says-not-us/articleshow/136675558.cms">https://timesofindia.indiatimes.com/technology/tech-news/mercor-has-reportedly-lost-google-one-of-its-largest-customers-and-the-reason-is-china-billionaire-ceo-says-not-us/articleshow/136675558.cms</a><ul><li>Mercor, on phasing out its Chinese clients: "part of a larger review of the implications of that work on national security and the trust that our customers grant us."</li></ul></div></li>
+<li id="ref-6"><a class="n" href="#cite-6-1" aria-label="Back to [6] in the text">[6]</a> <div>micro1: China’s pursuit of American AI data (December 11, 2026): <a href="https://www.micro1.ai/blog/american-data">https://www.micro1.ai/blog/american-data</a><ul><li>"As a US-based company, we truly want the US to win the AI race"</li><li>"Some of these requests are documented below, with quotes from the lab's written messages and a recorded call."</li><li>"Client confidentiality is central to how we operate"</li></ul></div></li>
+<li id="ref-7"><a class="n" href="#cite-7-1" aria-label="Back to [7] in the text">[7]</a> <div>Data Licensing News: Lawmakers question US training-data firms' sales to Chinese AI labs (December 2, 2026): <a href="https://datalicensingnews.com/news/lawmakers-question-us-training-data-sales-to-chinese-ai-labs/">https://datalicensingnews.com/news/lawmakers-question-us-training-data-sales-to-chinese-ai-labs/</a><ul><li>The House Homeland Security Committee and the Select Committee on the CCP, November 20, 2026: "The Committees do not suggest that these sales are currently unlawful."</li></ul></div></li>
+<li id="ref-8"><a class="n" href="#cite-8-1" aria-label="Back to [8] in the text">[8]</a> <div>Christiano et al.: Deep reinforcement learning from human preferences (2017): <a href="https://arxiv.org/abs/1706.03741">https://arxiv.org/abs/1706.03741</a><ul><li>"goals defined in terms of (non-expert) human preferences between pairs of trajectory segments"</li></ul></div></li>
+<li id="ref-9"><a class="n" href="#cite-9-1" aria-label="Back to [9] in the text">[9]</a> <div>Ouyang et al., OpenAI: Training language models to follow instructions with human feedback (2022): <a href="https://arxiv.org/abs/2203.02155">https://arxiv.org/abs/2203.02155</a><ul><li>"we collect a dataset of labeler demonstrations of the desired model behavior"</li><li>"We then collect a dataset of rankings of model outputs"</li></ul></div></li>
+<li id="ref-10"><a class="n" href="#cite-10-1" aria-label="Back to [10] in the text">[10]</a> <div>CEOWORLD: AI's Billionaire Founders Turn on Each Other Over Training Data Sales to China (December 3, 2026): <a href="https://ceoworld.biz/2026/12/03/ais-billionaire-founders-turn-on-each-other-over-training-data-sales-to-china/">https://ceoworld.biz/2026/12/03/ais-billionaire-founders-turn-on-each-other-over-training-data-sales-to-china/</a><ul><li>Dean Ball, OpenAI: "this is distillation with higher transaction costs"</li></ul></div></li>
+<li id="ref-11"><a class="n" href="#cite-11-1" aria-label="Back to [11] in the text">[11]</a> <div>Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network (2015): <a href="https://arxiv.org/abs/1503.02531">https://arxiv.org/abs/1503.02531</a><ul><li>"Caruana and his collaborators have shown that it is possible to compress the knowledge in an ensemble into a single model"</li></ul></div></li>
+<li id="ref-12"><a class="n" href="#cite-12-1" aria-label="Back to [12] in the text">[12]</a> <div>Buciluǎ, Caruana and Niculescu-Mizil: Model Compression, KDD (2006): <a href="https://doi.org/10.1145/1150402.1150464">https://doi.org/10.1145/1150402.1150464</a></div></li>
+<li id="ref-13"><a class="n" href="#cite-13-1" aria-label="Back to [13] in the text">[13]</a> <div>Aarush Gupta on X: "🇺🇸 has to win" (December 11, 2026): <a href="https://x.com/aarushxguptaa/status/2131518804467577310">https://x.com/aarushxguptaa/status/2131518804467577310</a></div></li>
+<li id="ref-14"><a class="n" href="#cite-14-1" aria-label="Back to [14] in the text">[14]</a> <div>Feist Publications, Inc. v. Rural Telephone Service Co., 499 U.S. 340 (1991): <a href="https://www.law.cornell.edu/supremecourt/text/499/340">https://www.law.cornell.edu/supremecourt/text/499/340</a><ul><li>"That there can be no valid copyright in facts is universally understood."</li></ul></div></li>
+<li id="ref-15"><a class="n" href="#cite-15-1" aria-label="Back to [15] in the text">[15]</a> <div>GamesBeat: The legal battle over AI-generated meme ownership takes a turn in the U.S. and Italy (December 10, 2026): <a href="https://gamesbeat.com/the-legal-battle-over-ai-generated-meme-ownership-takes-a-turn-in-the-u-s-and-italy/">https://gamesbeat.com/the-legal-battle-over-ai-generated-meme-ownership-takes-a-turn-in-the-u-s-and-italy/</a><ul><li>In Italy, on November 6, Judge Raffaella Gabriel refused to block Skifidol's Tung Tung Tung Sahur cards, finding the prompts did not show enough human creativity: "an interim decision, not a final decision"</li><li>Mementum's lawyer: the U.S. order applies only to U.S. law, and leaves its French trademark registration alone.</li></ul></div></li>
+<li id="ref-16"><a class="n" href="#cite-16-1" aria-label="Back to [16] in the text">[16]</a> <div>Know Your Meme: 'Tung Tung Tung Sahur' Is Free (December 10, 2026): <a href="https://trending.knowyourmeme.com/editorials/tung-tung-tung-sahur-is-free-us-federal-court-dismisses-copyright-claims-over-ai-generated-meme-character">https://trending.knowyourmeme.com/editorials/tung-tung-tung-sahur-is-free-us-federal-court-dismisses-copyright-claims-over-ai-generated-meme-character</a></div></li>
+<li id="ref-17"><a class="n" href="#cite-17-1" aria-label="Back to [17] in the text">[17]</a> <div>Plagiarism Today: The Continued Fight Over Tung Tung Tung Sahur (December 10, 2026): <a href="https://www.plagiarismtoday.com/2026/12/10/the-continued-fight-over-tung-tung-tung-sahur/">https://www.plagiarismtoday.com/2026/12/10/the-continued-fight-over-tung-tung-tung-sahur/</a><ul><li>"the most important issue is yet to be decided"</li></ul></div></li>
+</ul>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<span class="chip handle">@mercuriusdream</span>
+<a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+<a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
+</footer>
+</div>
+<script>
+const share = document.querySelector('.share');
+const label = share.querySelector('span');
+let timer;
+share.addEventListener('click', async () => {
+  const url = 'https://mercuriusdream.com/neolab-incidents/';
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: url });
+    t.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  label.textContent = 'Copied';
+  share.classList.add('done');
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    label.textContent = '';
+    share.classList.remove('done');
+  }, 900);
+});
+
+// One preview card for every citation: its reference entry, above the mark.
+const pop = Object.assign(document.createElement('div'), { className: 'pop', id: 'pop', hidden: true });
+pop.setAttribute('role', 'tooltip');
+document.body.append(pop);
+let anchor = null;
+let hideTimer;
+let pointer = 'mouse';
+
+const hide = () => {
+  clearTimeout(hideTimer);
+  anchor?.removeAttribute('aria-describedby');
+  anchor = null;
+  pop.hidden = true;
+};
+const hideSoon = () => {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hide, 150);
+};
+const show = a => {
+  clearTimeout(hideTimer);
+  if (anchor === a) return;
+  hide();
+  pop.innerHTML = document.getElementById(a.hash.slice(1)).querySelector('div').innerHTML;
+  pop.hidden = false;
+  anchor = a;
+  a.setAttribute('aria-describedby', 'pop');
+  const col = a.closest('.text').getBoundingClientRect();
+  const at = a.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  const h = pop.offsetHeight;
+  const left = Math.min(Math.max(at.left + at.width / 2 - w / 2, col.left), col.right - w);
+  const top = at.top - h - 8 >= 8 ? at.top - h - 8 : at.bottom + 8;
+  pop.style.left = `${left + scrollX}px`;
+  pop.style.top = `${top + scrollY}px`;
+};
+
+for (const a of document.querySelectorAll('.text .fn a')) {
+  a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(a));
+  a.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+  a.addEventListener('focus', () => a.matches(':focus-visible') && show(a));
+  a.addEventListener('blur', hideSoon);
+  // Touch: the first tap previews, a second tap on the same mark jumps to the entry.
+  a.addEventListener('click', e => {
+    if (pointer === 'mouse' || anchor === a) return hide();
+    e.preventDefault();
+    show(a);
+  });
+}
+// Back links: a reference's [n] returns to the citation you followed, else its first use.
+const cameFrom = {};
+for (const a of document.querySelectorAll('.text p .fn a')) {
+  a.addEventListener('click', e => {
+    if (!e.defaultPrevented) cameFrom[a.hash] = a.id;
+  });
+}
+for (const n of document.querySelectorAll('.refs a.n')) {
+  n.addEventListener('click', e => {
+    const id = cameFrom['#' + n.parentElement.id];
+    if (!id) return;
+    e.preventDefault();
+    location.hash = id;
+  });
+}
+
+pop.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+pop.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hideSoon());
+document.addEventListener('pointerdown', e => {
+  pointer = e.pointerType;
+  if (anchor && !pop.contains(e.target) && !anchor.contains(e.target)) hide();
+}, true);
+document.addEventListener('keydown', e => e.key === 'Escape' && hide());
+addEventListener('resize', hide);
+</script>
+</body>
+</html>
