@@ -7,6 +7,7 @@ import { Fragment, useEffect, useRef } from 'react';
 const WORK = [
   { name: 'TideSurf', href: 'https://github.com/tidesurf/core' },
   { name: 'Project Yukigumo', href: 'https://yukigumo.mercuriusdream.com/', sibling: true },
+  { name: 'reasoning_extraction', href: 'https://extraction.mercuriusdream.com/', sibling: true, across: 'title' },
   { name: 'CVE-2026-106340', href: 'https://nvd.nist.gov/vuln/detail/cve-2026-106340' },
   { name: 'CSAT-benchmark-smol', href: 'https://csat.mercuriusdream.com/', sibling: true, across: 'title' },
 ];
