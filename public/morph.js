@@ -11,8 +11,8 @@
 // The page being shown reads the note, names its matching parts, and tells morph.css where the
 // window starts or ends. A part that is off screen on either page stays out of it.
 //
-// A row may also open a sibling site: a site of mine one level down, like
-// yukigumo.mercuriusdream.com. That is another origin, and the browser carries nothing across.
+// A row may also open a sibling site, like yukigumo.dev.
+// That is another origin, and the browser carries nothing across.
 // The row's plane makes the trip by itself, and the row's title with it where the sibling's page
 // has it too. See "Sibling sites" below.
 //
@@ -275,10 +275,11 @@
     carried = { ink: [Number(sent[1]), Number(sent[2])], size: Number(sent[3]), weight: sent[4] };
   }
 
-  // The sibling a url belongs to: "yukigumo" for yukigumo.mercuriusdream.com. Null for anything else.
+  // Yukigumo now has its own domain. Keep its sky on both legs of the trip.
   function sibling(url) {
     try {
-      const { protocol, hostname } = new URL(url);
+      const { origin, protocol, hostname } = new URL(url);
+      if (origin === 'https://yukigumo.dev') return 'yukigumo';
       const tail = `.${location.hostname}`;
       return protocol === location.protocol && hostname.endsWith(tail) ? hostname.slice(0, -tail.length) : null;
     } catch {

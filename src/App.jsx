@@ -6,7 +6,7 @@ import { Fragment, useEffect, useRef } from 'react';
 // See public/morph.js.
 const WORK = [
   { name: 'TideSurf', href: 'https://github.com/tidesurf/core' },
-  { name: 'Project Yukigumo', href: 'https://yukigumo.mercuriusdream.com/', sibling: true },
+  { name: 'Project Yukigumo', href: 'https://yukigumo.dev/', sibling: true },
   { name: 'Your Thoughts in AI', href: 'https://extraction.mercuriusdream.com/', sibling: true, across: 'title' },
   { name: 'CVE-2026-106340', href: 'https://nvd.nist.gov/vuln/detail/cve-2026-106340' },
   { name: 'CSAT-benchmark-smol', href: 'https://csat.mercuriusdream.com/', sibling: true, across: 'title' },
